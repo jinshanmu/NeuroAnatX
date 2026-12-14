@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from neuroimage.label_mapping import labelled_map_catalog
+from neuroanatx.label_mapping import labelled_map_catalog
 from test_pipeline import source, build
 
 

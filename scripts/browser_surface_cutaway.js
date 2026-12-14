@@ -31,7 +31,7 @@ async page => {
     };
     api.uniform4fv = function(location, values, ...rest) {
       const info = location && locations.get(location);
-      if (info?.name === 'neuroimageCutPlane') programs.get(info.program).plane = Array.from(values);
+      if (info?.name === 'neuroanatxCutPlane') programs.get(info.program).plane = Array.from(values);
       return vector.call(this, location, values, ...rest);
     };
     api.uniformMatrix4fv = function(location, transpose, values) {
@@ -53,7 +53,7 @@ async page => {
       const fragment = this.getShaderSource(fragments[0]);
       probe.draws.push({buffer:ids.get(buffer), revision:revisions.get(buffer) ?? 0, count, plane:info.plane, matrix:info.matrix,
         viewport:Array.from(this.getParameter(this.VIEWPORT)), picking:fragment.includes('packFloatToVec4i'), blend:this.isEnabled(this.BLEND), depth_write:this.getParameter(this.DEPTH_WRITEMASK),
-        native_fragment_cut:fragment.includes('dot(vec4(vP.xyz, 1.0), neuroimageCutPlane) > 0.0')});
+        native_fragment_cut:fragment.includes('dot(vec4(vP.xyz, 1.0), neuroanatxCutPlane) > 0.0')});
       return result;
     };
   });
@@ -95,7 +95,7 @@ async page => {
   await page.getByLabel('Surface cutaway plane').selectOption('0'); await planeInput.fill('0');
   await page.getByLabel('Surface cutaway removed side').selectOption('1'); await capture('right', [1,0,0,0]);
   await page.getByLabel('Surface cutaway plane').selectOption('1'); await planeInput.fill('20'); await capture('anterior', [0,1,0,-20]);
-  const key = 'neuroimage:scene:' + atlas.key, previous = await page.evaluate(key => localStorage.getItem(key), key);
+  const key = 'neuroanatx:scene:' + atlas.key, previous = await page.evaluate(key => localStorage.getItem(key), key);
   try {
     await page.getByRole('button', {name:'Save scene', exact:true}).click(); await ready();
     const scene = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), key);

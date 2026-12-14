@@ -31,14 +31,14 @@ These add 138 block entries and 83 distinct source label numbers. Across both ca
 
 ## Reproduce acquisition and construction
 
-Use the dedicated NeuroImage environment and the configured HDD data root:
+Use the dedicated NeuroAnatX environment and the configured HDD data root:
 
 ```bash
-conda activate NeuroImage
-neuroimage acquire nextbrain_case1_block05 --data-root /path/to/data
-neuroimage build nextbrain_case1_block05 --data-root /path/to/data --workers 4
-neuroimage acquire nextbrain_case2_block07 --data-root /path/to/data
-neuroimage build nextbrain_case2_block07 --data-root /path/to/data --workers 4
+conda activate NeuroAnatX
+neuroanatx acquire nextbrain_case1_block05 --data-root /path/to/data
+neuroanatx build nextbrain_case1_block05 --data-root /path/to/data --workers 4
+neuroanatx acquire nextbrain_case2_block07 --data-root /path/to/data
+neuroanatx build nextbrain_case2_block07 --data-root /path/to/data --workers 4
 ```
 
 Repeat for the other recipes in the tables. The common acquisition interface verifies existing files, resumes incomplete transfers and reuses each case MRI and the common LUT and license files. A fresh installation obtains approximately 397 MB for the source LUT archive plus the small selected original label blocks and shared MRI; it extracts only the selected LUT. On the development machine, existing verified inputs were reused. The 45 original Case-1 label volumes acquired for source inspection total 16,256,206 bytes. Only the listed blocks are integrated in this increment.

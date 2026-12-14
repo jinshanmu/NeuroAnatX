@@ -11,10 +11,10 @@ import json
 import nibabel as nib
 import numpy as np
 
-from neuroimage.build import atomic_json, sha256, utc_now
-from neuroimage.adapters import load_recipe, recipe_names
-from neuroimage.geometry import read_volume
-from neuroimage.source_lut import read_freesurfer_lut
+from neuroanatx.build import atomic_json, sha256, utc_now
+from neuroanatx.adapters import load_recipe, recipe_names
+from neuroanatx.geometry import read_volume
+from neuroanatx.source_lut import read_freesurfer_lut
 
 CASES = {
     1: {"specimen": "P57-16", "commit": "21b097d599fbeae883119c768ff7897dd438d4d2",

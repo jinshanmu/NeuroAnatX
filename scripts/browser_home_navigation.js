@@ -29,7 +29,7 @@ async page => {
     assert(!await page.locator('.dataset-details-link,.scene-toolbar,.interaction-hint,.live-status').count(), 'The atlas retained its removed footer.');
   };
   const home = async () => {
-    await page.getByRole('link', {name:'NeuroImage home', exact:true}).click();
+    await page.getByRole('link', {name:'NeuroAnatX home', exact:true}).click();
     await homeReady();
   };
   const dataset = async (name = 'CerebrA') => {

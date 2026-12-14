@@ -1,6 +1,6 @@
 # Maintenance and releases
 
-Shanmu Jin maintains NeuroImage Atlas and makes release decisions after reviewing the software and its scientific scope. Contributions are reviewed for correctness, usability, provenance, licensing and reproducibility. The current scope is normal intracranial anatomy and normal anatomical variation for education and research.
+Shanmu Jin maintains NeuroAnatX and makes release decisions after reviewing the software and its scientific scope. Contributions are reviewed for correctness, usability, provenance, licensing and reproducibility. The current scope is normal intracranial anatomy and normal anatomical variation for education and research.
 
 ## Versioning
 

@@ -6,10 +6,10 @@ import nibabel as nib
 import numpy as np
 import pytest
 
-from neuroimage import build as pipeline
-from neuroimage.adapters import ImportedDataset
-from neuroimage.contracts import Manifest
-from neuroimage.validation import validate_package
+from neuroanatx import build as pipeline
+from neuroanatx.adapters import ImportedDataset
+from neuroanatx.contracts import Manifest
+from neuroanatx.validation import validate_package
 
 
 @pytest.fixture

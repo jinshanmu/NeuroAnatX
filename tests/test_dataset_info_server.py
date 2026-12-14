@@ -3,7 +3,7 @@ import json
 import threading
 import urllib.request
 
-from neuroimage.server import create_server
+from neuroanatx.server import create_server
 from test_pipeline import source, build
 
 

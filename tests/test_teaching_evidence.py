@@ -5,7 +5,7 @@ from urllib.parse import urlparse
 
 
 def test_evidence_topics_resolve_to_available_sources():
-    root = Path(__file__).resolve().parents[1] / "src" / "neuroimage"
+    root = Path(__file__).resolve().parents[1] / "src" / "neuroanatx"
     sources = {json.loads(path.read_text())["id"] for path in (root / "recipes").glob("*.json")}
     catalog = json.loads((root / "catalogs" / "teaching-evidence.json").read_text())
     topics = catalog["topics"]
@@ -22,7 +22,7 @@ def test_evidence_topics_resolve_to_available_sources():
 
 
 def test_individual_variation_observations_match_original_recipe_inventories():
-    root = Path(__file__).resolve().parents[1] / "src" / "neuroimage"
+    root = Path(__file__).resolve().parents[1] / "src" / "neuroanatx"
     observations = json.loads((root / "catalogs/normal-variation-observations.json").read_text())
     for item in observations["cases"]:
         recipe = json.loads((root / "recipes" / (item["dataset_id"] + ".json")).read_text())

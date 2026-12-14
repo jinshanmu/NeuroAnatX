@@ -5,11 +5,11 @@ The [official MIDA distribution](https://itis.swiss/virtual-population/regional-
 ## Local workflow
 
 ```bash
-neuroimage acquire mida --data-root "$ATLAS_DATA_ROOT" --storage-policy config/storage-policy.json --dry-run
-neuroimage acquire mida --data-root "$ATLAS_DATA_ROOT" --storage-policy config/storage-policy.json
-neuroimage build mida --data-root "$ATLAS_DATA_ROOT" --workers 4 --storage-policy config/storage-policy.json
-neuroimage validate "$MIDA_MANIFEST"
-neuroimage serve --atlas "$MIDA_MANIFEST" --port 8765
+neuroanatx acquire mida --data-root "$ATLAS_DATA_ROOT" --storage-policy config/storage-policy.json --dry-run
+neuroanatx acquire mida --data-root "$ATLAS_DATA_ROOT" --storage-policy config/storage-policy.json
+neuroanatx build mida --data-root "$ATLAS_DATA_ROOT" --workers 4 --storage-policy config/storage-policy.json
+neuroanatx validate "$MIDA_MANIFEST"
+neuroanatx serve --atlas "$MIDA_MANIFEST" --port 8765
 ```
 
 Set `MIDA_MANIFEST` to the successful build's printed path. The same viewer can offer this model beside other packages by repeating `--atlas`. The independent comparison panels do not register, fuse or assume anatomical equivalence between their sources.

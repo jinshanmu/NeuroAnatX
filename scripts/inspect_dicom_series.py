@@ -118,7 +118,7 @@ def inspect(data_root, source_folder):
         if len(item["modality"]) != 1:
             item["geometry"]["sampling_status"] = "mixed_modalities"
         series.append(item)
-    return {"schema_version": "1.0", "kind": "neuroimage-dicom-readiness", "source_folder": str(folder.relative_to(root)),
+    return {"schema_version": "1.0", "kind": "neuroanatx-dicom-readiness", "source_folder": str(folder.relative_to(root)),
             "preparer_sha256": digest(Path(__file__)), "pydicom_version": pydicom.__version__,
             "source_files": sum(len(rows) for rows in groups.values()), "contrast_groups": len(series),
             "grouping": "SeriesInstanceUID plus EchoNumbers, EchoTime, TemporalPositionIdentifier and ImageType; no contrast fusion",

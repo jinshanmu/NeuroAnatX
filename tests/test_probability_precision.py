@@ -5,8 +5,8 @@ import nibabel as nib
 import numpy as np
 import pytest
 
-from neuroimage import build as pipeline
-from neuroimage.source_probability import rounding_tolerance
+from neuroanatx import build as pipeline
+from neuroanatx.source_probability import rounding_tolerance
 from test_pipeline import source, probability_source, build
 
 

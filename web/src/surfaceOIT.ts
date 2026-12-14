@@ -13,10 +13,10 @@ type Material = ReturnType<Niivue['createCustomMeshShader']>
 export const OIT_DEPTH_FRAGMENT = `#version 300 es
 precision highp float;
 in vec4 vP;
-uniform bool neuroimageHasCut;
-uniform vec4 neuroimageCutPlane;
+uniform bool neuroanatxHasCut;
+uniform vec4 neuroanatxCutPlane;
 void main() {
-  if (neuroimageHasCut && dot(vec4(vP.xyz, 1.0), neuroimageCutPlane) > 0.0) discard;
+  if (neuroanatxHasCut && dot(vec4(vP.xyz, 1.0), neuroanatxCutPlane) > 0.0) discard;
 }`
 
 /** Retain the supplied material's color/lighting, changing only compositing. */
@@ -27,37 +27,37 @@ export function oitAccumulationFragment(fragment: string): string {
   }
   const declarations = `
 ${/\bin\s+vec4\s+vP\s*;/.test(fragment) ? '' : 'in vec4 vP;'}
-${/\buniform\s+vec4\s+neuroimageCutPlane\s*;/.test(fragment) ? '' : 'uniform vec4 neuroimageCutPlane;'}
-uniform bool neuroimageHasCut;
-uniform highp sampler2D neuroimageNearestDepth;
-uniform highp sampler2D neuroimageOpaqueDepth;
-uniform float neuroimageDepthEpsilon;
-layout(location=0) out vec4 neuroimageFront;
-layout(location=1) out vec4 neuroimageBehind;
-layout(location=2) out vec4 neuroimageLayers;
+${/\buniform\s+vec4\s+neuroanatxCutPlane\s*;/.test(fragment) ? '' : 'uniform vec4 neuroanatxCutPlane;'}
+uniform bool neuroanatxHasCut;
+uniform highp sampler2D neuroanatxNearestDepth;
+uniform highp sampler2D neuroanatxOpaqueDepth;
+uniform float neuroanatxDepthEpsilon;
+layout(location=0) out vec4 neuroanatxFront;
+layout(location=1) out vec4 neuroanatxBehind;
+layout(location=2) out vec4 neuroanatxLayers;
 vec4 color;
 `
   return fragment.replace(/\bout\s+vec4\s+color\s*;/, declarations)
-    .replace(/void\s+main\s*\([^)]*\)\s*\{/, 'void neuroimageSourceColor() {') + `
+    .replace(/void\s+main\s*\([^)]*\)\s*\{/, 'void neuroanatxSourceColor() {') + `
 void main() {
-  if (neuroimageHasCut && dot(vec4(vP.xyz, 1.0), neuroimageCutPlane) > 0.0) discard;
+  if (neuroanatxHasCut && dot(vec4(vP.xyz, 1.0), neuroanatxCutPlane) > 0.0) discard;
   ivec2 p = ivec2(gl_FragCoord.xy);
-  float opaqueDepth = texelFetch(neuroimageOpaqueDepth, p, 0).r;
-  if (gl_FragCoord.z > opaqueDepth + neuroimageDepthEpsilon) discard;
-  neuroimageSourceColor();
+  float opaqueDepth = texelFetch(neuroanatxOpaqueDepth, p, 0).r;
+  if (gl_FragCoord.z > opaqueDepth + neuroanatxDepthEpsilon) discard;
+  neuroanatxSourceColor();
   float a = clamp(color.a, 0.0, 1.0);
   if (a <= 0.0) discard;
-  float nearestDepth = texelFetch(neuroimageNearestDepth, p, 0).r;
-  neuroimageFront = vec4(0.0);
-  neuroimageBehind = vec4(0.0);
-  neuroimageLayers = vec4(0.0);
-  if (gl_FragCoord.z <= nearestDepth + neuroimageDepthEpsilon) {
-    neuroimageFront = vec4(color.rgb * a, a);
-    neuroimageLayers.g = 1.0;
+  float nearestDepth = texelFetch(neuroanatxNearestDepth, p, 0).r;
+  neuroanatxFront = vec4(0.0);
+  neuroanatxBehind = vec4(0.0);
+  neuroanatxLayers = vec4(0.0);
+  if (gl_FragCoord.z <= nearestDepth + neuroanatxDepthEpsilon) {
+    neuroanatxFront = vec4(color.rgb * a, a);
+    neuroanatxLayers.g = 1.0;
   } else {
     float weight = clamp(pow(1.0 - gl_FragCoord.z, 3.0) * 8.0 + 0.01, 0.01, 8.0);
-    neuroimageBehind = vec4(color.rgb * a * weight, a * weight);
-    neuroimageLayers.r = -log(max(1.0 - a, 0.000001));
+    neuroanatxBehind = vec4(color.rgb * a * weight, a * weight);
+    neuroanatxLayers.r = -log(max(1.0 - a, 0.000001));
   }
 }`
 }
@@ -71,17 +71,17 @@ void main() {
 export const OIT_RESOLVE_FRAGMENT = `#version 300 es
 precision highp float;
 precision highp int;
-uniform highp sampler2D neuroimageNearestDepth;
-uniform highp sampler2D neuroimageFront;
-uniform highp sampler2D neuroimageBehind;
-uniform highp sampler2D neuroimageLayers;
-uniform ivec2 neuroimageViewportOrigin;
+uniform highp sampler2D neuroanatxNearestDepth;
+uniform highp sampler2D neuroanatxFront;
+uniform highp sampler2D neuroanatxBehind;
+uniform highp sampler2D neuroanatxLayers;
+uniform ivec2 neuroanatxViewportOrigin;
 out vec4 color;
 void main() {
-  ivec2 p = ivec2(gl_FragCoord.xy) - neuroimageViewportOrigin;
-  vec4 front = texelFetch(neuroimageFront, p, 0);
-  vec4 behind = texelFetch(neuroimageBehind, p, 0);
-  vec4 layers = texelFetch(neuroimageLayers, p, 0);
+  ivec2 p = ivec2(gl_FragCoord.xy) - neuroanatxViewportOrigin;
+  vec4 front = texelFetch(neuroanatxFront, p, 0);
+  vec4 behind = texelFetch(neuroanatxBehind, p, 0);
+  vec4 layers = texelFetch(neuroanatxLayers, p, 0);
   if (layers.g <= 0.0) discard;
   front /= layers.g;
   float frontAlpha = clamp(front.a, 0.0, 1.0);
@@ -89,7 +89,7 @@ void main() {
   vec3 behindColor = behind.rgb / max(behind.a, 0.000001);
   color = vec4(front.rgb + (1.0 - frontAlpha) * behindColor * behindAlpha,
     frontAlpha + (1.0 - frontAlpha) * behindAlpha);
-  gl_FragDepth = texelFetch(neuroimageNearestDepth, p, 0).r;
+  gl_FragDepth = texelFetch(neuroanatxNearestDepth, p, 0).r;
 }`
 
 type Targets = {
@@ -171,9 +171,9 @@ export class SurfaceOIT {
           initialized.add(shader)
           gl.uniformMatrix4fv(shader.uniforms.mvpMtx, false, mvp)
           if (shader.uniforms.normMtx !== undefined) gl.uniformMatrix4fv(shader.uniforms.normMtx, false, normal)
-          gl.uniform1i(shader.uniforms.neuroimageNearestDepth, 12)
-          gl.uniform1i(shader.uniforms.neuroimageOpaqueDepth, 13)
-          gl.uniform1f(shader.uniforms.neuroimageDepthEpsilon, 2 / (2 ** Math.min(this.depthBits, 24) - 1))
+          gl.uniform1i(shader.uniforms.neuroanatxNearestDepth, 12)
+          gl.uniform1i(shader.uniforms.neuroanatxOpaqueDepth, 13)
+          gl.uniform1f(shader.uniforms.neuroanatxDepthEpsilon, 2 / (2 ** Math.min(this.depthBits, 24) - 1))
           if (command.isMatcap) { gl.uniform1i(shader.uniforms.matCap, 5); this.texture(5, this.viewer.matCapTexture) }
         }
         this.cut(shader, command.plane)
@@ -195,8 +195,8 @@ export class SurfaceOIT {
       gl.useProgram(resolve.program); gl.bindVertexArray(resolve.vao)
       this.texture(12, targets.nearest); this.texture(13, targets.colors[0])
       this.texture(14, targets.colors[1]); this.texture(15, targets.colors[2])
-      for (const [name, unit] of [['neuroimageNearestDepth', 12], ['neuroimageFront', 13], ['neuroimageBehind', 14], ['neuroimageLayers', 15]] as const) gl.uniform1i(resolve.uniforms[name], unit)
-      gl.uniform2i(resolve.uniforms.neuroimageViewportOrigin, x, y)
+      for (const [name, unit] of [['neuroanatxNearestDepth', 12], ['neuroanatxFront', 13], ['neuroanatxBehind', 14], ['neuroanatxLayers', 15]] as const) gl.uniform1i(resolve.uniforms[name], unit)
+      gl.uniform2i(resolve.uniforms.neuroanatxViewportOrigin, x, y)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
       return true
     } catch {
@@ -209,7 +209,7 @@ export class SurfaceOIT {
   private material(fragment: string): Material {
     let material = this.materials.get(fragment)
     if (!material) {
-      material = this.viewer.createCustomMeshShader(oitAccumulationFragment(fragment), 'NeuroImage surface OIT accumulation')
+      material = this.viewer.createCustomMeshShader(oitAccumulationFragment(fragment), 'NeuroAnatX surface OIT accumulation')
       this.materials.set(fragment, material)
     }
     return material
@@ -217,8 +217,8 @@ export class SurfaceOIT {
 
   private cut(shader: NonNullable<Material['shader']>, plane?: ArrayLike<number>) {
     const gl = this.viewer.gl
-    gl.uniform1i(shader.uniforms.neuroimageHasCut, plane ? 1 : 0)
-    if (plane) gl.uniform4fv(shader.uniforms.neuroimageCutPlane, Float32Array.from(plane))
+    gl.uniform1i(shader.uniforms.neuroanatxHasCut, plane ? 1 : 0)
+    if (plane) gl.uniform4fv(shader.uniforms.neuroanatxCutPlane, Float32Array.from(plane))
   }
 
   private texture(unit: number, texture: WebGLTexture | null) {
@@ -228,7 +228,7 @@ export class SurfaceOIT {
 
   private ensure(width: number, height: number) {
     const gl = this.viewer.gl
-    if (!this.depth) this.depth = this.viewer.createCustomMeshShader(OIT_DEPTH_FRAGMENT, 'NeuroImage surface OIT nearest')
+    if (!this.depth) this.depth = this.viewer.createCustomMeshShader(OIT_DEPTH_FRAGMENT, 'NeuroAnatX surface OIT nearest')
     if (!this.resolve) this.resolve = this.resolveProgram()
     if (this.targets?.width === width && this.targets.height === height) return
     this.releaseTargets()
@@ -279,7 +279,7 @@ export class SurfaceOIT {
       }
       gl.linkProgram(program)
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error('Invalid OIT resolve program.')
-      const uniforms = Object.fromEntries(['neuroimageNearestDepth', 'neuroimageFront', 'neuroimageBehind', 'neuroimageLayers', 'neuroimageViewportOrigin'].map(name => [name, gl.getUniformLocation(program, name)]))
+      const uniforms = Object.fromEntries(['neuroanatxNearestDepth', 'neuroanatxFront', 'neuroanatxBehind', 'neuroanatxLayers', 'neuroanatxViewportOrigin'].map(name => [name, gl.getUniformLocation(program, name)]))
       return { program, vao, shaders, uniforms }
     } catch (error) { shaders.forEach(shader => gl.deleteShader(shader)); gl.deleteProgram(program); gl.deleteVertexArray(vao); throw error }
   }

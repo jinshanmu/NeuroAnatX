@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from neuroimage.adapters import independent_catalog, load_recipe
+from neuroanatx.adapters import independent_catalog, load_recipe
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -83,5 +83,5 @@ def test_iit_archive_members_pin_the_verified_source_bytes_and_mni_recipe_is_unc
         assert members[item["probability_file"]]["sha256"] == item["probability_sha256"]
     assert all(item["target"] == "raw/brainstem_navigator/" + item["member"]
                for item in members.values())
-    mni_path = ROOT / "src/neuroimage/recipes/brainstem_navigator_mni.json"
+    mni_path = ROOT / "src/neuroanatx/recipes/brainstem_navigator_mni.json"
     assert hashlib.sha256(mni_path.read_bytes()).hexdigest() == audit["legacy_mni_recipe_sha256"]

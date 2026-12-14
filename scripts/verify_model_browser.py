@@ -7,7 +7,7 @@ import zipfile
 import numpy as np
 from PIL import Image
 
-from neuroimage.build import atomic_json, sha256, utc_now
+from neuroanatx.build import atomic_json, sha256, utc_now
 
 
 def main():

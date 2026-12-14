@@ -213,8 +213,8 @@ class ShaderPipeline:
         g = self.g
         g.f(program, "uDepth", z); g.v4(program, "uColor", [*color, 1])
         g.f(program, "opacity", alpha)
-        g.i(program, "neuroimageHasCut", int(plane is not None))
-        if plane is not None: g.v4(program, "neuroimageCutPlane", plane)
+        g.i(program, "neuroanatxHasCut", int(plane is not None))
+        if plane is not None: g.v4(program, "neuroanatxCutPlane", plane)
         g.glDrawArrays(4, 0, 3)
 
     def render(self, triangles, opaque_depth=1, background=(.1, .2, .3), plane=None, origin=(0, 0)):
@@ -247,8 +247,8 @@ class ShaderPipeline:
         g.glEnable(BLEND); g.glBlendEquation(FUNC_ADD); g.glBlendFuncSeparate(ONE, ONE, ONE, ONE)
         g.glUseProgram(self.accumulation)
         g.bind_texture(12, self.nearest); g.bind_texture(13, self.opaque)
-        g.i(self.accumulation, "neuroimageNearestDepth", 12); g.i(self.accumulation, "neuroimageOpaqueDepth", 13)
-        g.f(self.accumulation, "neuroimageDepthEpsilon", 2 / 16777215)
+        g.i(self.accumulation, "neuroanatxNearestDepth", 12); g.i(self.accumulation, "neuroanatxOpaqueDepth", 13)
+        g.f(self.accumulation, "neuroanatxDepthEpsilon", 2 / 16777215)
         for triangle in triangles:
             if triangle[2] > 0: self.draw_triangle(self.accumulation, triangle, plane)
         g.assert_clean("float MRT accumulation")
@@ -256,10 +256,10 @@ class ShaderPipeline:
         g.glEnable(DEPTH_TEST); g.glDepthFunc(LEQUAL); g.glDepthMask(False); g.glDisable(CULL_FACE)
         g.glEnable(BLEND); g.glBlendEquation(FUNC_ADD); g.glBlendFuncSeparate(ONE, ONE_MINUS_SRC_ALPHA, ONE, ONE_MINUS_SRC_ALPHA)
         g.glUseProgram(self.resolve)
-        for unit, texture, name in [(12, self.nearest, "neuroimageNearestDepth"), (13, self.front, "neuroimageFront"),
-                                    (14, self.behind, "neuroimageBehind"), (15, self.layers, "neuroimageLayers")]:
+        for unit, texture, name in [(12, self.nearest, "neuroanatxNearestDepth"), (13, self.front, "neuroanatxFront"),
+                                    (14, self.behind, "neuroanatxBehind"), (15, self.layers, "neuroanatxLayers")]:
             g.bind_texture(unit, texture); g.i(self.resolve, name, unit)
-        location = g.loc(self.resolve, "neuroimageViewportOrigin")
+        location = g.loc(self.resolve, "neuroanatxViewportOrigin")
         if location >= 0: g.glUniform2i(location, x, y)
         g.glDrawArrays(4, 0, 3)
         pixel = (c.c_ubyte * 4)()

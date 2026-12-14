@@ -18,7 +18,7 @@ Twelve delivered points fall outside the cropped image in five cases: 002 (three
 
 ## Arterial name correspondence
 
-The archive supplies numeric segment values rather than a textual numeric-to-name lookup table. `src/neuroimage/catalogs/thu-cerebral-mra-segments.json` therefore explicitly records a **project correspondence**, based on the author's arterial diagram, source MRA, categorical topology and delivered landmark endpoints. Original numeric IDs remain in structure names and provenance. The correspondence includes bilateral ACA A1/A2, MCA M1, posterior communicating artery, PCA P1/P2A and ICA C5/C6/C7 courses, with anterior communicating and basilar segments.
+The archive supplies numeric segment values rather than a textual numeric-to-name lookup table. `src/neuroanatx/catalogs/thu-cerebral-mra-segments.json` therefore explicitly records a **project correspondence**, based on the author's arterial diagram, source MRA, categorical topology and delivered landmark endpoints. Original numeric IDs remain in structure names and provenance. The correspondence includes bilateral ACA A1/A2, MCA M1, posterior communicating artery, PCA P1/P2A and ICA C5/C6/C7 courses, with anterior communicating and basilar segments.
 
 For the first three constructed cases, distances from the proposed original endpoint points to their associated label voxel centers range up to 1.600 mm. This supports a geometric relationship but does not independently establish all artery names or segment definitions. Engineering checks and instructor interpretation have separate receipts. Exact-case introductory suitability does not approve the full numeric correspondence catalog.
 
@@ -26,12 +26,12 @@ Twenty-one of the 109 delivered cases contain all twenty nonzero values. The rem
 
 ## Reproduce and use
 
-Activate the dedicated NeuroImage environment, then run:
+Activate the dedicated NeuroAnatX environment, then run:
 
 ```bash
-neuroimage acquire thu_mra_case009 --data-root /path/to/data
-neuroimage build thu_mra_case009 --data-root /path/to/data --workers 2
-neuroimage workspace --data-root /path/to/data --state-root /path/to/ssd/state
+neuroanatx acquire thu_mra_case009 --data-root /path/to/data
+neuroanatx build thu_mra_case009 --data-root /path/to/data --workers 2
+neuroanatx workspace --data-root /path/to/data --state-root /path/to/ssd/state
 ```
 
 Open the matching source through **Browse anatomy**; use the [current browser guide](getting-started.md) for display and scene controls. Any delivered three-digit case ID from 001 to 109 can be used in these commands.
@@ -44,4 +44,4 @@ python scripts/export_native_mra_projection.py \
   --first-slice 18 --stop-slice 64 --selected-value 1
 ```
 
-The optional projection utility is included in the software source archive. Its Matplotlib dependency closure is pinned in `requirements-teaching.lock.txt`; install it in the dedicated NeuroImage environment. Ordinary atlas construction, browsing and the browser's credited image export use the core runtime.
+The optional projection utility is included in the software source archive. Its Matplotlib dependency closure is pinned in `requirements-teaching.lock.txt`; install it in the dedicated NeuroAnatX environment. Ordinary atlas construction, browsing and the browser's credited image export use the core runtime.

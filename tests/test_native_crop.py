@@ -4,7 +4,7 @@ import nibabel as nib
 import numpy as np
 import pytest
 
-from neuroimage.geometry import NativeVolume, crop_native_volume
+from neuroanatx.geometry import NativeVolume, crop_native_volume
 
 
 def test_native_crop_preserves_asymmetric_rotated_grid():
@@ -33,7 +33,7 @@ def test_native_crop_rejects_implicit_or_invalid_indices(change):
 
 
 from test_independent_regions import region_source, construct
-from neuroimage.validation import validate_package
+from neuroanatx.validation import validate_package
 
 def test_explicit_reference_crop_matches_original_source_fields(region_source):
     root, imported = region_source

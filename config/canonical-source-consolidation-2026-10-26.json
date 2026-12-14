@@ -3,7 +3,7 @@
   "purpose": "Consolidate expanded structures into the original source identity; preserve old package files for saved scenes.",
   "sources": {
     "mida": {
-      "canonical_recipe": "src/neuroimage/recipes/mida.json",
+      "canonical_recipe": "src/neuroanatx/recipes/mida.json",
       "canonical_recipe_sha256": "429878dee840539b7fca3939df3e22c29bb97024117fb809f915263760bf1dd6",
       "version": "4",
       "structure_count": 53,
@@ -54,7 +54,7 @@
       "seconds": 27.883
     },
     "z_anatomy": {
-      "canonical_recipe": "src/neuroimage/recipes/z_anatomy.json",
+      "canonical_recipe": "src/neuroanatx/recipes/z_anatomy.json",
       "canonical_recipe_sha256": "7f15d699869664a6b1ee77e7d8b2e304025c0eff6173ffc3795adeb72a23db30",
       "version": "1.1.0-detail",
       "structure_count": 398,

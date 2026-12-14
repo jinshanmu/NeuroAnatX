@@ -14,7 +14,7 @@ import platform
 import h5py
 import numpy as np
 
-from neuroimage.build import atomic_json, utc_now
+from neuroanatx.build import atomic_json, utc_now
 
 
 def json_value(value):

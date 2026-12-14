@@ -56,13 +56,13 @@ Existing scene files, saved browser records, notebooks and teaching records are 
 
 ### Start the preserved development tools
 
-Use the independent development checkout and the existing `NeuroImage` Conda environment. Its frontend must be built from that checkout. Start its source implementation with `PYTHONPATH=src`, a separate port and a separate state root; the currently installed formal wheel is not the development application.
+Use the independent development checkout and the existing `NeuroAnatX` Conda environment. Its frontend must be built from that checkout. Start its source implementation with `PYTHONPATH=src`, a separate port and a separate state root; the currently installed formal wheel is not the development application.
 
 ```bash
-conda activate NeuroImage
-cd /path/to/release-testing/NeuroImage
-PYTHONPATH=src neuroimage workspace --data-root /path/to/data/NeuroImage \
-  --state-root /path/to/ssd/NeuroImage-development-state --port 8766
+conda activate NeuroAnatX
+cd /path/to/release-testing/NeuroAnatX
+PYTHONPATH=src neuroanatx workspace --data-root /path/to/data/NeuroAnatX \
+  --state-root /path/to/ssd/NeuroAnatX-development-state --port 8766
 ```
 
 Browser storage belongs to its profile and service address, so the separate development port has its own browser store. Existing records at the original address remain untouched.

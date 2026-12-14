@@ -1,6 +1,6 @@
 # Community conduct
 
-NeuroImage welcomes contributions from learners, educators, clinicians, researchers and software developers. Treat people with respect, explain technical disagreements with evidence, and acknowledge the work of original data and software authors.
+NeuroAnatX welcomes contributions from learners, educators, clinicians, researchers and software developers. Treat people with respect, explain technical disagreements with evidence, and acknowledge the work of original data and software authors.
 
 Use considerate language. Harassment, threats, discriminatory remarks, unwanted personal attention and publication of another person's private information are unacceptable in project discussions and events. Keep reports and examples free of personal or patient information.
 

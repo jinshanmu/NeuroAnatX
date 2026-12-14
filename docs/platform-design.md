@@ -23,7 +23,7 @@ flowchart LR
 
 Each package retains its own native space. The common RAS millimetre convention is a coordinate description, not a registration between subjects or templates. Side-by-side comparison has independent selection, position, contrast and scene state in each panel. A shared name such as MNI does not establish correspondence.
 
-Python modules separate source acquisition, catalogue adapters, construction, contracts, numerical validation, package discovery and review materials. The React/TypeScript viewer uses NiiVue 0.69.0 and local static assets. Browsing requires no external service. Source acquisition and construction use the CLI; the browser discovers and opens existing local atlas packages. Python uses the independent `NeuroImage` environment; the frontend toolchain and build caches stay on SSD, while originals and atlas products stay on HDD.
+Python modules separate source acquisition, catalogue adapters, construction, contracts, numerical validation, package discovery and review materials. The React/TypeScript viewer uses NiiVue 0.69.0 and local static assets. Browsing requires no external service. Source acquisition and construction use the CLI; the browser discovers and opens existing local atlas packages. Python uses the independent `NeuroAnatX` environment; the frontend toolchain and build caches stay on SSD, while originals and atlas products stay on HDD.
 
 ## Source coverage
 
@@ -66,7 +66,7 @@ Users control structure visibility, opacity, contrast, layout, 3D magnification 
 
 The formal browser retains anatomical viewing controls and access to source introductions through home dataset pages. Its footer scene tools, image exports and MRI interaction-hint/Ready footer are preserved in `codex/release-testing` at commit `006221e`; the model status and selected-object controls remain in the formal viewer. Development exports retain the rendered image, exact scene, source/processing declarations, rendering policy, license notices and scene notes. Existing saved records are retained, and formal CLI startup still opens historical scenes. See the [preservation record](development/anatomy-release-simplification.md#viewer-footer-update-2026-10-24).
 
-`neuroimage library` discovers existing complete and interrupted builds. `neuroimage locate` finds the exact package required by a saved scene. Completed construction reuses intact assets without decompression or geometry work. Startup always checks every asset hash and may reuse unchanged successful geometry checks; explicit validation recomputes geometry.
+`neuroanatx library` discovers existing complete and interrupted builds. `neuroanatx locate` finds the exact package required by a saved scene. Completed construction reuses intact assets without decompression or geometry work. Startup always checks every asset hash and may reuse unchanged successful geometry checks; explicit validation recomputes geometry.
 
 ## Next bounded increments
 

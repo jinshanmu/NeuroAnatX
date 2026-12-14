@@ -7,10 +7,10 @@ import urllib.request
 
 import pytest
 
-from neuroimage.cli import main
-from neuroimage.adapters import recipe_names
-from neuroimage.server import create_server
-from neuroimage.workspace import JobRequest, Workspace
+from neuroanatx.cli import main
+from neuroanatx.adapters import recipe_names
+from neuroanatx.server import create_server
+from neuroanatx.workspace import JobRequest, Workspace
 
 
 def test_release_inventory_contains_only_enabled_sources_and_preserves_archives():
@@ -37,7 +37,7 @@ def test_release_inventory_contains_only_enabled_sources_and_preserves_archives(
     # Source exclusion changes the current release, not its dated provenance.
     archive = json.loads((root / "config/anatomy-detail-inventory-2026-10-15.json").read_text())
     assert archive["source_count"] == 39
-    recipes = root / "src/neuroimage/recipes"
+    recipes = root / "src/neuroanatx/recipes"
     assert len(list(recipes.glob("nextbrain_*.json"))) == 11
     assert all((recipes / (name + ".json")).is_file() for name in
                ("ixi_mra", "hba_native", "mesoveins", "venat", "mouches_arteries"))
@@ -65,7 +65,7 @@ def test_retired_routes_and_history_preserve_files(tmp_path, status):
     folder = state / "jobs" / ident
     folder.mkdir(parents=True)
     notebook = data / "original-notebook.json"
-    notebook.write_text('{"kind":"neuroimage-teaching-notebook","title":"Retained original"}')
+    notebook.write_text('{"kind":"neuroanatx-teaching-notebook","title":"Retained original"}')
     job_path = folder / "status.json"
     job_path.write_text(json.dumps({
         "id": ident, "status": status, "started_utc": "2026-10-19T00:00:00Z",
@@ -85,7 +85,7 @@ def test_retired_routes_and_history_preserve_files(tmp_path, status):
         assert catalog["jobs"] == [] and catalog["jobs_total"] == 0
         assert {source["id"] for source in catalog["sources"]} == set(recipe_names())
         assert not any(source["id"].startswith("nextbrain_") for source in catalog["sources"])
-        headers = {"Content-Type": "application/json", "Origin": url, "X-NeuroImage-Token": catalog["session_token"]}
+        headers = {"Content-Type": "application/json", "Origin": url, "X-NeuroAnatX-Token": catalog["session_token"]}
         for route in ("/teaching", "/teaching/old", "/courses", "/courses/old",
                       "/courses/old/open", "/courses/old/preview", "/content/" + ident):
             for method in ("GET", "POST"):

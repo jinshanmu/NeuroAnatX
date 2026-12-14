@@ -5,9 +5,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from neuroimage.build import sha256
-from neuroimage.model_geometry import read_source_geometry
-from neuroimage.stl_extract import extract_source, read_binary_stl
+from neuroanatx.build import sha256
+from neuroanatx.model_geometry import read_source_geometry
+from neuroanatx.stl_extract import extract_source, read_binary_stl
 
 
 def fixture(path):

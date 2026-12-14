@@ -11,10 +11,10 @@ import nrrd
 import numpy as np
 import pytest
 
-from neuroimage import adapters
-from neuroimage.adapters import load_recipe, spl_catalog
-from neuroimage.build import build_atlas
-from neuroimage.validation import validate_package
+from neuroanatx import adapters
+from neuroanatx.adapters import load_recipe, spl_catalog
+from neuroanatx.build import build_atlas
+from neuroanatx.validation import validate_package
 
 
 ROOT = Path(__file__).resolve().parents[1]

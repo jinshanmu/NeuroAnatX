@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from neuroimage.setup import manual_requirements, quickstart, storage_settings
+from neuroanatx.setup import manual_requirements, quickstart, storage_settings
 
 
 def test_manual_download_plan_is_read_only_and_describes_exact_destination(tmp_path):
@@ -42,8 +42,8 @@ def test_quickstart_rejects_excluded_sources_without_touching_existing_data(
     original = data / "preserved-source-original.bin"
     original.write_bytes(b"Preserved original source bytes")
     events = []
-    monkeypatch.setattr("neuroimage.setup.acquire", lambda *args, **kwargs: events.append("acquire"))
-    monkeypatch.setattr("neuroimage.setup.build_atlas", lambda *args, **kwargs: events.append("build"))
+    monkeypatch.setattr("neuroanatx.setup.acquire", lambda *args, **kwargs: events.append("acquire"))
+    monkeypatch.setattr("neuroanatx.setup.build_atlas", lambda *args, **kwargs: events.append("build"))
     with pytest.raises(ValueError, match="excluded"):
         quickstart(recipe, data, state, dry_run=dry_run)
     assert events == []
@@ -59,10 +59,10 @@ def test_quickstart_uses_shared_acquisition_construction_and_validation(tmp_path
     policy.write_text(json.dumps({"hdd_minimum_free_gib": 0, "ssd_minimum_free_gib": 0}))
     events = []
     manifest = data / "manifest.json"
-    monkeypatch.setattr("neuroimage.setup.installation_report", lambda **kwargs: {"ready": True})
-    monkeypatch.setattr("neuroimage.setup.acquire", lambda *args, **kwargs: events.append(("acquire", kwargs)))
-    monkeypatch.setattr("neuroimage.setup.build_atlas", lambda *args, **kwargs: events.append(("build", kwargs)) or manifest)
-    monkeypatch.setattr("neuroimage.validation.validate_package", lambda *args, **kwargs: events.append(("validate", kwargs)) or SimpleNamespace(dataset_id="cerebra", package_version="exact-version", structures=[1]))
+    monkeypatch.setattr("neuroanatx.setup.installation_report", lambda **kwargs: {"ready": True})
+    monkeypatch.setattr("neuroanatx.setup.acquire", lambda *args, **kwargs: events.append(("acquire", kwargs)))
+    monkeypatch.setattr("neuroanatx.setup.build_atlas", lambda *args, **kwargs: events.append(("build", kwargs)) or manifest)
+    monkeypatch.setattr("neuroanatx.validation.validate_package", lambda *args, **kwargs: events.append(("validate", kwargs)) or SimpleNamespace(dataset_id="cerebra", package_version="exact-version", structures=[1]))
     result = quickstart("cerebra", data, state, storage_policy=policy, workers=2)
     assert [event[0] for event in events] == ["acquire", "build", "validate"]
     assert events[0][1]["minimum_free_gib"] == 0

@@ -1,4 +1,4 @@
-NeuroImage frontend third-party notices
+NeuroAnatX frontend third-party notices
 
 Software licenses below apply to bundled dependencies and renderer assets. Source dataset licenses are separate and accompany each independently constructed atlas. The dependency closure may include optional format readers not used by the current NIfTI/GIFTI workflow.
 

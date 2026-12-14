@@ -2,7 +2,7 @@
 
 All enabled sources use the same command-line `recipes`, `acquire`, `build`, `validate` and `workspace` interfaces. The webpage opens prepared atlases and retains source and license references. The software contains their recipes and references; users obtain the original data under each source's current terms.
 
-Use `neuroimage recipes NAME` for the exact source version, input paths and license references. A `quickstart NAME ... --dry-run` reports the expected transfer and expansion budget for your existing library. Cases sharing an archive reuse that original archive and verified extracted inputs.
+Use `neuroanatx recipes NAME` for the exact source version, input paths and license references. A `quickstart NAME ... --dry-run` reports the expected transfer and expansion budget for your existing library. Cases sharing an archive reuse that original archive and verified extracted inputs.
 
 | Dataset family | Recipe configurations | Acquisition through CLI | Additional construction dependency |
 | --- | --- | --- | --- |

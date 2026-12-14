@@ -150,7 +150,7 @@ async page => {
     assert(regionalRoute.get('view') === 'atlas' && regionalRoute.get('atlas')?.startsWith(blockId + '-') && !regionalRoute.has('group'),
       'The direct dataset atlas button added an anatomical group or changed its source.');
     assert(await page.getByRole('button', {name:'Dataset details',exact:true}).count() === 0, 'The model retained the Dataset details shortcut.');
-    await page.getByRole('link', {name:'NeuroImage home',exact:true}).click(); await homeReady();
+    await page.getByRole('link', {name:'NeuroAnatX home',exact:true}).click(); await homeReady();
     await page.locator('.dataset-sidebar').getByRole('button', {name:'BigBrain',exact:true}).click();
     await page.locator('.dataset-detail').getByRole('heading', {name:'About this dataset',exact:true}).waitFor();
     assert(await page.locator('.dataset-detail .dataset-case').count() === 1,

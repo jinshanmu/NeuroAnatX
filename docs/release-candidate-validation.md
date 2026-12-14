@@ -1,6 +1,6 @@
 # Release candidate 1.0.0
 
-This is a local author-review candidate, not a published release. The verified environment is Linux x86_64, Python 3.12 in the dedicated NeuroImage environment, Node 24.21.0 and Chromium with WebGL2.
+This is a local author-review candidate, not a published release. The verified environment is Linux x86_64, Python 3.12 in the dedicated NeuroAnatX environment, Node 24.21.0 and Chromium with WebGL2.
 
 ## Verification
 

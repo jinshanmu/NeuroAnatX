@@ -2,7 +2,7 @@ import { beforeEach, afterEach, expect, it, vi } from 'vitest'
 import { IDBFactory, IDBObjectStore } from 'fake-indexeddb'
 import { readBrowserContent, removeBrowserContent, saveBrowserContent } from './browserStorage'
 
-const key = 'neuroimage:scene:package-v1'
+const key = 'neuroanatx:scene:package-v1'
 let legacy: Map<string, string>
 beforeEach(() => {
   legacy = new Map()
@@ -15,13 +15,13 @@ beforeEach(() => {
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals() })
 
 it('reads a legacy file without modifying it, then migrates only the explicitly saved key', async () => {
-  legacy.set(key, 'old scene'); legacy.set('neuroimage:notebook:other', 'other work')
+  legacy.set(key, 'old scene'); legacy.set('neuroanatx:notebook:other', 'other work')
   expect(await readBrowserContent(key)).toBe('old scene')
   expect(legacy.get(key)).toBe('old scene')
   await saveBrowserContent(key, 'new scene')
   expect(await readBrowserContent(key)).toBe('new scene')
   expect(legacy.has(key)).toBe(false)
-  expect(legacy.get('neuroimage:notebook:other')).toBe('other work')
+  expect(legacy.get('neuroanatx:notebook:other')).toBe('other work')
 })
 
 it('round-trips a record larger than the previous localStorage failure size', async () => {

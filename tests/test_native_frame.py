@@ -5,9 +5,9 @@ import nibabel as nib
 import numpy as np
 import pytest
 
-from neuroimage import build as pipeline
-from neuroimage.adapters import ImportedDataset
-from neuroimage.validation import validate_geometry, validate_package
+from neuroanatx import build as pipeline
+from neuroanatx.adapters import ImportedDataset
+from neuroanatx.validation import validate_geometry, validate_package
 
 
 @pytest.fixture

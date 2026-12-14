@@ -247,7 +247,7 @@ export class SourceDepthNiivue extends StreamlineNiivue {
     if (!this.uiData.mouseDepthPicker || !this.meshes.length) { super.drawMesh3D(...args); return }
     const original = this.pickingMeshShader, dither = this.gl.isEnabled(this.gl.DITHER)
     try {
-      this.sourceDepthShader ??= this.createCustomMeshShader(depthFragment, 'NeuroImage source depth')
+      this.sourceDepthShader ??= this.createCustomMeshShader(depthFragment, 'NeuroAnatX source depth')
       this.pickingMeshShader = this.sourceDepthShader.shader
       this.gl.disable(this.gl.DITHER)
       this.withDepthPickScissor(() => super.drawMesh3D(...args))

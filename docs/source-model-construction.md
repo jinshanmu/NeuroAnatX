@@ -14,12 +14,12 @@ The initial base-stage package retains original mesh vertices and polygons. Blen
 
 ## Units and construction
 
-Use the independent `NeuroImage` Conda environment for project code. Blender `5.2.2 LTS` is a separately recorded application runtime with its own embedded Python; it is not a replacement project environment. Install the declared Blender version using its official application distribution and keep the executable on the local path. Construction checks the exact version string.
+Use the independent `NeuroAnatX` Conda environment for project code. Blender `5.2.2 LTS` is a separately recorded application runtime with its own embedded Python; it is not a replacement project environment. Install the declared Blender version using its official application distribution and keep the executable on the local path. Construction checks the exact version string.
 
 ```bash
-conda run -n NeuroImage python -m neuroimage acquire z_anatomy --data-root /path/to/imaging-data
-conda run -n NeuroImage python -m neuroimage build z_anatomy --data-root /path/to/imaging-data --workers 2
-conda run -n NeuroImage python -m neuroimage validate /path/to/imaging-data/derivatives/z_anatomy/VERSION/manifest.json
+conda run -n NeuroAnatX python -m neuroanatx acquire z_anatomy --data-root /path/to/imaging-data
+conda run -n NeuroAnatX python -m neuroanatx build z_anatomy --data-root /path/to/imaging-data --workers 2
+conda run -n NeuroAnatX python -m neuroanatx validate /path/to/imaging-data/derivatives/z_anatomy/VERSION/manifest.json
 ```
 
 Acquisition uses source hashes and reuses existing files. The recipe reserves a 3 GiB additional construction peak plus the configured HDD safety floor. Blender runs with factory settings, automatic embedded scripts disabled and bounded worker threads. The original source declares metric units with scale length 1.0. Original object coordinates and world matrices are retained; the explicit metric transform multiplies world meters by 1000. A few source matrix last rows differ from affine `[0, 0, 0, 1]` by approximately `6e-8`; only this numerical homogeneous row is canonicalized. The original matrix and discrepancy remain in provenance. Blender's own three-component affine multiplication independently checks the transformation.

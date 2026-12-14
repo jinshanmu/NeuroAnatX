@@ -1,5 +1,5 @@
-# Optional native projection export runtime, verified in NeuroImage.
-# Install only in the dedicated NeuroImage environment.
+# Optional native projection export runtime, verified in NeuroAnatX.
+# Install only in the dedicated NeuroAnatX environment.
 -r requirements-core.lock.txt
 contourpy==1.4.0
 cycler==0.12.1

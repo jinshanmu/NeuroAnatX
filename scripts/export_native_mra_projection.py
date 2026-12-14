@@ -9,8 +9,8 @@ import matplotlib.pyplot as plt
 import nibabel as nib
 import numpy as np
 
-from neuroimage.build import atomic_json, sha256, utc_now
-from neuroimage.contracts import Manifest
+from neuroanatx.build import atomic_json, sha256, utc_now
+from neuroanatx.contracts import Manifest
 
 
 def main():

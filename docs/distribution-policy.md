@@ -1,6 +1,6 @@
 # Code-only software and independently acquired data
 
-NeuroImage source code and software packages use Apache-2.0. Users obtain their own datasets and use the software to construct and browse local atlas packages. Every dataset has equal development status and its own license record.
+NeuroAnatX source code and software packages use Apache-2.0. Users obtain their own datasets and use the software to construct and browse local atlas packages. Every dataset has equal development status and its own license record.
 
 ## Distribution boundary
 

@@ -14,24 +14,24 @@ describe('nearest-layer transparent surface shader contract', () => {
     const original = source
     const built = oitAccumulationFragment(source)
     expect(source).toBe(original)
-    expect(built).toContain('void neuroimageSourceColor() { color = vec4(vClr.rgb, opacity); }')
-    expect(built).toContain('neuroimageSourceColor();')
-    expect(built).toContain('neuroimageFront = vec4(color.rgb * a, a);')
-    expect(built).toContain('neuroimageLayers.r = -log(max(1.0 - a, 0.000001));')
-    expect(built).toContain('uniform highp sampler2D neuroimageNearestDepth;')
-    expect(built).toContain('uniform highp sampler2D neuroimageOpaqueDepth;')
-    expect(OIT_RESOLVE_FRAGMENT).toContain('uniform highp sampler2D neuroimageNearestDepth;')
+    expect(built).toContain('void neuroanatxSourceColor() { color = vec4(vClr.rgb, opacity); }')
+    expect(built).toContain('neuroanatxSourceColor();')
+    expect(built).toContain('neuroanatxFront = vec4(color.rgb * a, a);')
+    expect(built).toContain('neuroanatxLayers.r = -log(max(1.0 - a, 0.000001));')
+    expect(built).toContain('uniform highp sampler2D neuroanatxNearestDepth;')
+    expect(built).toContain('uniform highp sampler2D neuroanatxOpaqueDepth;')
+    expect(OIT_RESOLVE_FRAGMENT).toContain('uniform highp sampler2D neuroanatxNearestDepth;')
     expect(built.match(/layout\(location=/g)).toHaveLength(3)
   })
 
   it('retains identical cutaway tests in source and nearest-depth programs', () => {
     const built = oitAccumulationFragment(source)
-    const predicate = 'if (neuroimageHasCut && dot(vec4(vP.xyz, 1.0), neuroimageCutPlane) > 0.0) discard;'
+    const predicate = 'if (neuroanatxHasCut && dot(vec4(vP.xyz, 1.0), neuroanatxCutPlane) > 0.0) discard;'
     expect(built).toContain(predicate)
     expect(OIT_DEPTH_FRAGMENT).toContain(predicate)
-    const declared = source.replace('out vec4 color;', 'in vec4 vP;\nuniform vec4 neuroimageCutPlane;\nout vec4 color;')
+    const declared = source.replace('out vec4 color;', 'in vec4 vP;\nuniform vec4 neuroanatxCutPlane;\nout vec4 color;')
     expect(oitAccumulationFragment(declared).match(/in vec4 vP;/g)).toHaveLength(1)
-    expect(oitAccumulationFragment(declared).match(/uniform vec4 neuroimageCutPlane;/g)).toHaveLength(1)
+    expect(oitAccumulationFragment(declared).match(/uniform vec4 neuroanatxCutPlane;/g)).toHaveLength(1)
   })
 
   it('fails closed when a custom source program does not have the pinned color/main contract', () => {
@@ -41,8 +41,8 @@ describe('nearest-layer transparent surface shader contract', () => {
 
   it('resolves premultiplied nearest color with a vanishing deeper contribution as alpha approaches one', () => {
     expect(OIT_RESOLVE_FRAGMENT).toContain('front.rgb + (1.0 - frontAlpha) * behindColor * behindAlpha')
-    expect(OIT_RESOLVE_FRAGMENT).toContain('gl_FragDepth = texelFetch(neuroimageNearestDepth, p, 0).r;')
-    expect(OIT_RESOLVE_FRAGMENT).toContain('ivec2(gl_FragCoord.xy) - neuroimageViewportOrigin')
+    expect(OIT_RESOLVE_FRAGMENT).toContain('gl_FragDepth = texelFetch(neuroanatxNearestDepth, p, 0).r;')
+    expect(OIT_RESOLVE_FRAGMENT).toContain('ivec2(gl_FragCoord.xy) - neuroanatxViewportOrigin')
     expect(OIT_RESOLVE_VERTEX).toContain('gl_VertexID')
   })
 })

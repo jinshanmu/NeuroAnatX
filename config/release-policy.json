@@ -25,7 +25,7 @@
   "exclude_files": [
     "config/storage.local.json",
     ".env",
-    "src/neuroimage/demo.py",
+    "src/neuroanatx/demo.py",
     "tests/test_demo.py",
     "scripts/prepare_release_model_fixture.py",
     "TEST_BRANCH_README.txt"

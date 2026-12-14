@@ -8,7 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import zipfile
 import pytest
-from neuroimage import acquire as acquisition
+from neuroanatx import acquire as acquisition
 
 
 def digest(data):
@@ -121,7 +121,7 @@ def test_reused_archive_selectively_extracts_and_records_receipt(tmp_path, recip
     assert not (tmp_path / "not-selected.bin").exists()
     second = acquisition.acquire("synthetic", tmp_path, minimum_free_gib=0)
     assert second["expanded"][0]["status"] == "reused"
-    assert json.loads((tmp_path / "downloads/synthetic/neuroimage-acquisition.json").read_text())["status"] == "complete"
+    assert json.loads((tmp_path / "downloads/synthetic/neuroanatx-acquisition.json").read_text())["status"] == "complete"
 
 
 def test_selected_member_traversal_is_rejected(tmp_path, recipe):
@@ -138,12 +138,12 @@ def test_dry_run_and_capacity_failure_do_not_expand(tmp_path, recipe):
     assert not (tmp_path / "raw").exists()
     with pytest.raises(ValueError, match="safety floor"):
         acquisition.acquire("synthetic", tmp_path, minimum_free_gib=1e9)
-    assert not (tmp_path / "downloads/synthetic/neuroimage-acquisition.json").exists()
+    assert not (tmp_path / "downloads/synthetic/neuroanatx-acquisition.json").exists()
 
 
 def test_partial_symlink_is_not_overwritten(tmp_path, recipe):
     # This tiny text-only check needs symlinks; some data drives do not support them.
-    with TemporaryDirectory(prefix="neuroimage-acquire-link-") as directory:
+    with TemporaryDirectory(prefix="neuroanatx-acquire-link-") as directory:
         root = Path(directory)
         original = root / "original.txt"; original.write_text("preserve")
         output = root / "raw/synthetic"; output.mkdir(parents=True)
@@ -159,7 +159,7 @@ def test_extraction_conflict_records_failure_without_replacing_original(tmp_path
     with pytest.raises(ValueError, match="preserved"):
         acquisition.acquire("synthetic", tmp_path, minimum_free_gib=0)
     assert target.read_bytes() == b"user original"
-    receipt = json.loads((tmp_path / "downloads/synthetic/neuroimage-acquisition.json").read_text())
+    receipt = json.loads((tmp_path / "downloads/synthetic/neuroanatx-acquisition.json").read_text())
     assert receipt["status"] == "failed" and receipt["error_type"] == "ValueError"
 
 

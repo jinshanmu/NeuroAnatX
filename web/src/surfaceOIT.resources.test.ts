@@ -163,7 +163,7 @@ function fixture() {
   const compile = vi.fn((fragment: string, name: string) => {
     const program = gl.createProgram(); program.name = name
     for (const text of ['source mesh vertex', fragment]) { const shader = gl.createShader(0); gl.shaderSource(shader, text); gl.attachShader(program, shader) }
-    const names = ['mvpMtx', 'normMtx', 'opacity', 'matCap', 'neuroimageHasCut', 'neuroimageCutPlane', 'neuroimageNearestDepth', 'neuroimageOpaqueDepth', 'neuroimageDepthEpsilon']
+    const names = ['mvpMtx', 'normMtx', 'opacity', 'matCap', 'neuroanatxHasCut', 'neuroanatxCutPlane', 'neuroanatxNearestDepth', 'neuroanatxOpaqueDepth', 'neuroanatxDepthEpsilon']
     return { Name: name, Frag: fragment, shader: { program, uniforms: Object.fromEntries(names.map(key => [key, gl.getUniformLocation(program, key)])), use: () => gl.useProgram(program) } }
   })
   const viewer = { gl: gl as unknown as WebGL2RenderingContext, createCustomMeshShader: compile, matCapTexture: { id: -99, kind: 'matcap' } } as unknown as Pick<Niivue, 'gl' | 'createCustomMeshShader' | 'matCapTexture'>
@@ -190,7 +190,7 @@ describe('SurfaceOIT resource ownership and actual manager draw pipeline', () =>
     expect(accumulation.every(draw => JSON.stringify(draw.buffers) === JSON.stringify([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1, gl.COLOR_ATTACHMENT2]))).toBe(true)
     expect(resolve).toMatchObject({ kind: 'resolve', fbo: null, depth: true, depthWrite: false, blend: true, viewport: [10, 20, 320, 240], scissor: [10, 20, 90, 80] })
     expect(gl.uniform1f.mock.calls.some(([location, value]) => location.name === 'opacity' && value === .95)).toBe(true)
-    expect(gl.uniform4fv.mock.calls.some(([location, value]) => location.name === 'neuroimageCutPlane' && Array.from(value as ArrayLike<number>).join(',') === '1,0,0,-2')).toBe(true)
+    expect(gl.uniform4fv.mock.calls.some(([location, value]) => location.name === 'neuroanatxCutPlane' && Array.from(value as ArrayLike<number>).join(',') === '1,0,0,-2')).toBe(true)
     expect(compile).toHaveBeenCalledTimes(2)
     expect(gl.state()).toEqual(before)
   })

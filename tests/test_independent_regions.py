@@ -5,10 +5,10 @@ import nibabel as nib
 import numpy as np
 import pytest
 
-from neuroimage import build as pipeline
-from neuroimage.adapters import ImportedDataset, independent_catalog
-from neuroimage.contracts import Manifest
-from neuroimage.validation import validate_geometry, validate_package
+from neuroanatx import build as pipeline
+from neuroanatx.adapters import ImportedDataset, independent_catalog
+from neuroanatx.contracts import Manifest
+from neuroanatx.validation import validate_geometry, validate_package
 
 
 @pytest.fixture
@@ -57,7 +57,7 @@ def test_overlap_threshold_value_retention_and_resume(region_source, monkeypatch
         expected = np.asanyarray(nib.load(region_source[1].input_paths[volume.id]).dataobj)
         actual = np.asanyarray(nib.load(path.parent / volume.file).dataobj)
         np.testing.assert_array_equal(actual, expected)
-    from neuroimage import region_build
+    from neuroanatx import region_build
     monkeypatch.setattr(region_build, "read_volume", lambda *_a, **_k: pytest.fail("Complete package must reuse verified assets"))
     assert construct(region_source) == path
 
@@ -156,7 +156,7 @@ def test_mask_origin_and_probability_units_must_be_explicitly_supported(region_s
 
 
 def test_region_review_keeps_independent_semantics(region_source):
-    from neuroimage.review import prepare_review, read_plan
+    from neuroanatx.review import prepare_review, read_plan
     path = construct(region_source)
     packet = prepare_review(path, region_source[0], limit=2, minimum_free_gib=0)
     root = Path(packet)

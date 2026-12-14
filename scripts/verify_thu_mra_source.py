@@ -9,8 +9,8 @@ import numpy as np
 import SimpleITK as sitk
 from scipy.spatial import cKDTree
 
-from neuroimage.build import atomic_json, sha256, utc_now
-from neuroimage.validation import validate_package
+from neuroanatx.build import atomic_json, sha256, utc_now
+from neuroanatx.validation import validate_package
 
 
 def landmark_observation(ident, point, image, declared_outside):
@@ -82,7 +82,7 @@ def main():
     observed_outside = [item for item in landmark_checks if not item['inside_source_image']]
     if {item['id'] for item in observed_outside} != {item['id'] for item in declared_outside}:
         raise ValueError('Source crop-external landmark inventory differs from original coordinates')
-    catalog_path = Path(__file__).resolve().parents[1] / 'src/neuroimage/catalogs/thu-cerebral-mra-segments.json'
+    catalog_path = Path(__file__).resolve().parents[1] / 'src/neuroanatx/catalogs/thu-cerebral-mra-segments.json'
     catalog = json.loads(catalog_path.read_text())
     correspondence = []
     for item in catalog['segments']:

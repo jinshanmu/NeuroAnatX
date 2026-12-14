@@ -16,7 +16,7 @@ export async function exportModelImage(imageURL:string,manifest:SurfaceManifest,
     'Native XYZ follows the source model axes and the declared metric conversion. The complete coordinate definition accompanies this export.',
     ...manifest.sources.map(source=>source.title+' | '+source.version+' | '+source.license_name),
     ...(state.surfaceCutaway?[`Native XYZ display cutaway: axis ${['X','Y','Z'][state.surfaceCutaway.axis]}, ${state.surfaceCutaway.position_mm.toFixed(2)} mm. Open source surfaces; no generated cap.`]:[]),
-    'Package '+manifest.package_version+' | Viewer '+__NEUROIMAGE_VIEWER__.version,
+    'Package '+manifest.package_version+' | Viewer '+__NEUROANATX_VIEWER__.version,
     'Source attribution, complete licenses, processing and source-bound scene accompany this image.']
   canvas.width=Math.max(1000,image.width);context.font='15px sans-serif'
   const wrapped=lines.flatMap(line=>{
@@ -32,9 +32,9 @@ export async function exportModelImage(imageURL:string,manifest:SurfaceManifest,
     'anatomy.png':new Uint8Array(await blob.arrayBuffer()),
     'scene.json':strToU8(JSON.stringify(modelScene(manifest,state),null,2)),
     'provenance.json':strToU8(JSON.stringify(manifest,null,2)),
-    'rendering.json':strToU8(JSON.stringify(__NEUROIMAGE_VIEWER__,null,2)),
+    'rendering.json':strToU8(JSON.stringify(__NEUROANATX_VIEWER__,null,2)),
     'notes.txt':strToU8([state.note,'',...state.annotations.map((item,i)=>`${i+1}. ${item.text}\nSOURCE_XYZ mm: ${item.position_native_mm.join(', ')}\nSource object: ${item.structure_id??'none'}`)].join('\n')),
-    'README.txt':strToU8('NeuroImage independent model image export\n\nRetain all source licenses, attribution and processing records. Source licenses govern the derived image. SOURCE_XYZ retains the original source axes. Source annotation markers carry their original input, author-indicated endpoint and metric transform; added markers and notes record user observations. Scene restoration uses the exact original local model package. This export contains the image, source-bound scene, notes, processing metadata and attribution.\n'),
+    'README.txt':strToU8('NeuroAnatX independent model image export\n\nRetain all source licenses, attribution and processing records. Source licenses govern the derived image. SOURCE_XYZ retains the original source axes. Source annotation markers carry their original input, author-indicated endpoint and metric transform; added markers and notes record user observations. Scene restoration uses the exact original local model package. This export contains the image, source-bound scene, notes, processing metadata and attribution.\n'),
   }
   const sourceAnnotations=state.annotations.flatMap(item=>item.source_annotation?[item.source_annotation]:[])
   if(sourceAnnotations.length)files['source-annotations.json']=strToU8(JSON.stringify(sourceAnnotations,null,2))

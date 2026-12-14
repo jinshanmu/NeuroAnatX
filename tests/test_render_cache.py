@@ -8,8 +8,8 @@ import nibabel as nib
 import numpy as np
 import pytest
 
-from neuroimage.render_cache import RenderCache
-from neuroimage.validation import validate_package
+from neuroanatx.render_cache import RenderCache
+from neuroanatx.validation import validate_package
 from test_independent_regions import region_source, construct
 
 

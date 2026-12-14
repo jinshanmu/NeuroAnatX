@@ -33,7 +33,7 @@ SCRIPT = r'''async page => {
 }'''
 
 
-def capture_review(packet, *, cli="playwright-cli", session="neuroimage"):
+def capture_review(packet, *, cli="playwright-cli", session="neuroanatx"):
     root = Path(packet).resolve(); plan = read_plan(root)
     assembled = assemble_review(root)
     state_path = root / "capture-state.json"
@@ -42,7 +42,7 @@ def capture_review(packet, *, cli="playwright-cli", session="neuroimage"):
                or sha256(root / case["image_file"]) != state[case["id"]]["image_sha256"]
                or sha256(root / case["scene_file"]) != state[case["id"]]["scene_sha256"]]
     started = time.monotonic()
-    with tempfile.TemporaryDirectory(prefix="neuroimage-review-capture-") as work:
+    with tempfile.TemporaryDirectory(prefix="neuroanatx-review-capture-") as work:
         for offset in range(0, len(pending), 4):
             batch = pending[offset:offset+4]
             payload = {"package_id": plan["package_id"], "package_version": plan["package_version"], "cases": [

@@ -6,18 +6,18 @@ A new dataset should add a source recipe and a catalogue adapter while reusing c
 
 | Module | Responsibility |
 | --- | --- |
-| `src/neuroimage/recipes/*.json` | Source identity, versions, official links, acquisition pins, license evidence, native space and construction parameters |
-| `src/neuroimage/adapters.py` | Source catalogue parsing and the common `ImportedDataset` result |
-| `src/neuroimage/acquire.py` | Capacity planning, resumable downloads and selected archive members |
-| `src/neuroimage/geometry.py` | Explicit physical units, affines, scalar arrays and source-resolution surface extraction |
-| `src/neuroimage/streamlines.py`, `streamline_build.py`, `streamline_validation.py` | TrackVis header decoding, complete source preservation, indexed display levels and independent trajectory checks |
-| `src/neuroimage/build.py` | Content-addressed construction, checkpoints, output metadata and verified reuse |
-| `src/neuroimage/contracts.py` | Portable manifest fields and cross-field constraints |
-| `src/neuroimage/validation.py` | Actual asset, geometry, structure and lesson correspondence checks |
-| `src/neuroimage/lessons.py` | Draft sequences grounded in the structures present in a package |
+| `src/neuroanatx/recipes/*.json` | Source identity, versions, official links, acquisition pins, license evidence, native space and construction parameters |
+| `src/neuroanatx/adapters.py` | Source catalogue parsing and the common `ImportedDataset` result |
+| `src/neuroanatx/acquire.py` | Capacity planning, resumable downloads and selected archive members |
+| `src/neuroanatx/geometry.py` | Explicit physical units, affines, scalar arrays and source-resolution surface extraction |
+| `src/neuroanatx/streamlines.py`, `streamline_build.py`, `streamline_validation.py` | TrackVis header decoding, complete source preservation, indexed display levels and independent trajectory checks |
+| `src/neuroanatx/build.py` | Content-addressed construction, checkpoints, output metadata and verified reuse |
+| `src/neuroanatx/contracts.py` | Portable manifest fields and cross-field constraints |
+| `src/neuroanatx/validation.py` | Actual asset, geometry, structure and lesson correspondence checks |
+| `src/neuroanatx/lessons.py` | Draft sequences grounded in the structures present in a package |
 | `web/src/viewer.ts`, `scene.ts`, `notebook.ts` | Shared interaction, exact version-bound view states and user-authored teaching sequences |
 | `web/src/streamlines.ts`, `streamlineRenderer.ts` | Explicit trajectory boundaries, physical slab selection and per-bundle line rendering |
-| `src/neuroimage/review.py` | Source-bound materials for independent human review |
+| `src/neuroanatx/review.py` | Source-bound materials for independent human review |
 
 All datasets follow these interfaces. License terms are individual source metadata; they do not choose a platform tier or a separate implementation path.
 
@@ -27,11 +27,11 @@ Record the official dataset page, exact release, citation, download endpoints an
 
 Inspect delivered dimensions, scalar types, coded NIfTI forms or NRRD directions, units, label tables and probability definitions. Unknown units or contradictory transforms need an explicit source-supported resolution. A recipe's `nifti_units` or `nrrd_units` override requires `units_evidence`; it must not be an undocumented guess. Preserve original files on the data drive and record any mismatch or missing coverage.
 
-Use the dedicated `NeuroImage` environment. Estimate peak transfer, selected expansion and construction space before acquisition. Reuse verified local originals; the common acquisition command already implements resumable `.partial` downloads and SHA256 checks. A pinned local hash establishes repeatability, not publisher authentication.
+Use the dedicated `NeuroAnatX` environment. Estimate peak transfer, selected expansion and construction space before acquisition. Reuse verified local originals; the common acquisition command already implements resumable `.partial` downloads and SHA256 checks. A pinned local hash establishes repeatability, not publisher authentication.
 
 ## Add the recipe and catalogue
 
-Add a uniquely named JSON recipe under `src/neuroimage/recipes`. `load_recipe` and the CLI discover these bundled recipes by filename. The `adapter` value is dispatched explicitly by `import_dataset`; add a catalogue parser there and return the existing `ImportedDataset(recipe, input_paths, structures)` contract.
+Add a uniquely named JSON recipe under `src/neuroanatx/recipes`. `load_recipe` and the CLI discover these bundled recipes by filename. The `adapter` value is dispatched explicitly by `import_dataset`; add a catalogue parser there and return the existing `ImportedDataset(recipe, input_paths, structures)` contract.
 
 `input_paths` maps recipe input IDs to existing, verified paths under the configured data root. It is a runtime value and must not become a machine-specific path in the recipe. Acquisition recipes support pinned direct `files`, archive `members` selected for expansion, or an explicit official access URL for a file the user must obtain manually. Keep license snapshots under the same uniform license layout.
 
@@ -68,7 +68,7 @@ The builder selects declared source values, preserves native arrays and world ge
 
 Source/recipe bytes, relevant construction implementation and numerical library versions determine a package version. Changing construction code may create new versions when a package is rebuilt. Existing validated packages remain usable without reconstruction; keep them while scenes, notebooks or review packets refer to them. Serving, discovery and software release-number changes do not themselves change construction identity.
 
-The viewer should not need dataset-name branches for a source already described by the existing representation contract. Extend contracts and rendering behavior together when adding a new evidence type. Do not hide missing data behind a fabricated representation. Generate the updated manifest schema with `neuroimage schema` if the Python contract changes, and keep older supported schemas readable where their meaning remains clear.
+The viewer should not need dataset-name branches for a source already described by the existing representation contract. Extend contracts and rendering behavior together when adding a new evidence type. Do not hide missing data behind a fabricated representation. Generate the updated manifest schema with `neuroanatx schema` if the Python contract changes, and keep older supported schemas readable where their meaning remains clear.
 
 ## Validate the meaningful failure cases
 
@@ -77,11 +77,11 @@ Use small generated asymmetric fixtures for orientation, units, native target po
 Then exercise a real source through the same commands:
 
 ```bash
-neuroimage acquire <recipe> --data-root "$ATLAS_DATA_ROOT" --storage-policy config/storage-policy.json --dry-run
-neuroimage acquire <recipe> --data-root "$ATLAS_DATA_ROOT" --storage-policy config/storage-policy.json
-neuroimage build <recipe> --data-root "$ATLAS_DATA_ROOT" --workers 4 --storage-policy config/storage-policy.json
-neuroimage validate "$ATLAS_MANIFEST"
-neuroimage serve --atlas "$ATLAS_MANIFEST"
+neuroanatx acquire <recipe> --data-root "$ATLAS_DATA_ROOT" --storage-policy config/storage-policy.json --dry-run
+neuroanatx acquire <recipe> --data-root "$ATLAS_DATA_ROOT" --storage-policy config/storage-policy.json
+neuroanatx build <recipe> --data-root "$ATLAS_DATA_ROOT" --workers 4 --storage-policy config/storage-policy.json
+neuroanatx validate "$ATLAS_MANIFEST"
+neuroanatx serve --atlas "$ATLAS_MANIFEST"
 ```
 
 Repeat construction once to verify completed work is reused. Compare source arrays and transforms independently where a new conversion is introduced. Check actual browser interactions and rendered pixels, not only in-memory options: native coordinates and left/right presentation, 2D slice evidence, selected 3D surfaces, saved scenes and source-bearing exports. The reusable Playwright fixtures and independent pixel checks are described in [browser validation](development/browser-validation.md).

@@ -53,12 +53,12 @@ def installation_report(*, data_root=None, state_root=None, recipe=None, storage
     machine = platform.machine()
     check("platform", (sys.platform, machine) in {("linux", "x86_64"), ("darwin", "arm64")},
           f"{platform.system()} {machine}; supported platforms are macOS arm64 and Linux x86_64")
-    check("environment", Path(sys.prefix).name == "NeuroImage", "Use the dedicated NeuroImage Conda environment")
+    check("environment", Path(sys.prefix).name == "NeuroAnatX", "Use the dedicated NeuroAnatX Conda environment")
     check("python", sys.version_info[:2] == (3, 12), platform.python_version())
     web = Path(__file__).with_name("web") / "index.html"
     check("offline_viewer", web.is_file(), "Built browser assets are present" if web.is_file() else "Run the installer or install the wheel")
     dependencies = {}
-    pending = ["neuroimage-atlas", "numpy", "scipy", "nibabel", "pynrrd", "scikit-image", "pydantic", "pillow", "SimpleITK"]
+    pending = ["neuroanatx", "numpy", "scipy", "nibabel", "pynrrd", "scikit-image", "pydantic", "pillow", "SimpleITK"]
     while pending:
         name = pending.pop()
         canonical = canonicalize_name(name)
@@ -76,7 +76,7 @@ def installation_report(*, data_root=None, state_root=None, recipe=None, storage
                       f"{requirement.name} {version}; required {requirement.specifier or 'any version'}")
                 pending.append(requirement.name)
         except metadata.PackageNotFoundError:
-            check(name, False, "Install requirements-core.lock.txt in NeuroImage")
+            check(name, False, "Install requirements-core.lock.txt in NeuroAnatX")
     policy = storage_settings(storage_policy)
     for label, directory, floor in (("data", data_root, policy["hdd_minimum_free_gib"]),
                                      ("state", state_root, policy["ssd_minimum_free_gib"])):
@@ -107,7 +107,7 @@ def installation_report(*, data_root=None, state_root=None, recipe=None, storage
                 check("blender", True, f"{version} at {executable}")
         if source.get("adapter") == "source-hdf5-ct-labels":
             check("hdf5", util.find_spec("h5py") is not None, "Install requirements-source-inspection.lock.txt for original HDF5 CT")
-    return {"software": "NeuroImage Atlas", "version": __version__, "checks": checks,
+    return {"software": "NeuroAnatX", "version": __version__, "checks": checks,
             "dependencies": dependencies, "ready": all(c["status"] != "failed" for c in checks),
             "browser_check": "Open the local URL in a browser with WebGL2; rendering is checked in the browser"}
 

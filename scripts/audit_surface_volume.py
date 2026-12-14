@@ -6,8 +6,8 @@ from pathlib import Path
 
 import nibabel as nib
 
-from neuroimage.build import atomic_json, sha256, utc_now
-from neuroimage.geometry import signed_surface_volume
+from neuroanatx.build import atomic_json, sha256, utc_now
+from neuroanatx.geometry import signed_surface_volume
 
 
 def audit_one(item):

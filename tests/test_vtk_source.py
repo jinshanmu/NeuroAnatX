@@ -7,12 +7,12 @@ import nibabel as nib
 import numpy as np
 import pytest
 
-from neuroimage import adapters
-from neuroimage.adapters import load_recipe
-from neuroimage.build import build_atlas, sha256
-from neuroimage.model_geometry import read_source_geometry
-from neuroimage.validation import validate_package
-from neuroimage.vtk_extract import extract_source, read_source_vtk
+from neuroanatx import adapters
+from neuroanatx.adapters import load_recipe
+from neuroanatx.build import build_atlas, sha256
+from neuroanatx.model_geometry import read_source_geometry
+from neuroanatx.validation import validate_package
+from neuroanatx.vtk_extract import extract_source, read_source_vtk
 
 
 ROOT = Path(__file__).resolve().parents[1]

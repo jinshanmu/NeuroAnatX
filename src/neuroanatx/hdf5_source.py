@@ -8,7 +8,7 @@ def _h5py():
     try:
         import h5py
     except ImportError as exc:
-        raise ValueError("This source requires h5py; install neuroimage-atlas[hdf5] in the NeuroImage environment") from exc
+        raise ValueError("This source requires h5py; install neuroanatx[hdf5] in the NeuroAnatX environment") from exc
     return h5py
 
 

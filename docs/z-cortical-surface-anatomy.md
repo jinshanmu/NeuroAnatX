@@ -21,15 +21,15 @@ The three curricula provide source-bound selection, complete regional context, h
 Use the dedicated project environment and configured data drive:
 
 ```bash
-conda activate NeuroImage
-neuroimage acquire z_anatomy --data-root /path/to/data
-neuroimage build z_anatomy --data-root /path/to/data --workers 4
-neuroimage workspace --data-root /path/to/data --state-root /path/to/ssd/state
+conda activate NeuroAnatX
+neuroanatx acquire z_anatomy --data-root /path/to/data
+neuroanatx build z_anatomy --data-root /path/to/data --workers 4
+neuroanatx workspace --data-root /path/to/data --state-root /path/to/ssd/state
 ```
 
 The acquisition command verifies the retained source archive and file. Construction reserves 3 GiB above the configured data-drive safety floor. Original source educational geometry remains in its native XYZ frame with the explicit meter-to-millimeter conversion. The original source-author viewport geometry stage and any declared modifiers remain recorded, together with base vertices and polygon topology. The project applies source-preserving triangulation and retains the originals for independent verification.
 
-In the testing branch, prepare any of the three curricula with `neuroimage teaching prepare CURRICULUM --atlas MANIFEST --data-root DATA_ROOT`, or choose its exact compatible package in the testing branch teaching library. Use the matching regional plan for a saved course. The source cortical surface model and Julich, NextBrain or other MRI packages can be compared in independent native views. Their different structure definitions and coordinate frames remain explicit.
+In the testing branch, prepare any of the three curricula with `neuroanatx teaching prepare CURRICULUM --atlas MANIFEST --data-root DATA_ROOT`, or choose its exact compatible package in the testing branch teaching library. Use the matching regional plan for a saved course. The source cortical surface model and Julich, NextBrain or other MRI packages can be compared in independent native views. Their different structure definitions and coordinate frames remain explicit.
 
 ## Source checks and recovery
 

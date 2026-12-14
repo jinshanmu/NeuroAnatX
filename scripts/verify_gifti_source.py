@@ -6,7 +6,7 @@ from pathlib import Path
 import nibabel as nib
 import numpy as np
 
-from neuroimage.build import atomic_json, sha256, utc_now
+from neuroanatx.build import atomic_json, sha256, utc_now
 
 
 def verify(manifest_path, data_root):

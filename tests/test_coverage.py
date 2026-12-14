@@ -1,8 +1,8 @@
 """Source coverage and teaching availability must follow actual package contents."""
 import pytest
 
-from neuroimage.adapters import load_recipe
-from neuroimage.coverage import module_catalog, source_coverage, source_details, topic_catalog
+from neuroanatx.adapters import load_recipe
+from neuroanatx.coverage import module_catalog, source_coverage, source_details, topic_catalog
 
 
 EXCLUDED_IMAGE_DATASETS = ["ixi_mra", "hba_native", "mesoveins", "venat", "mouches_arteries", "inner_ear_ct_specimen1"]

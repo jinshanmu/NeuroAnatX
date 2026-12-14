@@ -1,8 +1,8 @@
 """Validate named source steps while keeping context distinct from targets."""
 import copy
 import pytest
-from neuroimage.adapters import load_recipe
-from neuroimage.lessons import make_lessons
+from neuroanatx.adapters import load_recipe
+from neuroanatx.lessons import make_lessons
 
 
 def test_source_model_lessons_use_available_targets_and_context():

@@ -73,7 +73,7 @@ class SurfaceGL {
 
 function fixture(matcap = false) {
   const gl = new SurfaceGL(), program = { name: 'surface-program' }
-  const shader = { program, isMatcap: matcap, uniforms: { mvpMtx: 'matrix', normMtx: 'normal', opacity: 'opacity', matCap: 'matcap-sampler', neuroimageCutPlane: 'cut-plane' }, use: () => gl.useProgram(program) } as unknown as NonNullable<Niivue['meshShaders'][number]['shader']>
+  const shader = { program, isMatcap: matcap, uniforms: { mvpMtx: 'matrix', normMtx: 'normal', opacity: 'opacity', matCap: 'matcap-sampler', neuroanatxCutPlane: 'cut-plane' }, use: () => gl.useProgram(program) } as unknown as NonNullable<Niivue['meshShaders'][number]['shader']>
   const viewer = { gl: gl as unknown as WebGL2RenderingContext, matCapTexture: { name: 'surface-matcap' } as WebGLTexture }
   const draw = (surface: NVMesh, alpha = 1, depth = true) => drawTranslucentSurface(viewer, surface, shader, identity, identity, surface.opacity * alpha, depth)
   return { gl, viewer, shader, draw }

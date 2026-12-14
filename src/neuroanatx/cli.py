@@ -9,7 +9,7 @@ from .build import build_atlas
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="neuroimage", description="Local normal intracranial anatomy atlas")
+    parser = argparse.ArgumentParser(prog="neuroanatx", description="Local normal intracranial anatomy atlas")
     parser.add_argument("--version", action="version", version=__version__)
     sub = parser.add_subparsers(dest="command", required=True)
     doctor = sub.add_parser("doctor", help="Check the environment, viewer, dependencies and selected storage")
@@ -71,7 +71,7 @@ def main(argv=None):
     capture = review_sub.add_parser("capture", help="Capture fixed scenes through an existing Playwright CLI browser session")
     capture.add_argument("packet", type=Path)
     capture.add_argument("--cli", default="playwright-cli", help="Path to the existing Playwright CLI executable or wrapper")
-    capture.add_argument("--session", default="neuroimage")
+    capture.add_argument("--session", default="neuroanatx")
     check = review_sub.add_parser("check", help="Check assessment identity and completeness, not anatomical correctness")
     check.add_argument("assessment", type=Path)
     check.add_argument("--packet", required=True, type=Path)
@@ -110,7 +110,12 @@ def main(argv=None):
                     command.append("--no-browser")
                 return main(command)
         elif args.command == "recipes":
-            print(json.dumps(load_recipe(args.name) if args.name else {"recipes": recipe_names()}, indent=2))
+            recipe = load_recipe(args.name) if args.name else {"recipes": recipe_names()}
+            if "acquisition" in recipe:
+                # Show the current command without changing the signed recipe.
+                recipe = {**recipe, "acquisition": recipe["acquisition"].replace(
+                    "neuroimage acquire", "neuroanatx acquire").replace("NeuroImage environment", "NeuroAnatX environment")}
+            print(json.dumps(recipe, indent=2))
         elif args.command in {"acquire", "build"}:
             policy = json.loads(args.storage_policy.read_text()) if args.storage_policy else {}
             if args.command == "acquire":
@@ -176,7 +181,7 @@ def main(argv=None):
             else:
                 server = create_server(args.atlas, args.web_root, args.port, content_path=args.content)
             url = f"http://127.0.0.1:{server.server_port}"
-            print(f"NeuroImage is available at {url}. Press Ctrl+C to stop.", flush=True)
+            print(f"NeuroAnatX is available at {url}. Press Ctrl+C to stop.", flush=True)
             if args.command in {"open", "workspace"} and not args.no_browser:
                 import webbrowser
                 if not webbrowser.open(url):

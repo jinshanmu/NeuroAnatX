@@ -160,7 +160,7 @@ def test_semantic_reuse_rejects_real_geometry_recipe_or_input_changes(tmp_path, 
     name = "mug500_source_mesh_a0031"
     recipe = {"id": name, "inputs": {"stl": entry["stl"]["target"], "license": "licenses/license.json"},
               "archives": [{**archive, "members": [entry["stl"]]}], "space": {"units": "mm"}}
-    module_path = Path(__file__).parents[1] / "src/neuroimage"
+    module_path = Path(__file__).parents[1] / "src/neuroanatx"
     code = {filename: pipeline.sha256(module_path / filename) for filename in (
         "adapters.py", "build.py", "geometry.py", "contracts.py", "dataset_policy.py", "lessons.py", "model_geometry.py")}
     audited_old = "older audited registration-only implementation"
@@ -215,7 +215,7 @@ def test_pending_prefetch_does_not_block_other_batch_downloads(tmp_path, monkeyp
     record.write_text(json.dumps({"version": 20, "id": 9616319, "license": {"name": "CC BY 4.0"}, "files": sources}))
     # The run's package/catalog publication stays inside this fixture.
     monkeypatch.setattr(pipeline, "__file__", str(tmp_path / "scripts/complete_mug500_cases.py"))
-    catalog = tmp_path / "src/neuroimage/catalogs/mug500-cases.json"
+    catalog = tmp_path / "src/neuroanatx/catalogs/mug500-cases.json"
     catalog.parent.mkdir(parents=True)
     catalog.write_text(json.dumps({"cases": {}}))
     later_started = threading.Event()

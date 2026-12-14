@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy.ndimage import distance_transform_edt
 
-from neuroimage.library import library_records
+from neuroanatx.library import library_records
 
 
 def source_lines(data_root, recipe, package, structure, level_id):
@@ -141,7 +141,7 @@ def check(data_root, browser_log, image_root):
         raise ValueError("The fixture does not identify one available atlas package")
     package = Path(matches[0]["manifest"]).parent
     manifest = json.loads((package / "manifest.json").read_text())
-    recipe = json.loads((Path(__file__).resolve().parents[1] / "src/neuroimage/recipes/hcp1065_tracts.json").read_text())
+    recipe = json.loads((Path(__file__).resolve().parents[1] / "src/neuroanatx/recipes/hcp1065_tracts.json").read_text())
     fixtures, original = [], {}
     for fixture in result["fixtures"]:
         structure = next(item for item in manifest["structures"] if item["id"] == fixture["id"])

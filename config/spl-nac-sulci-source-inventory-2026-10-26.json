@@ -1,7 +1,7 @@
 {
   "audit_date": "2026-10-26",
   "dataset_id": "spl_nac_sulci",
-  "recipe": "src/neuroimage/recipes/spl_nac_sulci.json",
+  "recipe": "src/neuroanatx/recipes/spl_nac_sulci.json",
   "source_model_count": 22,
   "source_point_count": 44760,
   "source_triangle_count": 87888,

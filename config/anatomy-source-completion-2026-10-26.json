@@ -6,7 +6,7 @@
   "enabled_source_configurations": 44,
   "source_specific_structure_entries": 1737,
   "counts_note": "Entries are source/case/representation-specific, not distinct organs across atlases.",
-  "case_selection_authority": "src/neuroimage/catalogs/case-selection.json",
+  "case_selection_authority": "src/neuroanatx/catalogs/case-selection.json",
   "case_selection_sha256": "a5c281db4ef0064b3561d0c9511bd3de1878ee69c107159450438477e249ac60",
   "current_cases": {
     "thu_mra": [
@@ -103,7 +103,7 @@
       "spl_nac_sulci",
       "brainstem_navigator_iit"
     ],
-    "policy": "src/neuroimage/catalogs/source-browse.json",
+    "policy": "src/neuroanatx/catalogs/source-browse.json",
     "original_sources_updated_in_place": {
       "spl_nac": 236,
       "mida": 53,

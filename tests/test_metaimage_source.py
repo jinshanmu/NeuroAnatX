@@ -6,10 +6,10 @@ import numpy as np
 import pytest
 import SimpleITK as sitk
 
-from neuroimage import adapters
-from neuroimage.build import build_atlas
-from neuroimage.geometry import read_volume, save_nifti
-from neuroimage.validation import validate_package
+from neuroanatx import adapters
+from neuroanatx.build import build_atlas
+from neuroanatx.geometry import read_volume, save_nifti
+from neuroanatx.validation import validate_package
 
 
 def write_source(path, values, direction):

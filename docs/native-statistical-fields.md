@@ -11,10 +11,10 @@ The same acquisition, construction, local library, validation and browser interf
 Use the pinned [Figshare v4 release](https://doi.org/10.6084/m9.figshare.7205960.v4), licensed CC BY 4.0. Its source publication is [Huck et al., 2019](https://doi.org/10.1007/s00429-019-01919-4). Original publication and data licenses are recorded separately.
 
 ```bash
-conda run -n NeuroImage python -m neuroimage acquire venat --data-root /path/to/imaging-data
-conda run -n NeuroImage python -m neuroimage build venat --data-root /path/to/imaging-data --workers 2
-conda run -n NeuroImage python -m neuroimage validate /path/to/imaging-data/derivatives/venat/VERSION/manifest.json
-conda run -n NeuroImage python -m neuroimage workspace --data-root /path/to/imaging-data
+conda run -n NeuroAnatX python -m neuroanatx acquire venat --data-root /path/to/imaging-data
+conda run -n NeuroAnatX python -m neuroanatx build venat --data-root /path/to/imaging-data --workers 2
+conda run -n NeuroAnatX python -m neuroanatx validate /path/to/imaging-data/derivatives/venat/VERSION/manifest.json
+conda run -n NeuroAnatX python -m neuroanatx workspace --data-root /path/to/imaging-data
 ```
 
 Open **Arteries and veins**, choose VENAT, then use **Field**. The local package contains partial-volume mean and standard deviation, detection density, diameter mean and standard deviation, and curvature mean and standard deviation. The recipe preserves each field's definition and units. The two acquired torsion files remain in source storage pending reconciliation of their interpretation with the final paper.

@@ -10,13 +10,13 @@ import numpy as np
 import pytest
 import SimpleITK as sitk
 
-from neuroimage.adapters import load_recipe, recipe_names, source_label_catalog
-from neuroimage.thu_cases import thu_recipe, thu_recipe_names
-from neuroimage.case_selection import selected_cases
+from neuroanatx.adapters import load_recipe, recipe_names, source_label_catalog
+from neuroanatx.thu_cases import thu_recipe, thu_recipe_names
+from neuroanatx.case_selection import selected_cases
 
 
 ROOT = Path(__file__).parents[1]
-CATALOG = json.loads((ROOT / "src/neuroimage/catalogs/thu-cerebral-mra-cases.json").read_text())
+CATALOG = json.loads((ROOT / "src/neuroanatx/catalogs/thu-cerebral-mra-cases.json").read_text())
 LEGACY = {"001", "006", "007", "009", "010", "014", "021", "030"}
 
 
@@ -27,7 +27,7 @@ def test_all_original_cases_registered_once_and_legacy_recipes_unchanged():
     assert set(names) == expected and len(names) == 10
     assert len(CATALOG["cases"]) == 109
     for case in LEGACY:
-        path = ROOT / "src/neuroimage/recipes" / f"thu_mra_case{case}.json"
+        path = ROOT / "src/neuroanatx/recipes" / f"thu_mra_case{case}.json"
         assert load_recipe(path.stem) == json.loads(path.read_text())
 
 
@@ -174,7 +174,7 @@ def test_offline_preparation_verifies_actual_pair_and_preserves_original_bytes(t
 
 
 def test_full_cohort_extraction_rejects_unselected_cases_before_any_input_write(tmp_path, monkeypatch, preparation_module):
-    from neuroimage.dataset_policy import ExcludedDatasetError
+    from neuroanatx.dataset_policy import ExcludedDatasetError
     monkeypatch.setattr(preparation_module, "CASE_IDS", ["001", "002"])
     monkeypatch.setattr(preparation_module, "add_missing_input",
                         lambda *args: pytest.fail("Case policy must be checked before writing any source input"))

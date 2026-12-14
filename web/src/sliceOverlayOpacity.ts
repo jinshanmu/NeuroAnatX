@@ -5,6 +5,6 @@ export function sliceOverlayOpacityShader(fragment: string): string {
     throw new Error('The pinned slice shader has no recognized overlay composition.')
   }
   return fragment
-    .replace(/void\s+main\s*\(/, 'uniform float neuroimageOverlayOpacity;\nvoid main(')
-    .replace(composition, match => `ocolor.a *= neuroimageOverlayOpacity;\n\t${match}`)
+    .replace(/void\s+main\s*\(/, 'uniform float neuroanatxOverlayOpacity;\nvoid main(')
+    .replace(composition, match => `ocolor.a *= neuroanatxOverlayOpacity;\n\t${match}`)
 }

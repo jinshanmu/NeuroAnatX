@@ -26,7 +26,7 @@ def create_server(manifest_paths, web_root, port=8765, *, content_path=None, wor
     verified_files = {}
     render_catalogs = {}
     gzip_routes = set()
-    render_cache = RenderCache(workspace.state_root / "browser-cache" if workspace else Path.home() / ".cache/NeuroImage/browser",
+    render_cache = RenderCache(workspace.state_root / "browser-cache" if workspace else Path.home() / ".cache/NeuroAnatX/browser",
                                minimum_free_gib=workspace.state_floor_gib if workspace else 0)
     registry_lock = threading.RLock()
     verification_lock = threading.Lock()
@@ -180,7 +180,7 @@ def create_server(manifest_paths, web_root, port=8765, *, content_path=None, wor
                 self.send_error(405, "This viewer service is read-only")
                 return
             if (not self.local_host() or self.headers.get("Origin") != "http://" + self.headers.get("Host", "")
-                    or not secrets.compare_digest(self.headers.get("X-NeuroImage-Token", ""), token)):
+                    or not secrets.compare_digest(self.headers.get("X-NeuroAnatX-Token", ""), token)):
                 self.json_response({"error": "Workspace operations require this local page's origin and session token"}, status=403)
                 return
             length = self.headers.get("Content-Length", "")

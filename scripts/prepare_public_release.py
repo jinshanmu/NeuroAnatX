@@ -55,7 +55,7 @@ def prepare(destination):
     destination = destination.resolve()
     if destination.exists():
         raise ValueError("Choose a new candidate directory; existing review material is preserved")
-    archive = ROOT / "dist" / f"neuroimage_atlas-{version}.tar.gz"
+    archive = ROOT / "dist" / f"neuroanatx-{version}.tar.gz"
     audit_archive(archive)
     destination.mkdir(parents=True)
     temporary = destination / "unpacked"
@@ -67,7 +67,7 @@ def prepare(destination):
     extracted.rename(snapshot)
     temporary.rmdir()
     # Build products and generated packaging metadata are rebuilt from source.
-    shutil.rmtree(snapshot / "src/neuroimage/web")
+    shutil.rmtree(snapshot / "src/neuroanatx/web")
     for metadata in (snapshot / "src").glob("*.egg-info"):
         shutil.rmtree(metadata)
     for metadata in snapshot.glob("PKG-INFO"):
@@ -77,7 +77,7 @@ def prepare(destination):
     artifacts = destination / "artifacts"
     artifacts.mkdir()
     distributions = []
-    for path in sorted((ROOT / "dist").glob(f"neuroimage_atlas-{version}*")):
+    for path in sorted((ROOT / "dist").glob(f"neuroanatx-{version}*")):
         if path.name.endswith((".whl", ".tar.gz")):
             distributions.append(audit_archive(path))
             shutil.copy2(path, artifacts / path.name)
@@ -90,10 +90,10 @@ def prepare(destination):
         "files": records, "distributions": distributions,
     }
     (destination / "RELEASE_MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    zip_path = artifacts / f"neuroimage-atlas-{version}-github.zip"
+    zip_path = artifacts / f"neuroanatx-{version}-github.zip"
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as target:
         for record in records:
-            target.write(snapshot / record["file"], "neuroimage-atlas/" + record["file"])
+            target.write(snapshot / record["file"], "neuroanatx/" + record["file"])
     (destination / "SHA256SUMS.txt").write_text("".join(f"{digest(path)}  artifacts/{path.name}\n" for path in sorted(artifacts.iterdir())))
     print(json.dumps({"version": version, "files": len(records), "github_archive_sha256": digest(zip_path),
                       "distributions": distributions, "published": False}, indent=2))

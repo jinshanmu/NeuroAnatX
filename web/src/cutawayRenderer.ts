@@ -21,7 +21,7 @@ export class CutawayNiivue extends TeachingNiivue {
     // Back-facing triangles belong to the same original surface. Light their
     // visible side, rather than leaving the rear of a translucent shell dark.
     const source = fragment.replace(/\bnormalize\s*\(\s*vN\s*\)/g, 'normalize(gl_FrontFacing ? vN : -vN)')
-    const shader = this.createCustomMeshShader(source, `NeuroImage translucent surface ${this.translucentShaders.size}`)
+    const shader = this.createCustomMeshShader(source, `NeuroAnatX translucent surface ${this.translucentShaders.size}`)
     this.translucentShaders.set(fragment, shader)
     return shader
   }
@@ -33,9 +33,9 @@ export class CutawayNiivue extends TeachingNiivue {
     if (!main.test(fragment)) throw new Error('The pinned surface shader has no recognized entry point.')
     // NiiVue's mesh vertex shader supplies vP directly from the original RAS
     // vertex. Retain its lighting and depth encoding for rendering and picking.
-    const declaration = (/(?:in|varying)\s+vec4\s+vP\s*;/.test(fragment) ? '' : 'in vec4 vP;\n') + 'uniform vec4 neuroimageCutPlane;\n'
-    const source = fragment.replace(main, match => declaration + match + '\nif (dot(vec4(vP.xyz, 1.0), neuroimageCutPlane) > 0.0) discard;\n')
-    const shader = this.createCustomMeshShader(source, `NeuroImage source cutaway ${this.cutawayShaders.size}`)
+    const declaration = (/(?:in|varying)\s+vec4\s+vP\s*;/.test(fragment) ? '' : 'in vec4 vP;\n') + 'uniform vec4 neuroanatxCutPlane;\n'
+    const source = fragment.replace(main, match => declaration + match + '\nif (dot(vec4(vP.xyz, 1.0), neuroanatxCutPlane) > 0.0) discard;\n')
+    const shader = this.createCustomMeshShader(source, `NeuroAnatX source cutaway ${this.cutawayShaders.size}`)
     this.cutawayShaders.set(fragment, shader)
     return shader
   }
@@ -81,7 +81,7 @@ export class CutawayNiivue extends TeachingNiivue {
             programs.push(this.pickingMeshShader!)
           }
           for (const program of programs) {
-            program.use(this.gl); this.gl.uniform4fv(program.uniforms.neuroimageCutPlane, plane!)
+            program.use(this.gl); this.gl.uniform4fv(program.uniforms.neuroanatxCutPlane, plane!)
             if (program.isMatcap) this.gl.uniform1i(program.uniforms.matCap, 5)
           }
         }

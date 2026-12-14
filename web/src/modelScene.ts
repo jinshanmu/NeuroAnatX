@@ -19,15 +19,15 @@ export function initialModelView(manifest: SurfaceManifest, scope?: AnatomyScope
 export function modelScene(manifest: SurfaceManifest,state: ModelView,title='Independent model scene'): ModelScene {
   // Accept historical scenes without reactivating their removed lesson state.
   const {lesson_id:_lesson,lesson_step:_step,lesson_answer:_answer,lesson_revealed:_revealed,...view} = state as ModelView & {lesson_id?:unknown;lesson_step?:unknown;lesson_answer?:unknown;lesson_revealed?:unknown}
-  return {schema_version:'1.0',kind:'neuroimage-scene',title,saved_utc:new Date().toISOString(),package_id:manifest.package_id,
+  return {schema_version:'1.0',kind:'neuroanatx-scene',title,saved_utc:new Date().toISOString(),package_id:manifest.package_id,
     package_version:manifest.package_version,build_signature:manifest.build.signature,space_id:manifest.space.id,state:structuredClone(view),
     provenance:{sources:manifest.sources,processing:processingRecord(manifest.build),anatomical_review:manifest.validation.anatomical_review,
-      renderer:__NEUROIMAGE_VIEWER__,representation:'surface-model',source_annotations:state.annotations.flatMap(marker=>marker.source_annotation?[structuredClone(marker.source_annotation)]:[])}}
+      renderer:__NEUROANATX_VIEWER__,representation:'surface-model',source_annotations:state.annotations.flatMap(marker=>marker.source_annotation?[structuredClone(marker.source_annotation)]:[])}}
 }
 export function readModelScene(value: unknown,manifest: SurfaceManifest): ModelScene {
   if(!value || typeof value!=='object')throw Error('Expected an independent model scene.')
   const scene=value as ModelScene, s=scene.state, ids=new Set(manifest.structures.map(item=>item.id))
-  if(scene.schema_version!=='1.0'||scene.kind!=='neuroimage-scene'||scene.package_id!==manifest.package_id||scene.package_version!==manifest.package_version||scene.build_signature!==manifest.build.signature||scene.space_id!==manifest.space.id)throw Error('This scene requires its exact original model package and native space.')
+  if(scene.schema_version!=='1.0'||scene.kind!=='neuroanatx-scene'||scene.package_id!==manifest.package_id||scene.package_version!==manifest.package_version||scene.build_signature!==manifest.build.signature||scene.space_id!==manifest.space.id)throw Error('This scene requires its exact original model package and native space.')
   const allowed=new Set(['kind','coordinate_system','selected','visible','position_native_mm','camera','focus_native_mm','opacity','surfaceOpacity','surfaceContext','surfaceCutaway','highlightSelected','annotations','showMarkers','note','lesson_id','lesson_step','lesson_answer','lesson_revealed'])
   if(s&&Object.keys(s).some(key=>!allowed.has(key)))throw Error('The native model scene contains unsupported image or coordinate fields.')
   if(!s||s.kind!=='source-model-view'||s.coordinate_system!=='SOURCE_XYZ'||!Array.isArray(s.visible)||new Set(s.visible).size!==s.visible.length||s.visible.some(id=>!ids.has(id))||(s.selected!==null&&!ids.has(s.selected)))throw Error('The scene contains unknown model objects or an incompatible coordinate representation.')

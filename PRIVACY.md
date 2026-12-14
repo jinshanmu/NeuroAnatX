@@ -1,6 +1,6 @@
 # Local data and browser storage
 
-NeuroImage uses a loopback web server on your computer. Anatomical images, labels, models and saved exports remain in the data directory you choose. The viewer uses local browser assets and local atlas resources. It has no account system, analytics endpoint or remote rendering service.
+NeuroAnatX uses a loopback web server on your computer. Anatomical images, labels, models and saved exports remain in the data directory you choose. The viewer uses local browser assets and local atlas resources. It has no account system, analytics endpoint or remote rendering service.
 
 Installation contacts the package registries and official runtime distribution used by the pinned dependencies. Dataset acquisition contacts the URLs in the selected recipe. Source and reference links open their external websites when selected. Those sites apply their own policies.
 

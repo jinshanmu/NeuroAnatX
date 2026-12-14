@@ -1,17 +1,17 @@
 # Build and browse a local atlas
 
-NeuroImage 1.0.0 provides local browsing of normal intracranial anatomy. The current application enables 22 source configurations and ten anatomical groups. Its detailed catalog retains 52 topic definitions; 46 have enabled sources, with 136 topic–source bindings. NextBrain, IXI MRA, HumanBrainAtlas, Meso-vein MRI, VENAT, the Mouches arterial occurrence atlas, Human Inner Ear CT and the clinical TopCoW/TopBrain cohorts are excluded from discovery, acquisition, construction and opening. Source definitions, licenses, exclusion and inspection records, and saved-scene records are retained. User-authorized removal of out-of-scope data is documented in the [local data cleanup record](maintenance/local-data-cleanup-2026-10-24.md). Source coordinates, anatomical definitions and representations stay independent.
+NeuroAnatX 2.0.0 provides local browsing of normal intracranial anatomy. The current application enables 22 source configurations and ten anatomical groups. Its detailed catalog retains 52 topic definitions; 46 have enabled sources, with 136 topic–source bindings. NextBrain, IXI MRA, HumanBrainAtlas, Meso-vein MRI, VENAT, the Mouches arterial occurrence atlas, Human Inner Ear CT and the clinical TopCoW/TopBrain cohorts are excluded from discovery, acquisition, construction and opening. Source definitions, licenses, exclusion and inspection records, and saved-scene records are retained. User-authorized removal of out-of-scope data is documented in the [local data cleanup record](maintenance/local-data-cleanup-2026-10-24.md). Source coordinates, anatomical definitions and representations stay independent.
 
 ## Install and start
 
-Follow the [macOS quickstart](macos-quickstart.md), [Linux quickstart](linux-quickstart.md) or [installation and reproduction guide](installation-and-reproduction.md). Keep the dedicated `NeuroImage` environment, software and build workspace on SSD. Keep acquired anatomy on the selected data drive.
+Follow the [macOS quickstart](macos-quickstart.md), [Linux quickstart](linux-quickstart.md) or [installation and reproduction guide](installation-and-reproduction.md). Keep the dedicated `NeuroAnatX` environment, software and build workspace on SSD. Keep acquired anatomy on the selected data drive.
 
 For an existing installation:
 
 ```bash
-conda activate NeuroImage
-neuroimage workspace --data-root /path/to/data/NeuroImage \
-  --state-root /path/to/ssd/NeuroImage-state
+conda activate NeuroAnatX
+neuroanatx workspace --data-root /path/to/data/NeuroAnatX \
+  --state-root /path/to/ssd/NeuroAnatX-state
 ```
 
 Open `http://127.0.0.1:8765`. Reuse the same data and state directories after restarting.
@@ -29,19 +29,19 @@ python -m pip install --no-deps --no-build-isolation -e .
 Prepare anatomy in the terminal before browsing. Every source uses the same command-line interfaces. Inspect the [dataset table](dataset-installation.md) for manual downloads and additional source requirements.
 
 ```bash
-neuroimage recipes
-neuroimage acquire cerebra --data-root /path/to/data/NeuroImage --dry-run
-neuroimage acquire cerebra --data-root /path/to/data/NeuroImage
-neuroimage build cerebra --data-root /path/to/data/NeuroImage
-neuroimage library --data-root /path/to/data/NeuroImage
-neuroimage validate /path/to/exact/manifest.json
+neuroanatx recipes
+neuroanatx acquire cerebra --data-root /path/to/data/NeuroAnatX --dry-run
+neuroanatx acquire cerebra --data-root /path/to/data/NeuroAnatX
+neuroanatx build cerebra --data-root /path/to/data/NeuroAnatX
+neuroanatx library --data-root /path/to/data/NeuroAnatX
+neuroanatx validate /path/to/exact/manifest.json
 ```
 
 Use the manifest path printed by construction. Acquisition reuses verified original files and construction resumes completed checkpoints. Source licenses, metadata, native grids and geometry remain attached to every package.
 
 ## Browse
 
-The webpage opens existing local atlases and shows dataset introductions, source terms and coverage. Dataset pages group ready atlas buttons by case; an unavailable atlas shows its local availability status. Return home through the **NeuroImage** logo.
+The webpage opens existing local atlases and shows dataset introductions, source terms and coverage. Dataset pages group ready atlas buttons by case; an unavailable atlas shows its local availability status. Return home through the **NeuroAnatX** logo.
 
 1. Choose an anatomical group, detailed topic or dataset in **Browse anatomy**. The corresponding source structures start selected; direct source and whole-brain openings select the complete atlas.
 2. Open **Structure library** to search, select, isolate or change visibility. Source details retain original names, evidence and coverage.
@@ -63,8 +63,8 @@ The formal viewer omits the **Dataset details** footer shortcut, scene-saving/re
 These footer tools are preserved in `codex/release-testing` at commit `006221e`. Its **Dataset details** button opens the existing **Sources and coordinates** tools pane. The [preservation record](development/anatomy-release-simplification.md#viewer-footer-update-2026-10-24) identifies the exact source snapshots. Existing scene files and browser records are retained. The formal CLI still locates and opens a historical scene:
 
 ```bash
-neuroimage locate /path/to/scene.json --data-root /path/to/data/NeuroImage
-neuroimage open /path/to/scene.json --data-root /path/to/data/NeuroImage
+neuroanatx locate /path/to/scene.json --data-root /path/to/data/NeuroAnatX
+neuroanatx open /path/to/scene.json --data-root /path/to/data/NeuroAnatX
 ```
 
 Historical scene files reopen as ordinary anatomy views; retired lesson state is ignored. Existing notes and source annotations remain recorded in those scene files. Scenes cannot substitute another package version or native space.

@@ -36,18 +36,18 @@ export function initialState(manifest: Manifest, scope?: AnatomyScope): ViewStat
 export function makeScene(manifest: Manifest, state: ViewState, title = 'Anatomy scene'): SceneFile {
   // Old scene files can carry retired learning state. Keep their anatomy only.
   const { teaching: _teaching, panel: _panel, ...view } = state as ViewState & { teaching?: unknown; panel?: unknown }
-  return { schema_version: '1.0', kind: 'neuroimage-scene', title, saved_utc: new Date().toISOString(),
+  return { schema_version: '1.0', kind: 'neuroanatx-scene', title, saved_utc: new Date().toISOString(),
     package_id: manifest.package_id, package_version: manifest.package_version, build_signature: manifest.build.signature,
     space_id: manifest.space.id, state: structuredClone(view),
-    provenance: { sources: manifest.sources, processing: processingRecord(manifest.build), anatomical_review: manifest.validation.anatomical_review, renderer: __NEUROIMAGE_VIEWER__ } }
+    provenance: { sources: manifest.sources, processing: processingRecord(manifest.build), anatomical_review: manifest.validation.anatomical_review, renderer: __NEUROANATX_VIEWER__ } }
 }
 function finiteArray(value: unknown, length: number): value is number[] {
   return Array.isArray(value) && value.length === length && value.every(x => typeof x === 'number' && Number.isFinite(x))
 }
 export function readScene(input: unknown, manifest: Manifest): SceneFile {
-  if (!input || typeof input !== 'object') throw new Error('This file is not a NeuroImage scene.')
+  if (!input || typeof input !== 'object') throw new Error('This file is not a NeuroAnatX scene.')
   const scene = input as SceneFile
-  if (scene.kind !== 'neuroimage-scene' || scene.schema_version !== '1.0') throw new Error('Unsupported scene format.')
+  if (scene.kind !== 'neuroanatx-scene' || scene.schema_version !== '1.0') throw new Error('Unsupported scene format.')
   if (scene.package_id !== manifest.package_id || scene.package_version !== manifest.package_version || scene.build_signature !== manifest.build.signature || scene.space_id !== manifest.space.id)
     throw new Error('This scene belongs to a different atlas version or native space. Open its matching package first.')
   const s = scene.state, ids = new Set(manifest.structures.map(x => x.id))

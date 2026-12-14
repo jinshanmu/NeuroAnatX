@@ -1,6 +1,6 @@
 import type { AnatomyCoverage, AtlasEntry, DatasetInfo, DatasetSource } from './types'
 import { datasetFamilyIdentity } from './datasetFamilies'
-import topics from '../../src/neuroimage/catalogs/anatomy-topics.json'
+import topics from '../../src/neuroanatx/catalogs/anatomy-topics.json'
 import { sourceIsBrowsable, sourceMenuId } from './sourceBrowse'
 
 export interface BrowseTarget {

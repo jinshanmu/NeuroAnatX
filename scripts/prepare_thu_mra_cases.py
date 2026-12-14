@@ -2,7 +2,7 @@
 
 No downloads, package builds, resampling or replacement of existing inputs occur.
 Missing-image extraction is restricted to currently selected cases before any
-input is written. Ordinary retained-case recovery uses neuroimage acquire.
+input is written. Ordinary retained-case recovery uses neuroanatx acquire.
 """
 import argparse
 import csv
@@ -15,8 +15,8 @@ import zipfile
 
 import numpy as np
 import SimpleITK as sitk
-from neuroimage.case_selection import case_exclusion_reason, selected_cases
-from neuroimage.dataset_policy import ExcludedDatasetError
+from neuroanatx.case_selection import case_exclusion_reason, selected_cases
+from neuroanatx.dataset_policy import ExcludedDatasetError
 
 
 ARCHIVE_SHA256 = "fc174e2da9827df331a94e9530f2b59742a9e890dde935088ac9decbbed1b82e"

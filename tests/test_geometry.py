@@ -3,8 +3,8 @@ import nibabel as nib
 import nrrd
 import numpy as np
 import pytest
-from neuroimage.geometry import NativeVolume, NiftiFrameReader, read_volume, save_nifti, surface_from_mask, save_surface
-from neuroimage.contracts import Asset
+from neuroanatx.geometry import NativeVolume, NiftiFrameReader, read_volume, save_nifti, surface_from_mask, save_surface
+from neuroanatx.contracts import Asset
 
 
 @pytest.mark.parametrize("matrix", [np.diag([1.2, 1.5, 2., 1.]), np.array([[0., 0., -1.4, 40.], [-.8, 0., 0., 60.], [0., -1.2, 0., 80.], [0., 0., 0., 1.]]), np.array([[1., .15, 0., -18.], [0., 1.3, .2, -20.], [0., 0., 1.7, -30.], [0., 0., 0., 1.]])])
@@ -110,7 +110,7 @@ def test_grid_edge_mask_is_padded_and_closed():
 
 @pytest.mark.parametrize("reflection", [1., -1.])
 def test_small_surface_volume_and_winding_survive_large_translation(reflection):
-    from neuroimage.geometry import signed_surface_volume
+    from neuroanatx.geometry import signed_surface_volume
     mask = np.zeros((20, 24, 28), dtype=bool)
     mask[3:14, 5:19, 4:23] = True
     affine = np.diag([reflection * .125, .125, .125, 1.])

@@ -1,8 +1,8 @@
-# NeuroImage Atlas
+# NeuroAnatX
 
-Explore normal intracranial neuroanatomy in a local web browser. NeuroImage brings independently acquired MRI, CT, source labels, surface models and tractography into a common workflow: obtain a source, build its local atlas, explore its native anatomy.
+Explore normal intracranial neuroanatomy in a local web browser. NeuroAnatX brings independently acquired MRI, CT, source labels, surface models and tractography into a common workflow: obtain a source, build its local atlas, explore its native anatomy.
 
-**Version 1.1.1 removes the red ruler from image sections.** The anatomy browser and data formats are shared across Apple silicon Macs and Linux. The software is licensed under Apache-2.0. Anatomical datasets are acquired separately under their own terms.
+**NeuroAnatX 2.0.0** uses the same anatomy browser and data formats on Apple silicon Macs and Linux. The software is licensed under Apache-2.0. Anatomical datasets are acquired separately under their own terms.
 
 ## What you can do
 
@@ -18,10 +18,10 @@ The enabled anatomical collection contains 22 source configurations from 12 reso
 On an Apple silicon Mac, extract the macOS release ZIP and run the following in the extracted folder with Micromamba or Conda on `PATH`:
 
 ```bash
-bash install.sh --wheel neuroimage_atlas-1.1.1-py3-none-any.whl
+bash install.sh --wheel neuroanatx-2.0.0-py3-none-any.whl
 ```
 
-The installer prepares CerebrA and opens the local browser workspace. Double-click `NeuroImage.command` to reopen it. The environment, tool cache, original data, built atlases and workspace state default to directories inside the extracted folder. Use `bash install.sh` from a source checkout to build the viewer locally. See the [macOS quickstart](docs/macos-quickstart.md) for paths, dependencies and adding datasets.
+The installer prepares CerebrA and opens the local browser workspace. Double-click `NeuroAnatX.command` to reopen it. The environment, tool cache, original data, built atlases and workspace state default to directories inside the extracted folder. Use `bash install.sh` from a source checkout to build the viewer locally. See the [macOS quickstart](docs/macos-quickstart.md) for paths, dependencies and adding datasets.
 
 ## Linux installation
 
@@ -31,19 +31,19 @@ From the software directory:
 
 ```bash
 bash install.sh \
-  --data-root /path/to/data/NeuroImage \
-  --state-root /path/to/ssd/NeuroImage-state \
+  --data-root /path/to/data/NeuroAnatX \
+  --state-root /path/to/ssd/NeuroAnatX-state \
   --recipe cerebra
 ```
 
-This command creates or uses the **NeuroImage** Conda environment, installs pinned dependencies, builds and installs the browser application, obtains CerebrA, constructs and validates its atlas, and starts the local workspace. For a source build, it uses Node 24.21.0 or downloads the pinned official runtime. All Python installation stays in the named environment. Repeating the command reuses verified source files and completed construction outputs.
+This command creates or uses the **NeuroAnatX** Conda environment, installs pinned dependencies, builds and installs the browser application, obtains CerebrA, constructs and validates its atlas, and starts the local workspace. For a source build, it uses Node 24.21.0 or downloads the pinned official runtime. All Python installation stays in the named environment. Repeating the command reuses verified source files and completed construction outputs.
 
 A supplied wheel includes the viewer and needs no Node installation:
 
 ```bash
-bash install.sh --wheel /path/to/neuroimage_atlas-1.1.1-py3-none-any.whl \
-  --data-root /path/to/data/NeuroImage \
-  --state-root /path/to/ssd/NeuroImage-state --recipe cerebra
+bash install.sh --wheel /path/to/neuroanatx-2.0.0-py3-none-any.whl \
+  --data-root /path/to/data/NeuroAnatX \
+  --state-root /path/to/ssd/NeuroAnatX-state --recipe cerebra
 ```
 
 Use `--install-only` to install software without acquiring anatomy, or `--no-start` to finish construction without starting the service. `bash install.sh --help` lists all options.
@@ -65,12 +65,12 @@ The page supports ordinary browser scrolling and zoom. A bookmarked atlas link r
 
 The viewer footer, scene-saving/import/export controls and image-export controls are preserved in `codex/release-testing` at commit `006221e`. Existing scene files and browser records are retained, and the CLI can still open a scene against its exact local atlas package. See the [footer preservation record](docs/development/anatomy-release-simplification.md#viewer-footer-update-2026-10-24).
 
-Use `NeuroImage.command` on macOS. On Linux, restart the workspace with:
+Use `NeuroAnatX.command` on macOS. On Linux, restart the workspace with:
 
 ```bash
-conda activate NeuroImage
-neuroimage workspace --data-root /path/to/data/NeuroImage \
-  --state-root /path/to/ssd/NeuroImage-state \
+conda activate NeuroAnatX
+neuroanatx workspace --data-root /path/to/data/NeuroAnatX \
+  --state-root /path/to/ssd/NeuroAnatX-state \
   --storage-policy config/storage-portable.json
 ```
 
@@ -81,13 +81,13 @@ Stop it with Ctrl+C. See the [user guide](docs/getting-started.md), [local works
 Every source uses the same acquisition, construction, validation and viewing interfaces. Original definitions, coordinates, licenses and references remain attached to its local package. Measured images, categorical labels, probabilities, streamlines and educational models keep their distinct representations.
 
 ```bash
-neuroimage doctor
-neuroimage recipes
-neuroimage recipes cerebra
-neuroimage quickstart cerebra --data-root /path/to/data/NeuroImage \
-  --state-root /path/to/ssd/NeuroImage-state \
+neuroanatx doctor
+neuroanatx recipes
+neuroanatx recipes cerebra
+neuroanatx quickstart cerebra --data-root /path/to/data/NeuroAnatX \
+  --state-root /path/to/ssd/NeuroAnatX-state \
   --storage-policy config/storage-portable.json --dry-run
-neuroimage validate /path/to/exact/manifest.json
+neuroanatx validate /path/to/exact/manifest.json
 ```
 
 A dry run reports source terms, manual downloads and storage needs without downloading. Validation checks the package's declared assets and geometry. The [installation and reproduction guide](docs/installation-and-reproduction.md) describes dependency locks, independent software builds and recovery. Portable scene files reference exact local atlas packages; users sharing a scene obtain their own matching data. Existing image exports retain source attribution and require the relevant redistribution permission.
@@ -97,7 +97,7 @@ This release supports normal anatomy and variation for education and research. E
 ## Development, license and citation
 
 ```bash
-conda activate NeuroImage
+conda activate NeuroAnatX
 python -m pip install -r requirements-core.lock.txt -r requirements-dev.lock.txt \
   -r requirements-source-inspection.lock.txt
 npm ci --ignore-scripts --bin-links=false

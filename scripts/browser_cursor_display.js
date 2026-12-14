@@ -19,7 +19,7 @@ async page => {
     await toggle.uncheck();await ready();await canvas.screenshot({path:prefix+layout+'-hidden.png'});
     assert(JSON.stringify(await point())===JSON.stringify(original),'Cursor visibility moved the physical source point.');
   }
-  const atlas=await page.getByLabel('Local atlas',{exact:true}).inputValue(),key='neuroimage:scene:'+atlas;
+  const atlas=await page.getByLabel('Local atlas',{exact:true}).inputValue(),key='neuroanatx:scene:'+atlas;
   const previous=await page.evaluate(key=>localStorage.getItem(key),key);
   const output='data/exports/brainstem_navigator_mni/cursor-display-'+tag;
   try{

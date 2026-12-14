@@ -39,8 +39,8 @@ export interface ModelView {
   annotations: ModelAnnotation[]; showMarkers: boolean; note: string;
 }
 export interface ModelScene {
-  schema_version: '1.0'; kind: 'neuroimage-scene'; title: string; saved_utc: string;
+  schema_version: '1.0'; kind: 'neuroanatx-scene'; title: string; saved_utc: string;
   package_id: string; package_version: string; build_signature: string; space_id: string;
   state: ModelView; provenance: { sources: Source[]; processing: SurfaceManifest['build'];
-    anatomical_review: string; renderer: typeof __NEUROIMAGE_VIEWER__; representation: 'surface-model'; source_annotations?: NativeSourceAnnotation[] };
+    anatomical_review: string; renderer: typeof __NEUROANATX_VIEWER__; representation: 'surface-model'; source_annotations?: NativeSourceAnnotation[] };
 }

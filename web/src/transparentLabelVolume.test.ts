@@ -111,7 +111,7 @@ function fixture() {
     uniforms: Record<string, unknown>
     constructor(_gl: unknown, vertex: string, fragment: string) {
       this.program = { id: ++counter }
-      this.uniforms = { neuroimageLabelIds: 'label-ids', backOpacity: 'opacity', texVox: 'voxels', volScale: 'scale' }
+      this.uniforms = { neuroanatxLabelIds: 'label-ids', backOpacity: 'opacity', texVox: 'voxels', volScale: 'scale' }
       attached.set(this.program, [{ type: 10, text: vertex }, { type: 11, text: fragment }])
       compiled.push({ vertex, fragment })
     }

@@ -11,9 +11,9 @@ import uuid
 
 import pytest
 
-from neuroimage.build import atomic_json
-from neuroimage.server import create_server
-from neuroimage.workspace import Workspace, package_key
+from neuroanatx.build import atomic_json
+from neuroanatx.server import create_server
+from neuroanatx.workspace import Workspace, package_key
 from test_pipeline import source, build
 
 
@@ -141,13 +141,13 @@ def test_workspace_api_requires_local_origin_and_token(workspace, monkeypatch):
         body = json.dumps({"action": "acquire", "recipe": "brainstem_navigator_mni"}).encode()
         for origin, supplied in (("http://foreign.example", token), (url, "wrong"), ("", token)):
             request = urllib.request.Request(url + "/api/workspace/jobs", body,
-                {"Content-Type": "application/json", "Origin": origin, "X-NeuroImage-Token": supplied})
+                {"Content-Type": "application/json", "Origin": origin, "X-NeuroAnatX-Token": supplied})
             with pytest.raises(urllib.error.HTTPError) as error:
                 urllib.request.urlopen(request)
             assert error.value.code == 403
         assert workspace.jobs == {}
         request = urllib.request.Request(url + "/api/workspace/jobs", body,
-            {"Content-Type": "application/json", "Origin": url, "X-NeuroImage-Token": token})
+            {"Content-Type": "application/json", "Origin": url, "X-NeuroAnatX-Token": token})
         with urllib.request.urlopen(request) as response:
             assert response.status == 202
             ident = json.load(response)["id"]

@@ -66,7 +66,7 @@ def mug_recipe(name):
     recipe["inputs"][member_kind] = member["target"]
     archive = entry["archive"]
     recipe["archives"] = [{**archive, "members": [member]}]
-    recipe["acquisition"] = (f"Run neuroimage acquire {name} --data-root <data-root>. "
+    recipe["acquisition"] = (f"Run neuroanatx acquire {name} --data-root <data-root>. "
                              f"Reuse the verified {archive['filename']} and extract only {member['member']}.")
     if kind == "healthy":
         header = entry["label_header"]

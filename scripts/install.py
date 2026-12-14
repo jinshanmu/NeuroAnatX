@@ -1,4 +1,4 @@
-"""One-command, resumable installation in the NeuroImage environment."""
+"""One-command, resumable installation in the NeuroAnatX environment."""
 import argparse
 import hashlib
 import json
@@ -111,8 +111,8 @@ def main():
     parser.add_argument("--wheel", type=Path)
     parser.add_argument("--node", type=Path)
     args = parser.parse_args()
-    if Path(sys.prefix).name != "NeuroImage" or sys.version_info[:2] != (3, 12):
-        raise ValueError("Use Python 3.12 in the dedicated NeuroImage Conda environment")
+    if Path(sys.prefix).name != "NeuroAnatX" or sys.version_info[:2] != (3, 12):
+        raise ValueError("Use Python 3.12 in the dedicated NeuroAnatX Conda environment")
     if (sys.platform, platform.machine()) not in NODE_RELEASES:
         raise ValueError("Use macOS arm64 or Linux x86_64")
     if sys.platform == "darwin" and not args.install_only:
@@ -134,8 +134,8 @@ def main():
         free = shutil.disk_usage(directory).free / 1024**3
         if free < policy["ssd_minimum_free_gib"] + 4:
             raise ValueError(f"Software installation needs 4 GiB plus the {policy['ssd_minimum_free_gib']:g} GiB reserve; {free:.1f} GiB free")
-    if args.wheel and (not args.wheel.is_file() or not args.wheel.name.startswith("neuroimage_atlas-") or args.wheel.suffix != ".whl"):
-        raise ValueError("Select the supplied NeuroImage Atlas wheel")
+    if args.wheel and (not args.wheel.is_file() or not args.wheel.name.startswith("neuroanatx-") or args.wheel.suffix != ".whl"):
+        raise ValueError("Select the supplied NeuroAnatX wheel")
     if args.data_root and args.state_root:
         data, state = args.data_root.expanduser().absolute(), args.state_root.expanduser().absolute()
         if data.resolve().is_relative_to(state.resolve()) or state.resolve().is_relative_to(data.resolve()):
@@ -163,14 +163,14 @@ def main():
         run([sys.executable, "-m", "pip", "install", "--no-deps", "--no-build-isolation", "."], env=env)
     # Check the application's full dependency closure. Unrelated packages in an
     # existing research environment do not determine this application's status.
-    run([sys.executable, "-m", "neuroimage.cli", "doctor"], env=env)
+    run([sys.executable, "-m", "neuroanatx.cli", "doctor"], env=env)
     if args.install_only:
         if sys.platform == "darwin":
-            print("Installation complete. Use neuroimage quickstart to prepare an atlas or NeuroImage.command to open the workspace.")
+            print("Installation complete. Use neuroanatx quickstart to prepare an atlas or NeuroAnatX.command to open the workspace.")
         else:
-            print("Installation complete. Activate NeuroImage and run neuroimage quickstart to build a source.")
+            print("Installation complete. Activate NeuroAnatX and run neuroanatx quickstart to build a source.")
         return
-    command = [sys.executable, "-m", "neuroimage.cli", "quickstart", args.recipe,
+    command = [sys.executable, "-m", "neuroanatx.cli", "quickstart", args.recipe,
                "--data-root", args.data_root, "--state-root", args.state_root,
                "--storage-policy", args.storage_policy.resolve(), "--workers", args.workers, "--port", args.port]
     if args.no_start:

@@ -8,14 +8,14 @@ import urllib.request
 
 import pytest
 
-from neuroimage.adapters import load_recipe, recipe_names
-from neuroimage.build import build_imported_atlas
-from neuroimage.dataset_policy import (ExcludedDatasetError, dataset_exclusion_reason,
+from neuroanatx.adapters import load_recipe, recipe_names
+from neuroanatx.build import build_imported_atlas
+from neuroanatx.dataset_policy import (ExcludedDatasetError, dataset_exclusion_reason,
                                       dataset_is_excluded, require_supported_dataset)
-from neuroimage.library import library_records, locate_content
-from neuroimage.server import create_server
-from neuroimage.structure_search import search_structures
-from neuroimage.workspace import Workspace
+from neuroanatx.library import library_records, locate_content
+from neuroanatx.server import create_server
+from neuroanatx.structure_search import search_structures
+from neuroanatx.workspace import Workspace
 from test_pipeline import source, build
 
 
@@ -55,7 +55,7 @@ def exclude_fixture(path, identity, *, source_alias=False):
 
 
 def test_retained_recipe_metadata_is_not_available_for_acquisition_or_construction():
-    definitions = sorted(Path("src/neuroimage/recipes").glob("*.json"))
+    definitions = sorted(Path("src/neuroanatx/recipes").glob("*.json"))
     archived = [path for path in definitions if dataset_is_excluded(path.stem)]
     assert len(archived) == 17
     assert len([path for path in archived if path.stem.startswith("nextbrain")]) == 11
@@ -142,7 +142,7 @@ def test_imported_recipe_cannot_bypass_exclusion_or_touch_sources(source, exclud
     else:
         imported.recipe["id"] = excluded_identity[0]
     original = snapshot(root)
-    monkeypatch.setattr("neuroimage.build.fingerprint", lambda *args: pytest.fail("An excluded source must not start a build"))
+    monkeypatch.setattr("neuroanatx.build.fingerprint", lambda *args: pytest.fail("An excluded source must not start a build"))
     with pytest.raises(ExcludedDatasetError):
         build_imported_atlas(imported, root, workers=1, minimum_free_gib=0)
     assert snapshot(root) == original
@@ -159,7 +159,7 @@ def test_retained_packages_are_absent_from_library_search_and_serving(source, ex
     web = root / "fixture-web"
     web.mkdir()
     (web / "index.html").write_text("<!doctype html><title>Exclusion test</title>")
-    monkeypatch.setattr("neuroimage.server.validate_package", lambda *args, **kwargs: pytest.fail("Do not load excluded package assets"))
+    monkeypatch.setattr("neuroanatx.server.validate_package", lambda *args, **kwargs: pytest.fail("Do not load excluded package assets"))
     with pytest.raises(ExcludedDatasetError):
         create_server([path], web, 0)
     assert {key: value for key, value in snapshot(root).items() if not key.startswith("fixture-web/")} == original
@@ -169,7 +169,7 @@ def test_saved_excluded_scene_is_preserved_and_explains_exclusion(source, exclud
     root, _ = source
     path = build(source)
     manifest = exclude_fixture(path, excluded_identity)
-    scene = {"kind": "neuroimage-scene", "schema_version": "1.0",
+    scene = {"kind": "neuroanatx-scene", "schema_version": "1.0",
              "package_id": manifest["package_id"], "package_version": manifest["package_version"],
              "build_signature": manifest["build"]["signature"], "space_id": manifest["space"]["id"]}
     content = root / "preserved-scene.json"
@@ -186,18 +186,18 @@ def test_damaged_retired_package_in_alias_directory_is_excluded_before_asset_che
     manifest = exclude_fixture(path, excluded_identity, source_alias=True)
     (path.parent / manifest["assets"][0]["path"]).write_bytes(b"damaged retained fixture")
     original = snapshot(root)
-    monkeypatch.setattr("neuroimage.library.validate_package", lambda *args, **kwargs: pytest.fail("Excluded assets must not be inspected"))
+    monkeypatch.setattr("neuroanatx.library.validate_package", lambda *args, **kwargs: pytest.fail("Excluded assets must not be inspected"))
     assert library_records(root) == []
     assert snapshot(root) == original
 
 
 def test_retired_package_cannot_create_a_new_review_packet(source, excluded_identity, monkeypatch):
-    from neuroimage.review import prepare_review
+    from neuroanatx.review import prepare_review
     root, _ = source
     path = build(source)
     exclude_fixture(path, excluded_identity)
     original = snapshot(root)
-    monkeypatch.setattr("neuroimage.review.validate_package", lambda *args, **kwargs: pytest.fail("Do not inspect excluded package assets"))
+    monkeypatch.setattr("neuroanatx.review.validate_package", lambda *args, **kwargs: pytest.fail("Do not inspect excluded package assets"))
     with pytest.raises(ExcludedDatasetError):
         prepare_review(path, root, minimum_free_gib=0)
     assert snapshot(root) == original

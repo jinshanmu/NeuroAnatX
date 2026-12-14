@@ -65,7 +65,7 @@ def run(data_root, manifests, workers):
         root = path.resolve().parent
         manifest = json.loads(path.read_text())
         dataset = manifest["dataset_id"]
-        recipe = json.loads((Path(__file__).resolve().parents[1] / "src/neuroimage/recipes" / f"{dataset}.json").read_text())
+        recipe = json.loads((Path(__file__).resolve().parents[1] / "src/neuroanatx/recipes" / f"{dataset}.json").read_text())
         record = {"dataset_id": dataset, "package_version": manifest["package_version"], "status": "passed"}
         if dataset == "hcp1065_tracts":
             with ThreadPoolExecutor(max_workers=max(1, min(workers, 2))) as executor:

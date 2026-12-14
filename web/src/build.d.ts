@@ -1,4 +1,4 @@
-declare const __NEUROIMAGE_VIEWER__: {
+declare const __NEUROANATX_VIEWER__: {
   version: string
   build_sha256: string
   renderer: string

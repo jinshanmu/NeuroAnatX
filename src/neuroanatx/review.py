@@ -49,7 +49,7 @@ def scene_for(manifest, structure):
     if manifest.representation in ("mri-volume", "scalar-fields"):
         image = manifest.volumes[0]
         center = [row[3] + sum(row[i] * (size - 1) / 2 for i, size in enumerate(image.shape)) for row in image.affine_ras_mm[:3]]
-        return {"schema_version": "1.0", "kind": "neuroimage-scene", "title": "Native source image observation", "saved_utc": now(),
+        return {"schema_version": "1.0", "kind": "neuroanatx-scene", "title": "Native source image observation", "saved_utc": now(),
                 "package_id": manifest.package_id, "package_version": manifest.package_version, "build_signature": manifest.build["signature"],
                 "space_id": manifest.space.id, "state": {"selected": None, "visible": [], "position": center,
                 "background": image.id, "overlay": "none", "labelOpacity": 0, "meshOpacity": 1, "radiological": True, "layout": "quad",
@@ -67,7 +67,7 @@ def scene_for(manifest, structure):
     paired_name = structure.name.replace("Left", "Right", 1).replace("left", "right", 1) if structure.laterality == "left" else structure.name.replace("Right", "Left", 1).replace("right", "left", 1)
     paired = next((s for s in manifest.structures if s.name == paired_name and s.id != structure.id), None)
     visible = [structure.id] + ([paired.id] if paired else [])
-    return {"schema_version": "1.0", "kind": "neuroimage-scene", "title": f"Review: {structure.name}", "saved_utc": now(),
+    return {"schema_version": "1.0", "kind": "neuroanatx-scene", "title": f"Review: {structure.name}", "saved_utc": now(),
             "package_id": manifest.package_id, "package_version": manifest.package_version, "build_signature": manifest.build["signature"],
             "space_id": manifest.space.id, "state": {"selected": structure.id, "visible": visible, "position": list(structure.target_ras_mm),
             "background": image.id, "overlay": "streamlines" if streamlines else "probability" if structure.probability else "labels", "labelOpacity": 1 if model or streamlines else .45, "meshOpacity": 1, "radiological": True, "layout": "quad",
@@ -105,7 +105,7 @@ def prepare_review(manifest_path, data_root, *, limit=20, minimum_free_gib=400):
         raise ValueError("Insufficient data-drive capacity including the review packet safety floor")
     for folder in (root, root / "scenes", root / "images", root / "captures", root / "licenses"):
         folder.mkdir(parents=True, exist_ok=True)
-    plan = {"schema_version": "1.0", "kind": "neuroimage-review-packet", "packet_version": signature[:12], "created_utc": now(),
+    plan = {"schema_version": "1.0", "kind": "neuroanatx-review-packet", "packet_version": signature[:12], "created_utc": now(),
             "package_id": manifest.package_id, "package_version": manifest.package_version, "build_signature": manifest.build["signature"],
             "space_id": manifest.space.id, "space_name": manifest.space.name, "source_manifest_sha256": sha256(manifest_path),
             "anatomical_review": "not_performed", "estimated_peak_additional_bytes": peak_bytes,
@@ -131,7 +131,7 @@ def prepare_review(manifest_path, data_root, *, limit=20, minimum_free_gib=400):
             atomic_json(root / relative, comparison)
             plan["cases"][-1]["categorical_scene_file"] = relative
     items = [{"item_id": c["id"], "kind": "structure", "criteria": {key: "not_assessed" for key in STRUCTURE_CRITERIA}, "notes": ""} for c in plan["cases"]]
-    assessment = {"schema_version": "1.0", "kind": "neuroimage-manual-assessment", "packet_version": plan["packet_version"],
+    assessment = {"schema_version": "1.0", "kind": "neuroanatx-manual-assessment", "packet_version": plan["packet_version"],
                   "package_id": manifest.package_id, "package_version": manifest.package_version, "build_signature": manifest.build["signature"], "space_id": manifest.space.id,
                   "reviewer": {"name": "", "qualifications": "", "affiliation": "", "date": ""}, "items": items, "overall_notes": ""}
     shutil.copyfile(manifest_path, root / "source-manifest.json")
@@ -180,7 +180,7 @@ def validate_capture(path, plan, case):
 def read_plan(root):
     root = Path(root).resolve()
     plan = json.loads((root / "review-plan.json").read_text())
-    if plan.get("kind") != "neuroimage-review-packet" or plan.get("schema_version") != "1.0" or sha256(root / "source-manifest.json") != plan.get("source_manifest_sha256"):
+    if plan.get("kind") != "neuroanatx-review-packet" or plan.get("schema_version") != "1.0" or sha256(root / "source-manifest.json") != plan.get("source_manifest_sha256"):
         raise ValueError("Review packet identity or source manifest was changed")
     if plan.get("lessons"):
         raise ValueError("Open historical lesson review packets with the testing branch. The original packet is unchanged.")
@@ -237,7 +237,7 @@ def assemble_review(packet, *, keep_captures=False):
 def check_assessment(assessment_path, packet):
     root = Path(packet); plan = read_plan(root)
     data = json.loads(Path(assessment_path).read_text())
-    if data.get("kind") != "neuroimage-manual-assessment" or data.get("schema_version") != "1.0":
+    if data.get("kind") != "neuroanatx-manual-assessment" or data.get("schema_version") != "1.0":
         raise ValueError("Unsupported manual assessment format")
     for field in ("packet_version", "package_id", "package_version", "build_signature", "space_id"):
         if data.get(field) != plan[field]:

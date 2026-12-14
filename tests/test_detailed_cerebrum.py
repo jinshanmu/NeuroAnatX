@@ -2,8 +2,8 @@
 
 import pytest
 
-from neuroimage.adapters import load_recipe
-from neuroimage.coverage import source_details, topic_catalog
+from neuroanatx.adapters import load_recipe
+from neuroanatx.coverage import source_details, topic_catalog
 
 
 def _details(dataset, structures):

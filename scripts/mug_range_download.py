@@ -15,8 +15,8 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from neuroimage.acquire import capacity
-from neuroimage.build import atomic_json
+from neuroanatx.acquire import capacity
+from neuroanatx.build import atomic_json
 
 
 CHUNK_BYTES = 16 * 1024**2
@@ -28,7 +28,7 @@ class RangeUnsupported(ValueError):
 
 def open_range(url, start, end, total):
     response = urlopen(Request(url, headers={"Range": f"bytes={start}-{end}",
-        "Accept-Encoding": "identity", "User-Agent": "NeuroImage original-source acquisition"}), timeout=45)
+        "Accept-Encoding": "identity", "User-Agent": "NeuroAnatX original-source acquisition"}), timeout=45)
     if response.status != 206:
         response.close()
         raise RangeUnsupported("Source did not return HTTP 206")

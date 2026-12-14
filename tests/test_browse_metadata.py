@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from neuroimage import library
-from neuroimage.contracts import Manifest
+from neuroanatx import library
+from neuroanatx.contracts import Manifest
 from test_pipeline import source, build
 from test_workspace import workspace
 
@@ -51,7 +51,7 @@ def test_excluded_source_is_filtered_before_validation(source, monkeypatch):
 
 
 def test_browse_checks_shared_inputs_once_per_refresh_and_rechecks_deleted_files(workspace, monkeypatch):
-    from neuroimage import workspace as module
+    from neuroanatx import workspace as module
     recipes = {name: {"id": name, "title": name, "sources": [],
                       "inputs": {"license": "shared.txt", "labels": name + ".dat"}}
                for name in ["one", "two"]}

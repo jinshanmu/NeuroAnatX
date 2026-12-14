@@ -6,13 +6,13 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from neuroimage import source_annotations as annotations
-from neuroimage.validation import validate_package
+from neuroanatx import source_annotations as annotations
+from neuroanatx.validation import validate_package
 
 
-from neuroimage import build as pipeline
-from neuroimage.adapters import ImportedDataset, load_recipe
-from neuroimage.model_build import model_catalog
+from neuroanatx import build as pipeline
+from neuroanatx.adapters import ImportedDataset, load_recipe
+from neuroanatx.model_build import model_catalog
 from test_stl_geometry import fixture as write_stl
 
 

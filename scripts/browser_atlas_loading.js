@@ -62,7 +62,7 @@ async page => {
       assert(loading.ready === 'false', 'An unfinished atlas claimed to be ready.');
       assert(/^rgb\(/.test(loading.background) && loading.background === loading.frameBackground && loading.opacity === '1', 'The loading background does not match the opaque canvas background.');
       assert(loading.local && loading.header && loading.canvases, 'Loading escaped the atlas frame or exposed an unfinished canvas.');
-      assert(await page.getByRole('link',{name:'NeuroImage home',exact:true}).isVisible(), 'Home navigation was hidden while loading.');
+      assert(await page.getByRole('link',{name:'NeuroAnatX home',exact:true}).isVisible(), 'Home navigation was hidden while loading.');
       await page.screenshot({path:'output/playwright/loading-' + source.dataset_id + '.png'});
       release(); release = undefined;
       await ready();

@@ -13,7 +13,7 @@ assets remain on the configured data drive, outside software distributions.
 
 ## Acquisition and construction
 
-Use the dedicated `NeuroImage` environment. HDF5 construction has one optional
+Use the dedicated `NeuroAnatX` environment. HDF5 construction has one optional
 dependency, also used by the original-source inspection utility:
 
 Open the matching source through **Browse anatomy**; use the [current browser guide](getting-started.md) for display and scene controls.

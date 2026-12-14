@@ -11,12 +11,12 @@ The [author's delineation notes](https://github.com/jmtyszka/CIT168-SubCorticalA
 ## Acquisition and storage
 
 ```bash
-conda activate NeuroImage
-neuroimage acquire cit168_native --data-root /path/to/existing/data-root --dry-run
-neuroimage acquire cit168_native --data-root /path/to/existing/data-root
-neuroimage build cit168_native --data-root /path/to/existing/data-root --workers 4
-neuroimage validate /path/to/generated/manifest.json
-neuroimage serve --atlas /path/to/generated/manifest.json
+conda activate NeuroAnatX
+neuroanatx acquire cit168_native --data-root /path/to/existing/data-root --dry-run
+neuroanatx acquire cit168_native --data-root /path/to/existing/data-root
+neuroanatx build cit168_native --data-root /path/to/existing/data-root --workers 4
+neuroanatx validate /path/to/generated/manifest.json
+neuroanatx serve --atlas /path/to/generated/manifest.json
 ```
 
 The recipe pins five direct source files from [OSF](https://osf.io/jkzwp/) by exact size and SHA256. They total 34,250,832 bytes, approximately 32.66 MiB. An additional small license snapshot records the source's CC BY 4.0 terms. Existing verified downloads are reused in place; no archive expansion or duplicate raw copy is required. The construction budget reserves 2 GiB above the configured free-space floor.

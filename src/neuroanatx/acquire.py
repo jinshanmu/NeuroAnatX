@@ -52,7 +52,7 @@ def download(spec, path, root, floor):
     if expected is None:
         offset = 0  # Small license snapshots may change; never combine responses.
     if offset != expected:
-        headers = {"User-Agent": f"NeuroImage/{__version__} local atlas acquisition", "Accept-Encoding": "identity"}
+        headers = {"User-Agent": f"NeuroAnatX/{__version__} local atlas acquisition", "Accept-Encoding": "identity"}
         if offset:
             headers["Range"] = f"bytes={offset}-"
         with urlopen(Request(spec["url"], headers=headers), timeout=45) as response:
@@ -191,8 +191,8 @@ def acquire(recipe_name, data_root, *, minimum_free_gib=400, dry_run=False):
         return plan
     folder = root / "downloads" / recipe_name
     folder.mkdir(parents=True, exist_ok=True)
-    receipt_path = folder / "neuroimage-acquisition.json"
-    with build_lock(folder / ".neuroimage-acquisition.lock"):
+    receipt_path = folder / "neuroanatx-acquisition.json"
+    with build_lock(folder / ".neuroanatx-acquisition.lock"):
         receipt = {"recipe": recipe_name, "created_utc": utc_now(), "status": "in_progress", "plan": plan, "files": [], "expanded": []}
         atomic_json(receipt_path, receipt)
         try:

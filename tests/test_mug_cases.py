@@ -4,9 +4,9 @@ from pathlib import Path
 
 import pytest
 
-from neuroimage.adapters import load_recipe, import_dataset
-from neuroimage.dataset_info import dataset_info
-from neuroimage import mug_cases
+from neuroanatx.adapters import load_recipe, import_dataset
+from neuroanatx.dataset_info import dataset_info
+from neuroanatx import mug_cases
 
 
 @pytest.mark.parametrize("name", mug_cases.mug_recipe_names())

@@ -151,7 +151,7 @@ def construct(imported, root, signature, inputs, software, libraries, workers, a
                    "mesh_geometry_stage": recipe.get("mesh_geometry_stage", "base"),
                    "output": str(source_cache)}
         executable, _ = blender_runtime(recipe)
-        with tempfile.TemporaryDirectory(prefix="neuroimage-model-") as temporary:
+        with tempfile.TemporaryDirectory(prefix="neuroanatx-model-") as temporary:
             request_path = Path(temporary) / "request.json"
             atomic_json(request_path, request)
             command = [executable, "--background", "--factory-startup", "--disable-autoexec", "--threads", str(max(1, min(workers, 4))),

@@ -13,7 +13,7 @@ async page=>{
   await page.getByLabel('View layout',{exact:true}).selectOption('anatomy');await ready();
   assert(JSON.stringify(await position())===JSON.stringify(initial),'Changing layout moved the native image point.');
   await page.getByRole('button',{name:'Save scene',exact:true}).click();await ready();
-  const saved=await page.evaluate(key=>JSON.parse(localStorage.getItem('neuroimage:scene:'+key)),source);
+  const saved=await page.evaluate(key=>JSON.parse(localStorage.getItem('neuroanatx:scene:'+key)),source);
   assert(saved.state.layout==='anatomy'&&saved.state.selected==='julich_selected:label:27','The recorded layout or source selection changed.');
   assert(JSON.stringify(saved.state.camera)==='[110,15,4.58]'&&JSON.stringify(saved.state.focus3D)==='[-24.5,-25.5,-10.5]','The inspected physical source framing changed.');
   const canvas=page.locator('.canvas-shell canvas');await page.mouse.move(10,20);const baseline=await canvas.screenshot();

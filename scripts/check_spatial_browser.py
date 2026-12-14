@@ -7,7 +7,7 @@ import zipfile
 import nibabel as nib
 import numpy as np
 from PIL import Image
-from neuroimage.library import library_records
+from neuroanatx.library import library_records
 
 
 def check(data_root, browser_log, image_root):

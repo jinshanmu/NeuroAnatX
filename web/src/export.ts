@@ -37,7 +37,7 @@ export async function exportAtlasImage(imageUrl: string, manifest: Manifest, sta
       probabilityNavigationDescription(manifest.build),
       selected.probability.interpretation, selected.probability.derivation] : []),
     ...manifest.sources.map(s => s.title + ' · ' + s.version + ' · ' + s.license_name),
-    'Package ' + manifest.package_version + ' | Viewer ' + __NEUROIMAGE_VIEWER__.version + ' / ' + __NEUROIMAGE_VIEWER__.build_sha256.slice(0, 12),
+    'Package ' + manifest.package_version + ' | Viewer ' + __NEUROANATX_VIEWER__.version + ' / ' + __NEUROANATX_VIEWER__.build_sha256.slice(0, 12),
     'Full source, license, processing and rendering records accompany this image.',
     ...(state.note.trim() ? ['Scene note: ' + excerpt(state.note, 145)] : []),
     ...(state.annotations.length ? ['Scene markers | ' + (state.showMarkers === false ? 'Markers hidden in this view' : '2D: matching slice; 3D: projected through anatomy'), ...markerLines,
@@ -62,11 +62,11 @@ export async function exportAtlasImage(imageUrl: string, manifest: Manifest, sta
     'anatomy.png': new Uint8Array(await blob.arrayBuffer()),
     'scene.json': strToU8(JSON.stringify(makeScene(manifest, state), null, 2)),
     'provenance.json': strToU8(JSON.stringify(manifest, null, 2)),
-    'rendering.json': strToU8(JSON.stringify(__NEUROIMAGE_VIEWER__, null, 2)),
-    'notes.txt': strToU8(['NeuroImage scene notes', 'Package: ' + manifest.package_id + ' / ' + manifest.package_version, 'Native space: ' + manifest.space.id,
+    'rendering.json': strToU8(JSON.stringify(__NEUROANATX_VIEWER__, null, 2)),
+    'notes.txt': strToU8(['NeuroAnatX scene notes', 'Package: ' + manifest.package_id + ' / ' + manifest.package_version, 'Native space: ' + manifest.space.id,
       '', 'Notes are user-authored observations, not source labels or expert-reviewed findings.', '', state.note,
       '', ...state.annotations.flatMap((marker, index) => [`${index + 1}. ${marker.text}`, 'RAS mm: ' + marker.position_ras_mm.join(', '), 'Associated source structure: ' + (marker.structure_id ?? 'none'), 'Marker ID: ' + marker.id, ''])].join('\n')),
-    'README.txt': strToU8('NeuroImage anatomy image export\n\nThe image and scene derive from the independently acquired atlas identified in provenance.json. The source licenses apply to data derivatives. Software is Apache-2.0. Retain attribution, source versions and processing records. No independent expert anatomical review has been performed. This export contains no image volumes or meshes; scene restoration requires the exact matching local atlas package.\n'),
+    'README.txt': strToU8('NeuroAnatX anatomy image export\n\nThe image and scene derive from the independently acquired atlas identified in provenance.json. The source licenses apply to data derivatives. Software is Apache-2.0. Retain attribution, source versions and processing records. No independent expert anatomical review has been performed. This export contains no image volumes or meshes; scene restoration requires the exact matching local atlas package.\n'),
   }
   for (const license of manifest.assets.filter(asset => asset.role === 'license')) {
     const response = await fetch(base + license.path)

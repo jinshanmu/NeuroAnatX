@@ -7,8 +7,8 @@ import urllib.request
 import pytest
 from test_pipeline import source, build
 
-from neuroimage.server import create_server
-from neuroimage.workspace import Workspace
+from neuroanatx.server import create_server
+from neuroanatx.workspace import Workspace
 
 
 @pytest.fixture
@@ -68,7 +68,7 @@ def test_static_cache_does_not_cache_session_or_expose_paths(local_service):
 def test_browse_cache_is_bounded_refreshable_and_keeps_callers_independent(local_service, monkeypatch):
     url, _, manager = local_service
     calls = []
-    monkeypatch.setattr("neuroimage.workspace.library_records", lambda root: calls.append(root) or [])
+    monkeypatch.setattr("neuroanatx.workspace.library_records", lambda root: calls.append(root) or [])
     for suffix in ("", ""):
         with urllib.request.urlopen(url + "/api/workspace/browse" + suffix) as response:
             value = json.load(response)
@@ -90,8 +90,8 @@ def test_browse_cache_is_bounded_refreshable_and_keeps_callers_independent(local
 
 def test_session_verification_reuses_only_unchanged_package_files(source, tmp_path, monkeypatch):
     import os
-    import neuroimage.server as serving
-    from neuroimage.validation import validate_package
+    import neuroanatx.server as serving
+    from neuroanatx.validation import validate_package
     manifest_path = build(source)
     manager = Workspace(source[0], tmp_path.parent / (tmp_path.name + "-state"), data_floor_gib=0, state_floor_gib=0)
     web = tmp_path / "viewer"; web.mkdir(); (web / "index.html").write_text("<title>Test</title>")

@@ -17,8 +17,8 @@ from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 import nibabel as nib
 import numpy as np
 
-from neuroimage.build import atomic_json, utc_now
-from neuroimage.geometry import surface_from_mask
+from neuroanatx.build import atomic_json, utc_now
+from neuroanatx.geometry import surface_from_mask
 
 
 def digest(path):

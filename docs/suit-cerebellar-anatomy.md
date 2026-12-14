@@ -21,9 +21,9 @@ The original nuclear grayscale colors were dark against the viewer background. A
 ## Acquire, build and teach
 
 ```bash
-neuroimage acquire suit_cerebellum --data-root /path/to/data
-neuroimage build suit_cerebellum --data-root /path/to/data --workers 4
-neuroimage workspace --data-root /path/to/data --state-root /path/to/ssd/state
+neuroanatx acquire suit_cerebellum --data-root /path/to/data
+neuroanatx build suit_cerebellum --data-root /path/to/data --workers 4
+neuroanatx workspace --data-root /path/to/data --state-root /path/to/ssd/state
 ```
 
 The three original image files total 43,119,561 bytes. Four small source descriptors and license files accompany them. There is no archive expansion. The recipe reserves 4 GiB of construction headroom above the configured HDD floor. An unchanged build reuses all 73 assets.
@@ -38,4 +38,4 @@ The choices file maps `suit_cerebellum` to its local package key. Interrupted pr
 
 `scripts/verify_suit_native_sources.py` checks original arrays, each probability channel, TSV identities, hemisphere assignments, the complete physical-coordinate mapping and the original scale precision. `scripts/browser_suit_cerebellum.js` (testing branch) exercises all 40 views, source probability readouts, saved-scene restoration, portable import and credited export. `scripts/verify_suit_browser.py` compares those actual readouts with original 4D source samples and verifies restored image pixels and export bindings.
 
-The retained specific `tpl-SUIT/LICENSE` covers the SUIT template, associated files and atlases under CC BY-NC 3.0. It accompanies every local package and teaching export. Cite Diedrichsen (2006), *NeuroImage* 33:127–138; Diedrichsen et al. (2009), *NeuroImage* 46:39–46; and Diedrichsen et al. (2011), *NeuroImage* 54:1786–1794. The software distribution contains the adapter and recipes; users acquire their own source data. Engineering acceptance and instructor review are recorded separately.
+The retained specific `tpl-SUIT/LICENSE` covers the SUIT template, associated files and atlases under CC BY-NC 3.0. It accompanies every local package and teaching export. Cite Diedrichsen (2006), *NeuroAnatX* 33:127–138; Diedrichsen et al. (2009), *NeuroAnatX* 46:39–46; and Diedrichsen et al. (2011), *NeuroAnatX* 54:1786–1794. The software distribution contains the adapter and recipes; users acquire their own source data. Engineering acceptance and instructor review are recorded separately.

@@ -1,10 +1,10 @@
 """A large installed cohort must not be eagerly opened during service startup."""
-from neuroimage.cli import main
+from neuroanatx.cli import main
 
 
 def test_workspace_serves_before_opening_any_installed_package(tmp_path, monkeypatch):
-    import neuroimage.workspace
-    import neuroimage.server
+    import neuroanatx.workspace
+    import neuroanatx.server
     calls = []
 
     class Workspace:
@@ -32,7 +32,7 @@ def test_workspace_serves_before_opening_any_installed_package(tmp_path, monkeyp
         calls.append("server-created")
         return Server()
 
-    monkeypatch.setattr(neuroimage.workspace, "Workspace", Workspace)
-    monkeypatch.setattr(neuroimage.server, "create_server", create_server)
+    monkeypatch.setattr(neuroanatx.workspace, "Workspace", Workspace)
+    monkeypatch.setattr(neuroanatx.server, "create_server", create_server)
     main(["workspace", "--data-root", str(tmp_path / "data"), "--state-root", str(tmp_path / "state"), "--no-browser"])
     assert calls == ["server-created", "serving", "server-closed", "workspace-closed"]

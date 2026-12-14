@@ -6,10 +6,10 @@ from pathlib import Path
 
 import pytest
 
-from neuroimage.adapters import load_recipe, recipe_names
-from neuroimage.contracts import Manifest
-from neuroimage.dataset_info import dataset_info, manifest_dataset_info, metadata_paragraphs
-from neuroimage.workspace import Workspace
+from neuroanatx.adapters import load_recipe, recipe_names
+from neuroanatx.contracts import Manifest
+from neuroanatx.dataset_info import dataset_info, manifest_dataset_info, metadata_paragraphs
+from neuroanatx.workspace import Workspace
 
 
 @pytest.mark.parametrize("name", recipe_names())
@@ -38,7 +38,7 @@ def test_every_enabled_source_has_serializable_original_space_and_evidence(name)
 
 
 def test_source_cases_are_explicit_volunteers_with_original_zero_padded_ids():
-    from neuroimage.case_selection import selected_cases
+    from neuroanatx.case_selection import selected_cases
     names = [name for name in recipe_names() if name.startswith("thu_mra_case")]
     assert len(names) == 10
     cases = set()
@@ -53,7 +53,7 @@ def test_source_cases_are_explicit_volunteers_with_original_zero_padded_ids():
     assert cases == selected_cases("thu_mra")
     for case in ["001", "006", "007", "009", "010", "014", "021", "030"]:
         # The original eight packages retain their exact hand-written recipes.
-        path = Path(__file__).parents[1] / "src/neuroimage/recipes" / f"thu_mra_case{case}.json"
+        path = Path(__file__).parents[1] / "src/neuroanatx/recipes" / f"thu_mra_case{case}.json"
         assert load_recipe(f"thu_mra_case{case}") == json.loads(path.read_text())
 
 
@@ -84,7 +84,7 @@ def test_source_representations_are_not_invented_as_cases(names):
 
 @pytest.mark.parametrize("source_alias", [False, True])
 def test_archived_inner_ear_recipe_cannot_bypass_metadata_exclusion(source_alias):
-    path = Path(__file__).resolve().parents[1] / "src/neuroimage/recipes/inner_ear_ct_specimen1.json"
+    path = Path(__file__).resolve().parents[1] / "src/neuroanatx/recipes/inner_ear_ct_specimen1.json"
     archived_bytes = path.read_bytes()
     recipe = json.loads(archived_bytes)
     if source_alias:
@@ -157,7 +157,7 @@ def test_browse_and_catalog_include_identical_information_without_built_atlases(
     data.mkdir()
     workspace = Workspace(data, state, data_floor_gib=0, state_floor_gib=0)
     monkeypatch.setattr(workspace, "package_records", lambda **kwargs: [])
-    monkeypatch.setattr("neuroimage.workspace.acquisition_plan",
+    monkeypatch.setattr("neuroanatx.workspace.acquisition_plan",
                         lambda *args, **kwargs: {"free_bytes": 10 ** 15})
     try:
         browse = workspace.browse()
@@ -176,7 +176,7 @@ def test_browse_and_catalog_include_identical_information_without_built_atlases(
         def unavailable(*args, **kwargs):
             raise ValueError("Synthetic acquisition planning issue")
 
-        monkeypatch.setattr("neuroimage.workspace.acquisition_plan", unavailable)
+        monkeypatch.setattr("neuroanatx.workspace.acquisition_plan", unavailable)
         failed = {source["id"]: source for source in workspace.catalog()["sources"]}
         for name in browsed:
             assert failed[name]["error"] == "Synthetic acquisition planning issue"
@@ -254,7 +254,7 @@ def test_manifest_fallback_needs_no_current_recipe_and_retains_actual_model_unit
     def current_recipe_must_not_be_loaded(*args):
         pytest.fail("Historical metadata must not be replaced by today's recipe.")
 
-    monkeypatch.setattr("neuroimage.adapters.load_recipe", current_recipe_must_not_be_loaded)
+    monkeypatch.setattr("neuroanatx.adapters.load_recipe", current_recipe_must_not_be_loaded)
     info = manifest_dataset_info(manifest)
     assert info["description"] == [manifest["title"]]
     assert info["space"]["unit_basis"] == manifest["space"]["unit_basis"]
@@ -302,8 +302,8 @@ def test_available_and_cached_packages_keep_exact_metadata_and_full_source_citat
         discovery_reads.append(True)
         return deepcopy([record])
 
-    monkeypatch.setattr("neuroimage.workspace.library_records", library_records)
-    monkeypatch.setattr("neuroimage.workspace.acquisition_plan",
+    monkeypatch.setattr("neuroanatx.workspace.library_records", library_records)
+    monkeypatch.setattr("neuroanatx.workspace.acquisition_plan",
                         lambda *args, **kwargs: {"free_bytes": 10 ** 15})
     workspace = Workspace(data, state, data_floor_gib=0, state_floor_gib=0)
     try:

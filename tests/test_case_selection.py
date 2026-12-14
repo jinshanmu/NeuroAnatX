@@ -9,16 +9,16 @@ import urllib.request
 
 import pytest
 
-from neuroimage import case_selection, server as serving, workspace as workspace_module
-from neuroimage.acquire import acquire
-from neuroimage.adapters import load_recipe, recipe_names
-from neuroimage.build import build_atlas, build_imported_atlas
-from neuroimage.coverage import source_coverage, source_details
-from neuroimage.dataset_policy import ExcludedDatasetError, dataset_is_excluded, require_supported_dataset
-from neuroimage.library import library_records, locate_binding
-from neuroimage.recipe_metadata import _metadata_json
-from neuroimage.thu_cases import thu_recipe
-from neuroimage.mug_cases import mug_recipe
+from neuroanatx import case_selection, server as serving, workspace as workspace_module
+from neuroanatx.acquire import acquire
+from neuroanatx.adapters import load_recipe, recipe_names
+from neuroanatx.build import build_atlas, build_imported_atlas
+from neuroanatx.coverage import source_coverage, source_details
+from neuroanatx.dataset_policy import ExcludedDatasetError, dataset_is_excluded, require_supported_dataset
+from neuroanatx.library import library_records, locate_binding
+from neuroanatx.recipe_metadata import _metadata_json
+from neuroanatx.thu_cases import thu_recipe
+from neuroanatx.mug_cases import mug_recipe
 from test_pipeline import source, build
 from test_workspace import workspace
 

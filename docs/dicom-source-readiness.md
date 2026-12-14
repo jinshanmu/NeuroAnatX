@@ -1,9 +1,9 @@
 # DICOM source readiness
 
-`scripts/inspect_dicom_series.py` is a read-only repository utility for planning additional source adapters. It uses the existing dedicated NeuroImage environment, including `pydicom==3.0.2` from the project lock file. It reads headers, hashes original files and writes a separate metadata receipt under the data-drive benchmarks directory. It decodes no pixel arrays and creates no atlas, segmentation, registration or resampled image.
+`scripts/inspect_dicom_series.py` is a read-only repository utility for planning additional source adapters. It uses the existing dedicated NeuroAnatX environment, including `pydicom==3.0.2` from the project lock file. It reads headers, hashes original files and writes a separate metadata receipt under the data-drive benchmarks directory. It decodes no pixel arrays and creates no atlas, segmentation, registration or resampled image.
 
 ```bash
-conda activate NeuroImage
+conda activate NeuroAnatX
 python scripts/inspect_dicom_series.py \
   --data-root "$ATLAS_DATA_ROOT" \
   --source-folder raw/visiblehuman_head/MR_CT_DICOM \

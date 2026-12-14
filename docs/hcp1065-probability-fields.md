@@ -19,9 +19,9 @@ The binary viewing mask is derived at source probability ≥ 0.20, consistent wi
 ## Build, study and recover
 
 ```bash
-neuroimage acquire hcp1065_prob --data-root /path/to/data
-neuroimage build hcp1065_prob --data-root /path/to/data --workers 2
-neuroimage workspace --data-root /path/to/data --state-root /path/to/ssd/state
+neuroanatx acquire hcp1065_prob --data-root /path/to/data
+neuroanatx build hcp1065_prob --data-root /path/to/data --workers 2
+neuroanatx workspace --data-root /path/to/data --state-root /path/to/ssd/state
 ```
 
 The original probability archive is 17,353,305 bytes and expands to 18,748,204 bytes. Existing probability files and the already acquired MNI templates are reused. The recipe reserves 8 GiB of construction headroom above the configured HDD safety floor. Two workers bound concurrent volume and surface memory. An unchanged rebuild reuses all 199 assets without recalculating geometry.
@@ -31,7 +31,7 @@ Eleven source-grounded lesson sequences cover every field. Four curricula provid
 - `hcp1065-association-limbic-probability`: 34 views.
 - `hcp1065-projection-commissural-probability`: 34 views.
 
-In the testing branch, prepare either with `neuroimage teaching course-prepare PLAN --packages choices.json --data-root /path/to/data`, where the choices file maps `hcp1065_prob` to an exact local package key. The first attempted combined course exceeded 10 MiB; all four completed notebooks were reused by the two final plans. The dated benchmark retains that diagnostic and the preparation receipts.
+In the testing branch, prepare either with `neuroanatx teaching course-prepare PLAN --packages choices.json --data-root /path/to/data`, where the choices file maps `hcp1065_prob` to an exact local package key. The first attempted combined course exceeded 10 MiB; all four completed notebooks were reused by the two final plans. The dated benchmark retains that diagnostic and the preparation receipts.
 
 ## Engineering evidence and instructor review
 

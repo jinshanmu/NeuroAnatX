@@ -5,9 +5,9 @@ import nibabel as nib
 import numpy as np
 import pytest
 
-from neuroimage.build import sha256
-from neuroimage.gifti_extract import extract_source, read_source_gifti
-from neuroimage.model_geometry import read_source_geometry
+from neuroanatx.build import sha256
+from neuroanatx.gifti_extract import extract_source, read_source_gifti
+from neuroanatx.model_geometry import read_source_geometry
 
 
 def source(path):

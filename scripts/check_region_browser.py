@@ -197,7 +197,7 @@ if __name__ == "__main__":
     inputs.add_argument("--browser-log", type=Path)
     inputs.add_argument("--teaching-log", type=Path)
     parser.add_argument("--notebook", type=Path)
-    parser.add_argument("--curriculum", type=Path, default=Path("src/neuroimage/curricula/brainstem-source-regions.json"))
+    parser.add_argument("--curriculum", type=Path, default=Path("src/neuroanatx/curricula/brainstem-source-regions.json"))
     parser.add_argument("--data-root", required=True, type=Path)
     parser.add_argument("--image-root", type=Path, default=Path("output/playwright"))
     parser.add_argument("--output", type=Path)

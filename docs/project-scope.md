@@ -1,6 +1,6 @@
 # Current project scope
 
-NeuroImage currently targets normal intracranial neuroanatomy and normal anatomical variation for neurosurgical learning and teaching. Develop a general, extensible 2D and 3D platform first, then add reviewed anatomy modules. The current source scope was updated on 2026-10-24.
+NeuroAnatX currently targets normal intracranial neuroanatomy and normal anatomical variation for neurosurgical learning and teaching. Develop a general, extensible 2D and 3D platform first, then add reviewed anatomy modules. The current source scope was updated on 2026-10-24.
 
 ## Learning objectives
 

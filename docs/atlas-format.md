@@ -20,9 +20,9 @@ validation.json
 
 Only `manifest.json` and declared assets are exposed by the local server. The checkpoint and lock remain private build state. A completed manifest is written after the required products have been constructed. Files are replaced atomically, and completed products are recorded individually for recovery.
 
-`neuroimage library` inventories the uniform `derivatives/<dataset>/<version>` layout. It reads completed manifests and interrupted checkpoints without interpreting their directory order as a preferred version. Discovery validates metadata, asset paths/sizes and lesson references, and explicitly leaves hashes and voxel geometry unchecked. `neuroimage locate` matches all four saved-content binding fields against available packages. It checks a notebook's embedded bindings but leaves detailed scene-state validation to the viewer. Neither command changes or copies source data.
+`neuroanatx library` inventories the uniform `derivatives/<dataset>/<version>` layout. It reads completed manifests and interrupted checkpoints without interpreting their directory order as a preferred version. Discovery validates metadata, asset paths/sizes and lesson references, and explicitly leaves hashes and voxel geometry unchecked. `neuroanatx locate` matches all four saved-content binding fields against available packages. It checks a notebook's embedded bindings but leaves detailed scene-state validation to the viewer. Neither command changes or copies source data.
 
-`schemas/atlas-manifest.schema.json` is generated from the canonical Pydantic contracts by `neuroimage schema`. Asset paths are normalized relative paths, cannot escape the package root and have exact byte counts and SHA256 hashes. An asset identifies its role: image, labels, mask, probability, mesh, streamlines, streamline-index, license, lessons or validation. A manifest references each required asset explicitly. Each representation uses only its applicable geometry assets.
+`schemas/atlas-manifest.schema.json` is generated from the canonical Pydantic contracts by `neuroanatx schema`. Asset paths are normalized relative paths, cannot escape the package root and have exact byte counts and SHA256 hashes. An asset identifies its role: image, labels, mask, probability, mesh, streamlines, streamline-index, license, lessons or validation. A manifest references each required asset explicitly. Each representation uses only its applicable geometry assets.
 
 ## Native geometry
 
@@ -70,7 +70,7 @@ A teaching ZIP includes the PNG, scene JSON, full manifest provenance, rendering
 
 ## Portable teaching notebooks
 
-A `neuroimage-teaching-notebook` JSON document uses schema version `1.0`. Its top-level binding contains `package_id`, `package_version`, `build_signature` and `space_id`, together with an ID, title, author and learning objective. The ordered `scenes` array contains up to 50 entries. Each has a stable entry ID, title, discussion prompt, author-reported capture time and a complete version-bound scene. A notebook never merges native spaces.
+A `neuroanatx-teaching-notebook` JSON document uses schema version `1.0`. Its top-level binding contains `package_id`, `package_version`, `build_signature` and `space_id`, together with an ID, title, author and learning objective. The ordered `scenes` array contains up to 50 entries. Each has a stable entry ID, title, discussion prompt, author-reported capture time and a complete version-bound scene. A notebook never merges native spaces.
 
 The importer validates every embedded scene against the current manifest and lesson definitions before accepting the document. It rejects incompatible identities, malformed display states, unknown structures or lessons, duplicate entry IDs and exceeded text/count bounds. Exported source and processing declarations are regenerated from the matching local package, and the review status is always `user-authored-unreviewed`. An imported approval claim does not become an anatomical review. Notebook file size is bounded at 10 MiB; browser storage is optional and can have a smaller quota.
 

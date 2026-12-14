@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.0 — NeuroAnatX, 2026-12-14
+
+- Rename NeuroImage Atlas to NeuroAnatX. The Python package and command are now `neuroanatx`. Use `NeuroAnatX.command` on macOS. Version 2 uses its own environment and saved scenes.
+
 ## 1.1.1 — Image display, 2026-12-14
 
 - Remove the red ruler from image sections throughout the atlas, including both panels in comparison mode. The cursor, orientation markers and image scale are unchanged.

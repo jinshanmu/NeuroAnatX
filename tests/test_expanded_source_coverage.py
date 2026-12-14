@@ -1,9 +1,9 @@
 """Expanded source data stays within the existing anatomy navigation groups."""
 from pathlib import Path
 
-from neuroimage.adapters import import_dataset, load_recipe
-from neuroimage.coverage import source_coverage, source_details, module_catalog
-from neuroimage.thu_cases import thu_recipe_names
+from neuroanatx.adapters import import_dataset, load_recipe
+from neuroanatx.coverage import source_coverage, source_details, module_catalog
+from neuroanatx.thu_cases import thu_recipe_names
 
 
 def _case_structures(recipe):

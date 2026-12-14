@@ -46,7 +46,7 @@ __pycache__/
 /dist/
 /build/
 /src/*.egg-info/
-/src/neuroimage/web/
+/src/neuroanatx/web/
 /output/
 /release-candidate/
 /.playwright-cli/

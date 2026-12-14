@@ -113,8 +113,8 @@ def content_binding(path):
 
 def binding_from_content(content):
     """Validate shared scene identity independently of the view representation."""
-    if not isinstance(content, dict) or content.get("schema_version") != "1.0" or content.get("kind") != "neuroimage-scene":
-        raise ValueError("Expected a NeuroImage scene with schema version 1.0")
+    if not isinstance(content, dict) or content.get("schema_version") != "1.0" or content.get("kind") != "neuroanatx-scene":
+        raise ValueError("Expected a NeuroAnatX scene with schema version 1.0")
     binding = {key: content.get(key) for key in BOUND_FIELDS}
     if any(not isinstance(value, str) or not value or len(value) > 256 for value in binding.values()):
         raise ValueError("Saved content has an incomplete atlas binding")

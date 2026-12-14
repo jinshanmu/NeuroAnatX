@@ -6,9 +6,9 @@ import nrrd
 import numpy as np
 import pytest
 
-from neuroimage import adapters
-from neuroimage.build import build_atlas
-from neuroimage.validation import validate_package
+from neuroanatx import adapters
+from neuroanatx.build import build_atlas
+from neuroanatx.validation import validate_package
 
 
 def test_source_mask_keeps_values_and_exact_lps_to_ras_coordinates(tmp_path, monkeypatch):

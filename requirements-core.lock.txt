@@ -1,5 +1,5 @@
-# Pinned minimal runtime closure from the verified NeuroImage environment.
-# Install only in the dedicated NeuroImage environment.
+# Pinned minimal runtime closure from the verified NeuroAnatX environment.
+# Install only in the dedicated NeuroAnatX environment.
 annotated-types==0.8.0
 ImageIO==2.38.1
 lazy-loader==0.6

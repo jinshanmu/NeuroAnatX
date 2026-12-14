@@ -103,7 +103,7 @@ class AtlasNiivue extends SourceDepthNiivue {
     if (background && this.sliceBackgroundOpacity !== null) background.opacity = this.sliceBackgroundOpacity
     if (this.opacitySliceShader) {
       this.opacitySliceShader.use(this.gl)
-      this.gl.uniform1f(this.opacitySliceShader.uniforms.neuroimageOverlayOpacity, this.sliceOverlayOpacity)
+      this.gl.uniform1f(this.opacitySliceShader.uniforms.neuroanatxOverlayOpacity, this.sliceOverlayOpacity)
     }
     try { super.draw2DMain(...args) }
     finally { if (background) background.opacity = previous! }

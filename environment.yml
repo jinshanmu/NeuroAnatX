@@ -1,4 +1,4 @@
-name: NeuroImage
+name: NeuroAnatX
 channels:
   - conda-forge
   - nodefaults

@@ -112,7 +112,7 @@ async page => {
       links.every(link => !!link.getAttribute('href') && !link.getAttribute('href').includes('undefined'))),
       'Dataset details contain an invalid source or license link.');
     const discovered = discovery.length;
-    await page.getByRole('link',{name:'NeuroImage home',exact:true}).click();
+    await page.getByRole('link',{name:'NeuroAnatX home',exact:true}).click();
     await page.getByRole('heading',{name:'Browse anatomy',exact:true}).waitFor();
     await page.locator('.dataset-sidebar').getByRole('button',{name:'CerebrA',exact:true}).click();
     await datasetDetail.getByRole('heading',{name:'About this dataset',exact:true}).waitFor();

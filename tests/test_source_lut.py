@@ -6,9 +6,9 @@ import nibabel as nib
 import numpy as np
 import pytest
 
-from neuroimage.source_lut import read_freesurfer_lut, read_index_name_color_tsv, source_lut_catalog
-from neuroimage.geometry import NativeVolume, save_nifti
-from neuroimage import build as pipeline
+from neuroanatx.source_lut import read_freesurfer_lut, read_index_name_color_tsv, source_lut_catalog
+from neuroanatx.geometry import NativeVolume, save_nifti
+from neuroanatx import build as pipeline
 from test_pipeline import source, build
 
 

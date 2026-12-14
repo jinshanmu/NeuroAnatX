@@ -3,12 +3,12 @@ import json
 import threading
 import urllib.request
 
-from neuroimage.adapters import load_recipe, recipe_names
-from neuroimage.browse_policy import source_is_browsable
-from neuroimage.dataset_policy import require_supported_dataset
-from neuroimage.library import library_records, locate_binding
-from neuroimage.server import create_server
-from neuroimage.workspace import Workspace, package_key
+from neuroanatx.adapters import load_recipe, recipe_names
+from neuroanatx.browse_policy import source_is_browsable
+from neuroanatx.dataset_policy import require_supported_dataset
+from neuroanatx.library import library_records, locate_binding
+from neuroanatx.server import create_server
+from neuroanatx.workspace import Workspace, package_key
 from test_pipeline import source, build
 
 
@@ -33,7 +33,7 @@ def test_retired_package_is_hidden_from_browse_but_resolves_and_serves_exactly(s
     manifest = json.loads(original)
     state = source[0].parent / (source[0].name + "-workspace")
     manager = Workspace(source[0], state, data_floor_gib=0, state_floor_gib=0)
-    monkeypatch.setattr("neuroimage.workspace.recipe_names", lambda: ["mida"])
+    monkeypatch.setattr("neuroanatx.workspace.recipe_names", lambda: ["mida"])
     web = state / "web"; web.mkdir(); (web / "index.html").write_text("<!doctype html><title>Fixture</title>")
     server = create_server([], web, 0, workspace=manager)
     thread = threading.Thread(target=server.serve_forever, daemon=True); thread.start()

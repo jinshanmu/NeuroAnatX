@@ -25,7 +25,7 @@ function visit(name, parent = root) {
   for (const dependency of Object.keys(metadata.dependencies ?? {})) visit(dependency, folder)
 }
 for (const name of ['@niivue/niivue', 'react', 'react-dom', 'fflate']) visit(name)
-const sections = ['NeuroImage frontend third-party notices\n\nSoftware licenses below apply to bundled dependencies and renderer assets. Source dataset licenses are separate and accompany each independently constructed atlas. The dependency closure may include optional format readers not used by the current NIfTI/GIFTI workflow.\n']
+const sections = ['NeuroAnatX frontend third-party notices\n\nSoftware licenses below apply to bundled dependencies and renderer assets. Source dataset licenses are separate and accompany each independently constructed atlas. The dependency closure may include optional format readers not used by the current NIfTI/GIFTI workflow.\n']
 for (const [name, {folder, metadata}] of [...packages].sort(([a], [b]) => a.localeCompare(b))) {
   let licenses = fs.readdirSync(folder).filter(file => /^(license|copying|notice)(\.|$)/i.test(file))
   if (name.startsWith('@niivue/niivue@')) licenses = []

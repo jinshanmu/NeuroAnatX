@@ -17,7 +17,7 @@ from audit_code_release import DATA_SUFFIXES
 
 ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED = {"data", "state", "downloads", "raw", "derivatives", "benchmarks", "cache", "exports", "tools", "node_modules", ".internal", "__pycache__"}
-PRIVATE_TEST_FILES = {"neuroimage/demo.py", "tests/test_demo.py", "scripts/prepare_release_model_fixture.py", "TEST_BRANCH_README.txt"}
+PRIVATE_TEST_FILES = {"neuroanatx/demo.py", "tests/test_demo.py", "scripts/prepare_release_model_fixture.py", "TEST_BRANCH_README.txt"}
 
 
 def normalize_archive(path, epoch):
@@ -39,7 +39,7 @@ def normalize_archive(path, epoch):
                         member.uid = member.gid = 0
                         member.uname = member.gname = ""
                         member.mtime = epoch
-                        member.mode = 0o755 if member.isdir() or Path(member.name).name == "NeuroImage.command" else 0o644
+                        member.mode = 0o755 if member.isdir() or Path(member.name).name == "NeuroAnatX.command" else 0o644
                         member.pax_headers = {}
                         target.addfile(member, source.extractfile(member) if member.isfile() else None)
     os.replace(temporary, path)
@@ -58,7 +58,7 @@ def audit_archive(path):
                  or any(name == private or name.endswith("/" + private) for private in PRIVATE_TEST_FILES)]
     if forbidden:
         raise ValueError(f"Acquired data or excluded build files found in {path.name}: {forbidden}")
-    if not any(name.endswith("neuroimage/web/index.html") for name in names):
+    if not any(name.endswith("neuroanatx/web/index.html") for name in names):
         raise ValueError("The software archive is missing the offline viewer")
     if not any(name.endswith("third-party-notices.txt") for name in names):
         raise ValueError("The software archive is missing frontend license notices")
@@ -69,13 +69,13 @@ def audit_archive(path):
 
 def build_macos_bundle(folder, version, epoch):
     """Wrap the audited wheel with the macOS installation entry points."""
-    name = f"NeuroImage-{version}-macOS-arm64"
+    name = f"NeuroAnatX-{version}-macOS-arm64"
     archive = folder / (name + ".zip")
     temporary = archive.with_suffix(".zip.partial")
-    wheel = f"neuroimage_atlas-{version}-py3-none-any.whl"
+    wheel = f"neuroanatx-{version}-py3-none-any.whl"
     audit_archive(folder / wheel)
     files = {path: ROOT / path for path in (
-        "LICENSE", "NOTICE", "install.sh", "NeuroImage.command", "scripts/install.py",
+        "LICENSE", "NOTICE", "install.sh", "NeuroAnatX.command", "scripts/install.py",
         "config/storage-portable.json", "requirements-core.lock.txt", "requirements-source-inspection.lock.txt",
     )}
     files.update({"README.md": ROOT / "docs/macos-quickstart.md",
@@ -88,7 +88,7 @@ def build_macos_bundle(folder, version, epoch):
         for filename, source in sorted(files.items()):
             item = zipfile.ZipInfo(f"{name}/{filename}", date_time=stamp)
             item.create_system = 3
-            item.external_attr = (0o100755 if filename == "NeuroImage.command" else 0o100644) << 16
+            item.external_attr = (0o100755 if filename == "NeuroAnatX.command" else 0o100644) << 16
             target.writestr(item, source.read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
     os.replace(temporary, archive)
     with archive.open("rb") as stream:
@@ -101,8 +101,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--skip-web-build", action="store_true", help="Reuse already built and reviewed frontend files")
     args = parser.parse_args()
-    if Path(sys.prefix).name != "NeuroImage":
-        raise SystemExit("Activate the dedicated NeuroImage environment before building")
+    if Path(sys.prefix).name != "NeuroAnatX":
+        raise SystemExit("Activate the dedicated NeuroAnatX environment before building")
     if not args.skip_web_build:
         subprocess.run(["npm", "run", "build"], cwd=ROOT, check=True)
     if (ROOT / ".git").exists():
@@ -111,7 +111,7 @@ def main():
     version = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]
     # Setuptools otherwise retains obsolete hashed viewer assets across builds.
     # This directory contains only reproducible package staging files.
-    staging = ROOT / "build" / "lib" / "neuroimage"
+    staging = ROOT / "build" / "lib" / "neuroanatx"
     if staging.is_symlink():
         raise ValueError("Package staging must not be a symbolic link")
     if staging.exists():
@@ -123,7 +123,7 @@ def main():
     subprocess.run([sys.executable, "-m", "pip", "wheel", "--no-deps", "--no-build-isolation", "--no-index", ".", "--wheel-dir", str(folder)], cwd=ROOT, env=env, check=True)
     subprocess.run([sys.executable, "-c", "import setuptools.build_meta as backend; backend.build_sdist('dist')"], cwd=ROOT, env=env, check=True)
     records = []
-    for path in sorted(folder.glob(f"neuroimage_atlas-{version}*")):
+    for path in sorted(folder.glob(f"neuroanatx-{version}*")):
         if path.name.endswith((".whl", ".tar.gz")):
             audit_archive(path)
             normalize_archive(path, int(env["SOURCE_DATE_EPOCH"]))

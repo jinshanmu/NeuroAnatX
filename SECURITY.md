@@ -1,6 +1,6 @@
 # Local service security
 
-NeuroImage serves selected local atlas packages over loopback. The application is designed for one user's local machine. It has no public multi-user authentication layer and should not be exposed through a public reverse proxy or a network-wide bind address.
+NeuroAnatX serves selected local atlas packages over loopback. The application is designed for one user's local machine. It has no public multi-user authentication layer and should not be exposed through a public reverse proxy or a network-wide bind address.
 
 The server checks local Host and Origin headers, requires JSON for state-changing workspace requests, validates package paths and hashes, and serves declared assets. Source recipes can acquire and unpack files; inspect their URLs, sizes, licenses and hashes before adding a recipe. Locally pinned hashes support reproducibility and are not publisher signatures.
 

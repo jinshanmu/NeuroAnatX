@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from neuroimage import adapters, mug_cases, thu_cases
-from neuroimage.recipe_metadata import _read_json, recipe_metadata
+from neuroanatx import adapters, mug_cases, thu_cases
+from neuroanatx.recipe_metadata import _read_json, recipe_metadata
 
 
 def test_template_cache_reuses_parsing_and_returns_independent_nested_values(tmp_path, monkeypatch):

@@ -1,6 +1,6 @@
 /** Store scenes without sharing the small localStorage quota. */
 // Keep the historical database name so existing scenes and other records survive.
-const DATABASE = 'neuroimage-teaching'
+const DATABASE = 'neuroanatx-teaching'
 const STORE = 'content'
 const MAX_BYTES = 12 * 1024 ** 2
 
@@ -15,7 +15,7 @@ function openDatabase(): Promise<IDBDatabase> {
     request.onerror = () => reject(request.error ?? new Error('Could not open browser storage.'))
     request.onblocked = () => {
       abandoned = true
-      reject(new Error('Close other NeuroImage tabs and retry saving, or export a file.'))
+      reject(new Error('Close other NeuroAnatX tabs and retry saving, or export a file.'))
     }
     request.onsuccess = () => {
       if (abandoned) { request.result.close(); return }
@@ -26,7 +26,7 @@ function openDatabase(): Promise<IDBDatabase> {
 }
 
 function checkKey(key: string) {
-  if (!key.startsWith('neuroimage:') || key.length > 1024) throw new Error('Invalid scene storage key.')
+  if (!key.startsWith('neuroanatx:') || key.length > 1024) throw new Error('Invalid scene storage key.')
 }
 
 async function transaction(key: string, operation: 'get' | 'put' | 'delete', value?: string): Promise<string | null> {

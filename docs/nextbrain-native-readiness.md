@@ -62,7 +62,7 @@ No NextBrain source was promoted into a local atlas in this inspection. This wor
 Use the dedicated environment with the preserved acquisition receipts and original files:
 
 ```bash
-conda activate NeuroImage
+conda activate NeuroAnatX
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/inspect_nextbrain_native.py \
   --data-root "$ATLAS_DATA_ROOT" \
   --inspect-case-1-transforms \

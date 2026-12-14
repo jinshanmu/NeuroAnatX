@@ -5,11 +5,11 @@ import numpy as np
 import pytest
 
 h5py = pytest.importorskip("h5py")
-from neuroimage import adapters
-from neuroimage.build import build_atlas
-from neuroimage.contracts import Manifest
-from neuroimage.hdf5_source import read_hdf5_volume, validate_hdf5_labels
-from neuroimage.validation import validate_package
+from neuroanatx import adapters
+from neuroanatx.build import build_atlas
+from neuroanatx.contracts import Manifest
+from neuroanatx.hdf5_source import read_hdf5_volume, validate_hdf5_labels
+from neuroanatx.validation import validate_package
 
 
 @pytest.fixture
@@ -117,7 +117,7 @@ def test_complete_ct_pipeline_contract_and_resume(source, monkeypatch, capsys, s
         actual = nib.load(manifest_path.parent / volume.file)
         assert np.array_equal(actual.dataobj, labels if volume.kind == "labels" else image)
     assert manifest.volumes[0].image_evidence.modality == "CT"
-    from neuroimage.validation import validate_geometry
+    from neuroanatx.validation import validate_geometry
     invalid = manifest.model_copy(deep=True)
     invalid.volumes[0].image_evidence.intensity_units = "Invented calibrated units"
     with pytest.raises(ValueError, match="declared original source"):

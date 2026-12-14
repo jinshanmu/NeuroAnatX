@@ -217,11 +217,11 @@ export default function App() {
   }, [comparisonVisible, home, loadingCatalog, comparisonTarget?.key, comparisonTarget?.active, updateAtlases])
   const locatingAtlas = loadingCatalog && new URLSearchParams(location.search).get('view') === 'atlas'
   return <div className={`app ${comparisonVisible && !home ? 'comparing' : ''}`}>
-    <header ref={header} className="app-header"><a className="brand" href="/?view=anatomy" aria-label="NeuroImage home" onClick={event => { event.preventDefault(); openAnatomyHome() }}><span className="brand-mark">N</span><span>NeuroImage<small>NEUROANATOMY WORKSPACE</small></span></a>
+    <header ref={header} className="app-header"><a className="brand" href="/?view=anatomy" aria-label="NeuroAnatX home" onClick={event => { event.preventDefault(); openAnatomyHome() }}><span className="brand-mark">N</span><span>NeuroAnatX<small>NEUROANATOMY WORKSPACE</small></span></a>
       {!home && <div className="dataset-picker"><label htmlFor="atlas">Source</label><SelectField id="atlas" value={active} disabled={switchingSource || loadingCatalog} aria-busy={switchingSource} onChange={e => { void switchSource(e.target.value) }}>{sourceChoices.map(target => <option key={target.key} value={target.key}>{datasetOptionName(target)}</option>)}</SelectField></div>}
       {!home && <label className="check-control"><input type="checkbox" checked={comparisonVisible} disabled={!atlas || !comparisonChoices.length || loadingCatalog} onChange={e => setComparing(e.target.checked)}/>Compare sources</label>}
       {comparisonVisible && !home && <div className="dataset-picker comparison-picker"><label htmlFor="comparison-atlas">Compare with</label><SelectField id="comparison-atlas" value={comparisonTarget?.key ?? ''} disabled={switchingComparison || loadingCatalog} aria-busy={switchingComparison} onChange={e => setComparison(e.target.value)}>{comparisonChoices.map(target => <option key={target.key} value={target.key}>{datasetOptionName(target)}</option>)}</SelectField></div>}
-      <div className="header-note header-version"><span className="version">v{__NEUROIMAGE_VIEWER__.version}</span></div>
+      <div className="header-note header-version"><span className="version">v{__NEUROANATX_VIEWER__.version}</span></div>
     </header>
     {loadingCatalog && !locatingAtlas && <p role="status" className="catalog-status">Loading</p>}
     {locatingAtlas && <main className="atlas-opening"><div className="canvas-shell" aria-busy="true"><div className="atlas-loading" role="status">Loading</div></div></main>}

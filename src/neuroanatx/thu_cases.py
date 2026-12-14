@@ -60,7 +60,7 @@ def thu_recipe(name):
             + ". These original coordinates are preserved; no missing point or segment is reconstructed.")
     recipe["archives"][0]["members"] = [deepcopy(record["members"][key])
                                            for key in ("mra", "labels", "landmarks")]
-    recipe["acquisition"] = f"Run neuroimage acquire {name} --data-root <data-root>. The common archive is reused and only the selected original case files are extracted."
+    recipe["acquisition"] = f"Run neuroanatx acquire {name} --data-root <data-root>. The common archive is reused and only the selected original case files are extracted."
     # Existing teaching examples make claims about their individual case. New
     # cases expose the same anatomical grouping without copying those examples.
     recipe.pop("teaching_sequences", None)

@@ -69,7 +69,7 @@ async page => {
     assert(actual.every((value,axis) => Math.abs(value - structure.target_ras_mm[axis]) < .011), 'Search substituted an anatomical target or native coordinate.');
     assert((await page.locator('.coordinate-status').textContent()).includes(match.name), 'Search did not select its source structure.');
     assert(Number(await page.getByLabel('2D zoom',{exact:true}).inputValue()) === 1 && await page.getByLabel('View layout').inputValue() === 'quad', 'Search did not begin with complete sections and 3D context.');
-    const key = 'neuroimage:scene:' + match.atlas_key;
+    const key = 'neuroanatx:scene:' + match.atlas_key;
     const saved = await page.evaluate(key => localStorage.getItem(key),key);
     const changed = actual[0] + 1;
     await page.getByLabel('R coordinate in millimeters').fill(String(changed)); await ready();

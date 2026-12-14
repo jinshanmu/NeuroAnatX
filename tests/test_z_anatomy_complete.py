@@ -3,8 +3,8 @@ import hashlib
 import json
 from pathlib import Path
 
-from neuroimage.adapters import load_recipe
-from neuroimage.model_build import model_catalog
+from neuroanatx.adapters import load_recipe
+from neuroanatx.model_build import model_catalog
 
 ROOT = Path(__file__).resolve().parents[1]
 LEGACY_PATH = ROOT / "config/source-recipe-history/z_anatomy-1.0.0-detail.json"

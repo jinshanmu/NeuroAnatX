@@ -128,8 +128,8 @@ describe('source slice opacity modulation', () => {
   })
   it('scales only the final overlay alpha after native color selection and before composition', () => {
     const changed = sliceOverlayOpacityShader(slice)
-    expect(changed).toContain('uniform float neuroimageOverlayOpacity;')
-    expect(changed).toContain('ocolor.a *= neuroimageOverlayOpacity;\n\tfloat a = color.a + ocolor.a * (1.0 - color.a);')
+    expect(changed).toContain('uniform float neuroanatxOverlayOpacity;')
+    expect(changed).toContain('ocolor.a *= neuroanatxOverlayOpacity;\n\tfloat a = color.a + ocolor.a * (1.0 - color.a);')
     expect(changed).toContain('color = vec4(background.rgb, opacity);')
     expect(changed).not.toContain('background.a *=')
     const native = readFileSync(new URL('../../node_modules/@niivue/niivue/src/shader-srcs.ts', import.meta.url), 'utf8')
@@ -151,9 +151,9 @@ describe('source slice opacity modulation', () => {
     }
     Object.defineProperty(f.viewer.nv, 'gl', { value: gl })
     f.viewer.nv.sliceMMShader = { program: nativeProgram } as typeof f.viewer.nv.sliceMMShader
-    const material = { program: ownedProgram, uniforms: { neuroimageOverlayOpacity: 'overlay-opacity' }, use: vi.fn() }
+    const material = { program: ownedProgram, uniforms: { neuroanatxOverlayOpacity: 'overlay-opacity' }, use: vi.fn() }
     const install = vi.spyOn(f.viewer.nv, 'setCustomSliceShader').mockImplementation(fragment => {
-      expect(fragment).toContain('ocolor.a *= neuroimageOverlayOpacity;')
+      expect(fragment).toContain('ocolor.a *= neuroanatxOverlayOpacity;')
       expect(f.viewer.nv.deferVolumeUploads).toBe(true)
       f.viewer.nv.customSliceShader = material as unknown as typeof f.viewer.nv.customSliceShader
     })

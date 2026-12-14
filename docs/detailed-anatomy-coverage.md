@@ -76,7 +76,7 @@ Source notes distinguish tissue blocks, whole-region parcels, separate nuclear s
 
 These corrections change discovery metadata, selected IDs, source eligibility and explanatory text. Original images, categorical labels, probability fields, model geometry, source names, acquisition records, citations and coordinate frames are retained. Removed topic membership does not delete a dataset or its original anatomical content.
 
-The historical before/after counts are derived from the saved pre-audit and post-audit catalogs. The current enabled counts are derived from the [detailed topic catalog](../src/neuroimage/catalogs/anatomy-topics.json) after the source exclusions. The internal cerebral, pathway and neurovascular finding records document individual reviewed source IDs and the reasons for changes. Source-definition review remains distinct from an independent expert reassessment of the original anatomical delineations.
+The historical before/after counts are derived from the saved pre-audit and post-audit catalogs. The current enabled counts are derived from the [detailed topic catalog](../src/neuroanatx/catalogs/anatomy-topics.json) after the source exclusions. The internal cerebral, pathway and neurovascular finding records document individual reviewed source IDs and the reasons for changes. Source-definition review remains distinct from an independent expert reassessment of the original anatomical delineations.
 
 Historical verification completed on 24 October 2026 **before the source exclusions**:
 

@@ -8,7 +8,7 @@ The ventricular collection includes both lateral ventricles, the third and fourt
 
 ## Build and teaching
 
-Use the common `neuroimage acquire z_anatomy` and `neuroimage build z_anatomy` commands with the data root. Existing source files are reused. Construction uses the recorded Blender 5.2.2 LTS runtime with embedded source-script execution disabled. The original author viewport modifier stack, original base geometry and complete source transforms are preserved. Source meters are converted to millimeters in the original XYZ frame.
+Use the common `neuroanatx acquire z_anatomy` and `neuroanatx build z_anatomy` commands with the data root. Existing source files are reused. Construction uses the recorded Blender 5.2.2 LTS runtime with embedded source-script execution disabled. The original author viewport modifier stack, original base geometry and complete source transforms are preserved. Source meters are converted to millimeters in the original XYZ frame.
 
 Three curricula provide 38 views:
 
@@ -26,4 +26,4 @@ These are conceptual anatomical surfaces from the publisher's educational model.
 
 `scripts/browser_z_cerebellar_ventricular.js` (testing branch) visits every view, compares the saved state with each recorded native scene, restores scenes, imports their portable files and exports images with original license and attribution notices. `scripts/verify_model_browser.py` checks restored pixels and exported bindings. Exact package and receipt locations are listed in `config/z-cerebellar-ventricular-verification-2026-10-14.json`.
 
-Historical source-model packages remain available for previously saved lessons and instructor review. Reopen an older notebook with `neuroimage open`; the common locator selects its exact recorded version. Instructor judgments apply to their identified images and teaching purposes, independently of engineering verification.
+Historical source-model packages remain available for previously saved lessons and instructor review. Reopen an older notebook with `neuroanatx open`; the common locator selects its exact recorded version. Instructor judgments apply to their identified images and teaching purposes, independently of engineering verification.

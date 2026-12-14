@@ -7,8 +7,8 @@ import nibabel as nib
 import numpy as np
 import pytest
 
-from neuroimage.contracts import ModelSpace, ModelGeometry
-from neuroimage.model_geometry import read_source_geometry, save_model, validate_models
+from neuroanatx.contracts import ModelSpace, ModelGeometry
+from neuroanatx.model_geometry import read_source_geometry, save_model, validate_models
 
 
 @pytest.fixture

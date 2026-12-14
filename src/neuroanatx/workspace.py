@@ -234,7 +234,7 @@ class Workspace:
         return request
 
     def _command(self, request_path):
-        return [sys.executable, "-u", "-m", "neuroimage.workspace", "--request", str(request_path)]
+        return [sys.executable, "-u", "-m", "neuroanatx.workspace", "--request", str(request_path)]
 
     def start(self, value):
         with self._lock:
@@ -386,7 +386,7 @@ def run_worker(path):
     if action == "acquire":
         from .acquire import acquire
         receipt = acquire(request["recipe"], root, minimum_free_gib=floor)
-        result = {"receipt": str(root / "downloads" / request["recipe"] / "neuroimage-acquisition.json"),
+        result = {"receipt": str(root / "downloads" / request["recipe"] / "neuroanatx-acquisition.json"),
                   "downloads": sum(f["status"] == "downloaded" for f in receipt["files"]),
                   "reused": sum(f["status"] == "reused" for f in receipt["files"] + receipt["expanded"]),
                   "extracted": sum(f["status"] == "extracted" for f in receipt["expanded"])}

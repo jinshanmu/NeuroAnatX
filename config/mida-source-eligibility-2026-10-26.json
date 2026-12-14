@@ -1,7 +1,7 @@
 {
   "audit_date": "2026-10-26",
   "dataset_id": "mida",
-  "complete_recipe": "src/neuroimage/recipes/mida_complete.json",
+  "complete_recipe": "src/neuroanatx/recipes/mida_complete.json",
   "legacy_recipe_sha256": "9d60f07f29fe4fd33d3c9afd133219f4af74c2db553e3c3be0dec1cd4c9ee3c9",
   "source_files": {
     "labels": {

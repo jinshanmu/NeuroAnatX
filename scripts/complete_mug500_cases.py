@@ -24,11 +24,11 @@ import shutil
 import nrrd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from neuroimage.acquire import capacity, download, extract_members
-from neuroimage.adapters import load_recipe
-from neuroimage.case_selection import selected_cases
-from neuroimage.build import atomic_json, build_atlas, build_lock, sha256
-from neuroimage.validation import validate_package
+from neuroanatx.acquire import capacity, download, extract_members
+from neuroanatx.adapters import load_recipe
+from neuroanatx.case_selection import selected_cases
+from neuroanatx.build import atomic_json, build_atlas, build_lock, sha256
+from neuroanatx.validation import validate_package
 
 
 DOWNLOAD_CONNECTIONS = 1
@@ -328,7 +328,7 @@ def run(args):
     if selected:
         sources = [item for item in sources if any(int(item["name"][1:5]) <= int(case[1:]) <= int(item["name"][7:11]) for case in selected)]
     sources.sort(key=lambda item: (not (root / "downloads/mug500_healthy" / item["name"]).is_file(), item["name"]))
-    catalog = Path(__file__).resolve().parents[1] / "src/neuroimage/catalogs/mug500-cases.json"
+    catalog = Path(__file__).resolve().parents[1] / "src/neuroanatx/catalogs/mug500-cases.json"
     inventory = json.loads(catalog.read_text()) if catalog.is_file() else {
         "schema_version": "1", "source_record": "10.6084/m9.figshare.9616319.v20",
         "expected_healthy_cases": 500, "cases": {}}

@@ -25,7 +25,7 @@ def read_receipt(root, manifest_sha256):
         if path.is_symlink() or path.stat().st_size > 16384:
             return False
         record = json.loads(path.read_text())
-        return (record.get("kind") == "neuroimage-geometry-validation-cache" and record.get("schema_version") == "1.0"
+        return (record.get("kind") == "neuroanatx-geometry-validation-cache" and record.get("schema_version") == "1.0"
                 and record.get("status") == "passed" and record.get("manifest_sha256") == manifest_sha256
                 and record.get("validator_id") == VALIDATOR_ID)
     except (OSError, ValueError, AttributeError):
@@ -36,7 +36,7 @@ def write_receipt(root, manifest_sha256):
     """A read-only package remains usable when optional caching cannot be written."""
     temporary = None
     try:
-        record = {"kind": "neuroimage-geometry-validation-cache", "schema_version": "1.0", "status": "passed",
+        record = {"kind": "neuroanatx-geometry-validation-cache", "schema_version": "1.0", "status": "passed",
                   "manifest_sha256": manifest_sha256, "validator_id": VALIDATOR_ID,
                   "validated_utc": datetime.now(timezone.utc).isoformat(),
                   "scope": "Engineering geometry and lesson checks after SHA256 verification of every declared asset; no anatomical expert judgment"}

@@ -5,7 +5,7 @@ import time
 
 import pytest
 
-from neuroimage.metadata_cache import SummaryCache
+from neuroanatx.metadata_cache import SummaryCache
 
 
 def test_summary_reuses_unchanged_files_and_detects_replacement(tmp_path):

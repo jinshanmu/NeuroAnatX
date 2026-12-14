@@ -16,20 +16,20 @@ The TRK source is recorded under CC BY-SA 4.0 with the accompanying Human Connec
 
 ## Acquire, construct and open
 
-Activate the dedicated `NeuroImage` environment. Set `ATLAS_DATA_ROOT` to the existing HDD directory and retain code, environment and build caches on SSD. The commands are identical to those for other sources:
+Activate the dedicated `NeuroAnatX` environment. Set `ATLAS_DATA_ROOT` to the existing HDD directory and retain code, environment and build caches on SSD. The commands are identical to those for other sources:
 
 ```bash
-neuroimage recipes hcp1065_tracts
-neuroimage acquire hcp1065_tracts --data-root "$ATLAS_DATA_ROOT" --storage-policy config/storage-policy.json --dry-run
-neuroimage acquire hcp1065_tracts --data-root "$ATLAS_DATA_ROOT" --storage-policy config/storage-policy.json
-neuroimage build hcp1065_tracts --data-root "$ATLAS_DATA_ROOT" --workers 2 --storage-policy config/storage-policy.json
+neuroanatx recipes hcp1065_tracts
+neuroanatx acquire hcp1065_tracts --data-root "$ATLAS_DATA_ROOT" --storage-policy config/storage-policy.json --dry-run
+neuroanatx acquire hcp1065_tracts --data-root "$ATLAS_DATA_ROOT" --storage-policy config/storage-policy.json
+neuroanatx build hcp1065_tracts --data-root "$ATLAS_DATA_ROOT" --workers 2 --storage-policy config/storage-policy.json
 ```
 
 Use the successful build's printed manifest path:
 
 ```bash
-neuroimage validate "$ATLAS_MANIFEST"
-neuroimage serve --atlas "$ATLAS_MANIFEST" --port 8765
+neuroanatx validate "$ATLAS_MANIFEST"
+neuroanatx serve --atlas "$ATLAS_MANIFEST" --port 8765
 ```
 
 Existing archives, the 87 selected TRK files and the source description table are verified and reused. Selective expansion obtains only declared inputs; complete trajectories already present locally are not downloaded or expanded again. The acquisition dry run calculates additional transfer and extraction requirements from the actual missing files. The recipe declares a peak additional construction budget above the configured 400 GiB safety floor. The expanded build retained 503,085 trajectories and 102,067,827 vertices in 617 assets (approximately 1.86 GiB). Two workers completed it in 192.58 seconds, with approximately 1.09 GiB peak resident memory. These are measurements on the development workstation, not performance guarantees for other machines.
@@ -75,4 +75,4 @@ The real-browser fixture `scripts/browser_streamlines.js` (testing branch) recor
 
 For the installed six-view notebook, run `scripts/browser_teaching_delivery.js` (testing branch) through the CLI, then check its output with `python scripts/check_streamline_browser.py --data-root <root> --teaching-log <CLI-output> --notebook <prepared-notebook.json>`. This independently checks the original line/vertex targets, exported scene states, all source notices, and pixel equality after returning to the recorded view and reimporting the notebook.
 
-Stop a build with Ctrl+C and rerun the identical command. Verified completed assets are reused; missing products are repaired through the same checkpoint path. The measured expanded-package repeat reused all 617 assets without geometry recomputation. Never delete source acquisitions or historical packages referenced by scenes. Use `neuroimage locate` to recover the exact package for a saved teaching file. See the [general recovery instructions](getting-started.md#recover-safely).
+Stop a build with Ctrl+C and rerun the identical command. Verified completed assets are reused; missing products are repaired through the same checkpoint path. The measured expanded-package repeat reused all 617 assets without geometry recomputation. Never delete source acquisitions or historical packages referenced by scenes. Use `neuroanatx locate` to recover the exact package for a saved teaching file. See the [general recovery instructions](getting-started.md#recover-safely).

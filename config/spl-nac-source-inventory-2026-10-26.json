@@ -2,7 +2,7 @@
   "schema_version": 1,
   "audit_date": "2026-10-26",
   "dataset_id": "spl_nac",
-  "complete_recipe": "src/neuroimage/recipes/spl_nac_complete.json",
+  "complete_recipe": "src/neuroanatx/recipes/spl_nac_complete.json",
   "legacy_recipe_sha256": "6b7dbb2675f0e23f92502c410089974da9e30e950a059c6855b937bb7ce34693",
   "method": "Read the original NRRD with pynrrd index_order=F, count every stored integer value, intersect nonzero values with the delivered LUT in LUT order, and retain each original named value without unions. No model rasterization, interpolation, re-registration or hemispheric partition.",
   "source_files": {

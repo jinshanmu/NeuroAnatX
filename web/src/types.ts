@@ -92,7 +92,7 @@ export interface ViewState {
   streamlineSlabMm?: number;
 }
 export interface SceneFile {
-  schema_version: '1.0'; kind: 'neuroimage-scene'; title: string; saved_utc: string;
+  schema_version: '1.0'; kind: 'neuroanatx-scene'; title: string; saved_utc: string;
   package_id: string; package_version: string; build_signature: string; space_id: string;
-  state: ViewState; provenance: { sources: Source[]; processing: object; anatomical_review: string; renderer?: typeof __NEUROIMAGE_VIEWER__ };
+  state: ViewState; provenance: { sources: Source[]; processing: object; anatomical_review: string; renderer?: typeof __NEUROANATX_VIEWER__ };
 }

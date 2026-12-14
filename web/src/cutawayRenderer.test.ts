@@ -56,7 +56,7 @@ function fixture(meshes: NVMesh[]) {
   const material = (source: string, name: string) => {
     const program = { source, opacity: `opacity-${++programId}`, attachment: { source } }
     return { Name: name, Frag: source, shader: { program,
-      uniforms: { opacity: program.opacity, mvpMtx: `matrix-${programId}`, normMtx: `normal-${programId}`, neuroimageCutPlane: `plane-${programId}` },
+      uniforms: { opacity: program.opacity, mvpMtx: `matrix-${programId}`, normMtx: `normal-${programId}`, neuroanatxCutPlane: `plane-${programId}` },
       use: vi.fn(() => gl.useProgram(program)),
     } } as unknown as ReturnType<Niivue['createCustomMeshShader']>
   }
@@ -153,7 +153,7 @@ describe('surface opacity and cutaway pipeline', () => {
     expect(f.draws.map(draw => draw.id)).toEqual(['opaque', 'target'])
     const source = f.draws[1].source
     expect(source).toContain('normalize(gl_FrontFacing ? vN : -vN)')
-    expect(source).toContain('if (dot(vec4(vP.xyz, 1.0), neuroimageCutPlane) > 0.0) discard;')
+    expect(source).toContain('if (dot(vec4(vP.xyz, 1.0), neuroanatxCutPlane) > 0.0) discard;')
     expect(f.gl.uniform4fv.mock.calls.some(([, plane]: [unknown, number[]]) => JSON.stringify(plane) === '[1,0,0,-4]')).toBe(true)
     expect(f.viewer.surfaceCutaway).toEqual({ axis: 0, side: 1, position_mm: 4, structures: ['target'] })
   })
@@ -174,7 +174,7 @@ describe('surface opacity and cutaway pipeline', () => {
     const original = f.viewer.pickingMeshShader
     f.viewer.drawMesh3D(true, .2, identity, identity, identity)
     expect(f.draws).toEqual([{ id: 'target', kind: 'native', opacity: 1, source: 'depth-pick' }])
-    expect(f.compile.mock.calls.some(([source]) => source.includes('neuroimageCutPlane') && source.includes('color=vec4(0.0)'))).toBe(true)
+    expect(f.compile.mock.calls.some(([source]) => source.includes('neuroanatxCutPlane') && source.includes('color=vec4(0.0)'))).toBe(true)
     expect(f.viewer.pickingMeshShader).toBe(original)
     expect(target.opacity).toBe(.3)
   })

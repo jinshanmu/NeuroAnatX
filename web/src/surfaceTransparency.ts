@@ -69,7 +69,7 @@ export function withTranslucentSurfacePass(
       if (material.alpha !== alpha) { gl.uniform1f(shader.uniforms.opacity, alpha); material.alpha = alpha }
       if (plane && (!material.plane || plane.length !== material.plane.length || material.plane.some((value, i) => value !== plane[i]))) {
         material.plane = Array.from(plane)
-        gl.uniform4fv(shader.uniforms.neuroimageCutPlane, material.plane)
+        gl.uniform4fv(shader.uniforms.neuroanatxCutPlane, material.plane)
       }
       if (shader.isMatcap && !matcapTouched) {
         gl.activeTexture(gl.TEXTURE5)

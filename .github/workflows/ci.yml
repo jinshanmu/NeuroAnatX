@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167 # v3
         with:
-          activate-environment: NeuroImage
+          activate-environment: NeuroAnatX
           environment-file: environment.yml
           auto-activate-base: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
@@ -56,15 +56,15 @@ jobs:
           cache: npm
       - name: Install the pinned project stack and viewer
         run: |
-          python -m venv .venv/NeuroImage
+          python -m venv .venv/NeuroAnatX
           bash install.sh --install-only
       - name: Validate source and frontend behavior
         run: |
-          .venv/NeuroImage/bin/python -m pytest --basetemp cache/pytest
+          .venv/NeuroAnatX/bin/python -m pytest --basetemp cache/pytest
           npm test
-          bash -n NeuroImage.command
+          bash -n NeuroAnatX.command
       - name: Build audited software distributions
-        run: .venv/NeuroImage/bin/python scripts/build_distribution.py --skip-web-build
+        run: .venv/NeuroAnatX/bin/python scripts/build_distribution.py --skip-web-build
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: macos-arm64-code-only-distributions

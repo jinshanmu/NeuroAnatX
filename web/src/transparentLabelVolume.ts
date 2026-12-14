@@ -12,7 +12,7 @@ export function transparentLabelFragment(source: string): string {
     throw new Error('The pinned categorical volume shader has no recognized ray/clip helpers.')
   }
   return source.slice(0, main.index) + `
-uniform highp sampler3D neuroimageLabelIds;
+uniform highp sampler3D neuroanatxLabelIds;
 void main() {
   fColor = vec4(0.0);
   gl_FragDepth = 1.0;
@@ -44,7 +44,7 @@ void main() {
       vec4 sampleColor = texture(volume, position);
       int label = 0;
       if (sampleColor.a > 0.0) {
-        ivec3 idBytes = ivec3(round(texture(neuroimageLabelIds, position).rgb * 255.0));
+        ivec3 idBytes = ivec3(round(texture(neuroanatxLabelIds, position).rgb * 255.0));
         label = idBytes.r + 256 * idBytes.g + 65536 * idBytes.b;
       }
       if (label != 0 && label != previousLabel) {
@@ -136,7 +136,7 @@ export class TransparentLabelVolume {
       gl.bindTexture(gl.TEXTURE_3D, ids)
       viewer.renderShader = shader
       shader.use(gl)
-      gl.uniform1i(shader.uniforms.neuroimageLabelIds, LABEL_ID_TEXTURE_UNIT)
+      gl.uniform1i(shader.uniforms.neuroanatxLabelIds, LABEL_ID_TEXTURE_UNIT)
       gl.uniform1f(shader.uniforms.backOpacity, opacity)
       gl.uniform3fv(shader.uniforms.texVox, viewer.vox)
       gl.uniform3fv(shader.uniforms.volScale, viewer.volScale)

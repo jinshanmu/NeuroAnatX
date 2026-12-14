@@ -8,9 +8,9 @@ import urllib.request
 import nibabel as nib
 import numpy as np
 import pytest
-from neuroimage import build as pipeline
-from neuroimage.adapters import ImportedDataset
-from neuroimage.server import create_server
+from neuroanatx import build as pipeline
+from neuroanatx.adapters import ImportedDataset
+from neuroanatx.server import create_server
 
 
 @pytest.fixture
@@ -158,8 +158,8 @@ def test_changed_input_creates_new_version(source):
 
 
 def test_label_model_keeps_geometry_without_inventing_images_or_sides(source):
-    from neuroimage.contracts import Manifest
-    from neuroimage.review import prepare_review
+    from neuroanatx.contracts import Manifest
+    from neuroanatx.review import prepare_review
     recipe = source[1].recipe
     recipe.update(representation="label-model", images=[])
     recipe["inputs"].pop("t1"); source[1].input_paths.pop("t1")
@@ -222,7 +222,7 @@ def test_server_only_exposes_selected_files(source):
 
 
 def test_startup_content_matches_exact_package_and_never_exposes_its_directory(source):
-    from neuroimage.review import scene_for
+    from neuroanatx.review import scene_for
     manifest_path = build(source)
     manifest = pipeline.validate_package(manifest_path)
     scene = scene_for(manifest, manifest.structures[0])
@@ -279,7 +279,7 @@ def test_shifted_mesh_with_updated_hash_is_still_rejected(source):
 
 
 def test_review_packet_preserves_drafts_and_starts_without_judgments(source):
-    from neuroimage.review import prepare_review, check_assessment
+    from neuroanatx.review import prepare_review, check_assessment
     path = build(source)
     root = prepare_review(path, source[0], minimum_free_gib=0)
     report = check_assessment(root / "assessment-template.json", root)
@@ -304,7 +304,7 @@ def test_review_packet_preserves_drafts_and_starts_without_judgments(source):
 
 
 def test_review_accepts_legacy_packages_without_optional_probability_fields(source):
-    from neuroimage.review import prepare_review, check_assessment
+    from neuroanatx.review import prepare_review, check_assessment
     path = build(source)
     data = json.loads(path.read_text()); data["schema_version"] = "1.0"; data.pop("representation")
     for structure in data["structures"]:
@@ -317,7 +317,7 @@ def test_review_accepts_legacy_packages_without_optional_probability_fields(sour
 def test_probability_review_retains_evidence_and_offers_explicit_label_comparison(probability_source):
     import io, zipfile
     from PIL import Image
-    from neuroimage.review import prepare_review, validate_capture, check_assessment
+    from neuroanatx.review import prepare_review, validate_capture, check_assessment
     source, _ = probability_source
     root = prepare_review(build(source), source[0], minimum_free_gib=0)
     plan = json.loads((root / "review-plan.json").read_text()); case = plan["cases"][0]
@@ -338,7 +338,7 @@ def test_probability_review_retains_evidence_and_offers_explicit_label_compariso
 
 
 def test_review_rejects_another_source_and_never_certifies_anatomy(source):
-    from neuroimage.review import prepare_review, check_assessment
+    from neuroanatx.review import prepare_review, check_assessment
     root = prepare_review(build(source), source[0], minimum_free_gib=0)
     path = root / "assessment-template.json"; data = json.loads(path.read_text())
     data["space_id"] = "different-space"; path.write_text(json.dumps(data))
@@ -358,7 +358,7 @@ def test_review_rejects_another_source_and_never_certifies_anatomy(source):
 def test_review_capture_identity_and_resumable_assembly(source):
     import io, zipfile
     from PIL import Image
-    from neuroimage.review import prepare_review, assemble_review
+    from neuroanatx.review import prepare_review, assemble_review
     root = prepare_review(build(source), source[0], minimum_free_gib=0)
     plan = json.loads((root / "review-plan.json").read_text()); case = plan["cases"][0]
     scene = json.loads((root / case["scene_file"]).read_text())
@@ -394,7 +394,7 @@ def test_review_capture_identity_and_resumable_assembly(source):
 
 
 def test_library_discovers_complete_interrupted_and_damaged_builds(source, monkeypatch):
-    from neuroimage.library import library_records
+    from neuroanatx.library import library_records
     path = build(source)
     root = source[0]
     partial = root / 'derivatives' / 'synthetic' / 'interrupted'
@@ -403,7 +403,7 @@ def test_library_discovers_complete_interrupted_and_damaged_builds(source, monke
     malformed = root / 'derivatives' / 'synthetic' / 'bad-metadata'
     malformed.mkdir()
     (malformed / 'manifest.json').write_text('{not valid JSON')
-    monkeypatch.setattr('neuroimage.validation.read_volume', lambda *args: pytest.fail('Library discovery must not decompress image arrays'))
+    monkeypatch.setattr('neuroanatx.validation.read_volume', lambda *args: pytest.fail('Library discovery must not decompress image arrays'))
     records = library_records(root)
     assert {r['status'] for r in records} == {'available', 'incomplete', 'unavailable'}
     available = next(r for r in records if r['status'] == 'available')
@@ -417,12 +417,12 @@ def test_library_discovers_complete_interrupted_and_damaged_builds(source, monke
 
 
 def test_saved_content_locates_exact_historical_package_and_rejects_guessing(source):
-    from neuroimage.library import locate_content
+    from neuroanatx.library import locate_content
     path = build(source)
     manifest = json.loads(path.read_text())
     binding = {'package_id':manifest['package_id'], 'package_version':manifest['package_version'],
                'build_signature':manifest['build']['signature'], 'space_id':manifest['space']['id']}
-    scene = {'kind':'neuroimage-scene', 'schema_version':'1.0', **binding}
+    scene = {'kind':'neuroanatx-scene', 'schema_version':'1.0', **binding}
     content = source[0] / 'source-bound-scene.json'
     content.write_text(json.dumps(scene))
     source[1].recipe['version'] = '2'
@@ -435,24 +435,24 @@ def test_saved_content_locates_exact_historical_package_and_rejects_guessing(sou
 
 
 def test_notebook_locator_is_unavailable_in_the_anatomy_release(source):
-    from neuroimage.library import content_binding, locate_content
+    from neuroanatx.library import content_binding, locate_content
     path = build(source); manifest = json.loads(path.read_text())
     binding = {'package_id':manifest['package_id'], 'package_version':manifest['package_version'],
                'build_signature':manifest['build']['signature'], 'space_id':manifest['space']['id']}
-    scene = {'kind':'neuroimage-scene', 'schema_version':'1.0', **binding}
-    notebook = {'kind':'neuroimage-teaching-notebook', 'schema_version':'1.0', **binding, 'scenes':[{'scene':scene}]}
+    scene = {'kind':'neuroanatx-scene', 'schema_version':'1.0', **binding}
+    notebook = {'kind':'neuroanatx-teaching-notebook', 'schema_version':'1.0', **binding, 'scenes':[{'scene':scene}]}
     content = source[0] / 'teaching-notebook.json'; content.write_text(json.dumps(notebook))
-    with pytest.raises(ValueError, match='Expected a NeuroImage scene'):
+    with pytest.raises(ValueError, match='Expected a NeuroAnatX scene'):
         locate_content(content, source[0])
     assert json.loads(content.read_text()) == notebook
     content.write_text(json.dumps({'kind':'not-supported', **binding}))
-    with pytest.raises(ValueError, match='Expected a NeuroImage scene'):
+    with pytest.raises(ValueError, match='Expected a NeuroAnatX scene'):
         content_binding(content)
 
 
 def test_geometry_cache_reuses_only_after_hashing_and_refresh_rechecks(source, monkeypatch):
-    import neuroimage.validation as validation
-    import neuroimage.validation_cache as cache
+    import neuroanatx.validation as validation
+    import neuroanatx.validation_cache as cache
     path = build(source)
     original = validation.validate_geometry
     calls = []
@@ -476,7 +476,7 @@ def test_geometry_cache_reuses_only_after_hashing_and_refresh_rechecks(source, m
 
 
 def test_cached_validation_still_rejects_same_size_asset_corruption(source):
-    from neuroimage.validation import validate_package
+    from neuroanatx.validation import validate_package
     path = build(source)
     manifest = validate_package(path, cache_policy='reuse')
     asset = path.parent / manifest.assets[0].path
@@ -487,7 +487,7 @@ def test_cached_validation_still_rejects_same_size_asset_corruption(source):
 
 
 def test_changed_manifest_and_voxels_cannot_reuse_a_geometry_receipt(source):
-    from neuroimage.validation import validate_package
+    from neuroanatx.validation import validate_package
     path = build(source)
     manifest = validate_package(path, cache_policy='reuse').model_dump()
     labels = next(v for v in manifest['volumes'] if v['kind'] == 'labels')
@@ -503,8 +503,8 @@ def test_changed_manifest_and_voxels_cannot_reuse_a_geometry_receipt(source):
 
 
 def test_package_remains_valid_when_optional_cache_cannot_be_written(source, monkeypatch):
-    import neuroimage.validation_cache as cache
-    from neuroimage.validation import validate_package
+    import neuroanatx.validation_cache as cache
+    from neuroanatx.validation import validate_package
     path = build(source)
     def readonly(*args):
         raise PermissionError('Read-only package directory')
@@ -516,7 +516,7 @@ def test_package_remains_valid_when_optional_cache_cannot_be_written(source, mon
 
 
 def test_new_probability_source_does_not_inherit_cit168_anatomical_claims(probability_source):
-    from neuroimage.lessons import make_lessons
+    from neuroanatx.lessons import make_lessons
     source, _ = probability_source
     lesson_file = make_lessons(source[1].recipe, source[1].structures)
     assert len(lesson_file['lessons']) == 1

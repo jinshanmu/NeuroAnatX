@@ -55,7 +55,7 @@ async page => {
   const initial = await position(), source = await page.getByLabel('Source', {exact: true}).inputValue();
   assert(source === 'julich_selected-53ec2653119db4ba' && JSON.stringify(initial) === '[-28,-29,-15]', 'Open the preserved left CA1 presentation before this source-specific pointer check.');
   await page.getByRole('button', {name: 'Save scene', exact: true}).click(); await ready();
-  const saved = await page.evaluate(key => JSON.parse(localStorage.getItem('neuroimage:scene:' + key)), source);
+  const saved = await page.evaluate(key => JSON.parse(localStorage.getItem('neuroanatx:scene:' + key)), source);
   assert(JSON.stringify(saved.state.camera.slice(0, 2)) === '[110,15]' && saved.state.fitVisible3D === true, 'Automatic source fitting did not preserve the camera angles.');
   const fittedCamera = saved.state.camera, fittedFocus = saved.state.focus3D;
   const canvas = page.locator('.canvas-shell canvas');
@@ -100,7 +100,7 @@ async page => {
     const capture = output + '/' + viewport.width + 'x' + viewport.height + '.png';
     await page.screenshot({path: capture, fullPage: false});
     await page.getByRole('button', {name: 'Save scene', exact: true}).click(); await ready();
-    const resized = await page.evaluate(key => JSON.parse(localStorage.getItem('neuroimage:scene:' + key)), source);
+    const resized = await page.evaluate(key => JSON.parse(localStorage.getItem('neuroanatx:scene:' + key)), source);
     assert(resized.state.fitVisible3D === true && resized.state.camera[2] > 0 && JSON.stringify(resized.state.focus3D) === JSON.stringify(fittedFocus), 'Resizing lost the complete source fitting state.');
     captures.push({viewport, canvas: await canvas.boundingBox(), capture, camera: resized.state.camera});
   }

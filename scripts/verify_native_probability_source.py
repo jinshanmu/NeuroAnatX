@@ -6,8 +6,8 @@ from pathlib import Path
 import nibabel as nib
 import numpy as np
 
-from neuroimage.build import atomic_json, sha256, utc_now
-from neuroimage.validation import validate_package
+from neuroanatx.build import atomic_json, sha256, utc_now
+from neuroanatx.validation import validate_package
 
 
 def main():

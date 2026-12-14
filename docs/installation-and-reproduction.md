@@ -1,10 +1,10 @@
 # Installation and reproduction
 
-This guide applies to NeuroImage Atlas **1.1.1**. Use the [macOS quickstart](macos-quickstart.md) on Apple silicon and the [Linux quickstart](linux-quickstart.md) on Linux x86_64. The commands below explain the same components for development and reproduction.
+This guide applies to NeuroAnatX **2.0.0**. Use the [macOS quickstart](macos-quickstart.md) on Apple silicon and the [Linux quickstart](linux-quickstart.md) on Linux x86_64. The commands below explain the same components for development and reproduction.
 
 ## Runtime and dependencies
 
-Use Python 3.12 on Linux x86_64 or macOS arm64 and a browser with WebGL2. Command-line acquisition and construction run without a display. Keep the `NeuroImage` environment, software checkout, dependencies, temporary files and build outputs on SSD. Keep original anatomy, local atlases and scene/image exports on the selected data drive.
+Use Python 3.12 on Linux x86_64 or macOS arm64 and a browser with WebGL2. Command-line acquisition and construction run without a display. Keep the `NeuroAnatX` environment, software checkout, dependencies, temporary files and build outputs on SSD. Keep original anatomy, local atlases and scene/image exports on the selected data drive.
 
 | Component | Role | Recorded version |
 | --- | --- | --- |
@@ -18,29 +18,29 @@ Use Python 3.12 on Linux x86_64 or macOS arm64 and a browser with WebGL2. Comman
 | Matplotlib | Optional native projection exports | `requirements-teaching.lock.txt` |
 | aria2, dcm2niix and git-annex | Optional acquisition/source inspection helpers | `environment.yml`; selected source guide |
 
-The Conda YAML bootstraps an environment. Pinned Python requirements and the npm lock record the application stack used for release verification. Package metadata also states supported dependency ranges. Application-specific runtimes such as Blender remain separately recorded. `neuroimage doctor` checks the installed application's full dependency closure, local viewer and optional selected-source requirements.
+The Conda YAML bootstraps an environment. Pinned Python requirements and the npm lock record the application stack used for release verification. Package metadata also states supported dependency ranges. Application-specific runtimes such as Blender remain separately recorded. `neuroanatx doctor` checks the installed application's full dependency closure, local viewer and optional selected-source requirements.
 
 ## Installation paths
 
 From a physical SSD directory containing the source archive:
 
 ```bash
-bash install.sh --data-root /path/to/data/NeuroImage \
-  --state-root /path/to/ssd/NeuroImage-state --recipe cerebra
+bash install.sh --data-root /path/to/data/NeuroAnatX \
+  --state-root /path/to/ssd/NeuroAnatX-state --recipe cerebra
 ```
 
-Add `--wheel /path/to/neuroimage_atlas-1.1.1-py3-none-any.whl` to use the prebuilt viewer. Add `--install-only` to install software alone, or `--no-start` to finish acquisition and construction without starting the service. The installer creates the environment when needed and uses the portable storage reserves.
+Add `--wheel /path/to/neuroanatx-2.0.0-py3-none-any.whl` to use the prebuilt viewer. Add `--install-only` to install software alone, or `--no-start` to finish acquisition and construction without starting the service. The installer creates the environment when needed and uses the portable storage reserves.
 
-For a manual developer installation into an existing `NeuroImage` environment:
+For a manual developer installation into an existing `NeuroAnatX` environment:
 
 ```bash
-conda activate NeuroImage
+conda activate NeuroAnatX
 python -m pip install -r requirements-core.lock.txt -r requirements-dev.lock.txt \
   -r requirements-source-inspection.lock.txt
 npm ci --ignore-scripts --bin-links=false
 npm run build
 python -m pip install --no-deps --no-build-isolation .
-neuroimage doctor
+neuroanatx doctor
 ```
 
 Use the Node version in `.nvmrc`. The package scripts call the local tools directly, so npm command links are unnecessary. Source builds bundle the offline viewer and third-party notices. A wheel installation needs Python dependencies and the supplied wheel; Node is a build dependency.
@@ -48,12 +48,12 @@ Use the Node version in `.nvmrc`. The package scripts call the local tools direc
 ## Acquire and construct
 
 ```bash
-neuroimage recipes
-neuroimage quickstart cerebra --data-root /path/to/data/NeuroImage \
-  --state-root /path/to/ssd/NeuroImage-state \
+neuroanatx recipes
+neuroanatx quickstart cerebra --data-root /path/to/data/NeuroAnatX \
+  --state-root /path/to/ssd/NeuroAnatX-state \
   --storage-policy config/storage-portable.json --dry-run
-neuroimage quickstart cerebra --data-root /path/to/data/NeuroImage \
-  --state-root /path/to/ssd/NeuroImage-state \
+neuroanatx quickstart cerebra --data-root /path/to/data/NeuroAnatX \
+  --state-root /path/to/ssd/NeuroAnatX-state \
   --storage-policy config/storage-portable.json --no-start
 ```
 
@@ -78,7 +78,7 @@ The public source audit checks repository boundaries and the distribution audit 
 
 ## Source and scene reproduction
 
-Data reproduction uses the exact original inputs, license evidence, recipe, implementation and construction options recorded in each local manifest. Preserve historical atlas packages referenced by saved scenes. `neuroimage locate EXPORTED_SCENE --data-root DATA_ROOT` resolves the exact required local package. A source update may create another package identity; previously saved views remain attached to their original source.
+Data reproduction uses the exact original inputs, license evidence, recipe, implementation and construction options recorded in each local manifest. Preserve historical atlas packages referenced by saved scenes. `neuroanatx locate EXPORTED_SCENE --data-root DATA_ROOT` resolves the exact required local package. A source update may create another package identity; previously saved views remain attached to their original source.
 
 The 1.0.0 scene format keeps source and processing metadata in every scene. Repeated full recipe text is referenced at `manifest.json#/build/recipe` in the exact source package. Full provenance accompanies exported images. Historical scenes containing an embedded recipe remain readable; retired lesson state is ignored. Notebooks, courses and study records remain supported by the testing branch.
 
@@ -86,7 +86,7 @@ The 1.0.0 scene format keeps source and processing metadata in every scene. Repe
 
 | Symptom | Action |
 | --- | --- |
-| `neuroimage` is unavailable | Activate `NeuroImage`; inspect `python -m pip show neuroimage-atlas` |
+| `neuroanatx` is unavailable | Activate `NeuroAnatX`; inspect `python -m pip show neuroanatx` |
 | No local source appears | Select the correct data root or acquire and build a recipe |
 | Capacity check refuses an operation | Inspect the recipe estimate and explicit storage policy, then free enough space |
 | Source checksum differs | Preserve the original file and inspect its published version |
@@ -94,6 +94,6 @@ The 1.0.0 scene format keeps source and processing metadata in every scene. Repe
 | A publisher cannot be reached | Retry the same command; retain partial files; consult the official source page |
 | Port 8765 is occupied | Choose `--port 8766` and use its printed URL |
 | WebGL rendering fails | Check WebGL2 support and record the browser, renderer, source and error |
-| A saved scene needs an older source | Restore its exact historical package and use `neuroimage locate` |
+| A saved scene needs an older source | Restore its exact historical package and use `neuroanatx locate` |
 
 Browser saves are specific to the profile and service origin, including the port. Export scenes for durable recovery. Removing the software leaves original data and local exports intact. The formal-branch simplification does not delete existing notebook, course or study records.

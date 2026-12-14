@@ -17,10 +17,10 @@ The generic `gifti-source-surfaces` adapter accepts self-contained point and tri
 The 28 acquired files total 168,961,465 bytes. The 12 GiB construction reservation covers original sources, retained geometry, complete derivatives and interrupted output, above the configured HDD safety floor. Source GIfTI compression is retained and read directly; a second STL or uncompressed source set is unnecessary.
 
 ```bash
-conda run -n NeuroImage python -m neuroimage acquire bigbrain_layers --data-root /path/to/data
-conda run -n NeuroImage python -m neuroimage build bigbrain_layers --data-root /path/to/data --workers 4
-conda run -n NeuroImage python -m neuroimage acquire bigbrain_hippocampus --data-root /path/to/data
-conda run -n NeuroImage python -m neuroimage build bigbrain_hippocampus --data-root /path/to/data --workers 4
+conda run -n NeuroAnatX python -m neuroanatx acquire bigbrain_layers --data-root /path/to/data
+conda run -n NeuroAnatX python -m neuroanatx build bigbrain_layers --data-root /path/to/data --workers 4
+conda run -n NeuroAnatX python -m neuroanatx acquire bigbrain_hippocampus --data-root /path/to/data
+conda run -n NeuroAnatX python -m neuroanatx build bigbrain_hippocampus --data-root /path/to/data --workers 4
 ```
 
 Repeat the same commands to recover completed downloads, source geometry and package checkpoints. Software releases contain only the recipes, source adapter, schemas, code and documentation. Users acquire their own source files and build their own local packages.

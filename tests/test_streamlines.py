@@ -6,10 +6,10 @@ import nibabel as nib
 import numpy as np
 import pytest
 
-from neuroimage import build as pipeline
-from neuroimage.adapters import ImportedDataset
-from neuroimage.contracts import Manifest
-from neuroimage.streamlines import read_trackvis, subset_indices, tck_arrays, write_tck
+from neuroanatx import build as pipeline
+from neuroanatx.adapters import ImportedDataset
+from neuroanatx.contracts import Manifest
+from neuroanatx.streamlines import read_trackvis, subset_indices, tck_arrays, write_tck
 
 
 def write_source(path, points):
@@ -96,7 +96,7 @@ def test_streamline_build_geometry_subsets_and_resume(tract_source, monkeypatch)
     assert all(s.streamlines.source_streamline_count == 300 and s.streamlines.source_point_count == 900 for s in manifest.structures)
     assert manifest.structures[0].target_ras_mm[0] < 0 < manifest.structures[1].target_ras_mm[0]
     assets = {a.path: a.sha256 for a in manifest.assets}
-    from neuroimage import streamline_build
+    from neuroanatx import streamline_build
     monkeypatch.setattr(streamline_build, "read_trackvis", lambda *_: pytest.fail("Complete package must not decode the source again"))
     assert construct(tract_source) == path
     assert {a.path: a.sha256 for a in pipeline.validate_package(path).assets} == assets
@@ -127,7 +127,7 @@ def test_geometry_rejects_changed_indices_target_or_evidence(tract_source):
     level = original["structures"][0]["streamlines"]["levels"][0]
     index_path = path.parent / level["indices_file"]
     record = json.loads(index_path.read_text()); record["indices"].reverse(); index_path.write_text(json.dumps(record))
-    from neuroimage.validation import validate_geometry
+    from neuroanatx.validation import validate_geometry
     with pytest.raises(ValueError, match="display subset"): validate_geometry(Manifest.model_validate(original), path.parent)
 
 

@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Install exclusively in the dedicated NeuroImage Conda environment.
+# Install exclusively in the dedicated NeuroAnatX Conda environment.
 set -euo pipefail
 ATLAS_PROJECT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 if [[ "${1:-}" == "--help" || "${1:-}" == "-h" ]]; then
   cat <<'USAGE'
-NeuroImage Atlas installer
+NeuroAnatX installer
 
 bash install.sh --data-root /path/to/data --state-root /path/to/ssd/state [options]
-bash install.sh --install-only [--wheel /path/to/neuroimage_atlas-VERSION-py3-none-any.whl]
+bash install.sh --install-only [--wheel /path/to/neuroanatx-VERSION-py3-none-any.whl]
 
 Options:
   --recipe NAME          Source to acquire and build (default: cerebra)
@@ -20,7 +20,7 @@ Options:
   --wheel FILE           Install a supplied wheel; Node is unnecessary
   --node DIR             Existing Node installation root (otherwise obtain the pinned runtime)
 
-Linux x86_64 uses the named NeuroImage Conda environment and requires explicit
+Linux x86_64 uses the named NeuroAnatX Conda environment and requires explicit
 data and state paths. macOS on Apple silicon uses Micromamba (or Conda) and
 keeps its environment, default data and default state beside this script.
 Existing source files and completed construction checkpoints are reused.
@@ -30,7 +30,7 @@ fi
 
 case "$(uname -s):$(uname -m)" in
   Darwin:arm64)
-    ATLAS_PREFIX="$ATLAS_PROJECT_DIR/.venv/NeuroImage"
+    ATLAS_PREFIX="$ATLAS_PROJECT_DIR/.venv/NeuroAnatX"
     ATLAS_MAMBA="${MAMBA_EXE:-$(command -v micromamba || true)}"
     ATLAS_CONDA="${CONDA_EXE:-$(command -v conda || true)}"
     if [[ -z "$ATLAS_MAMBA" && -x "$HOME/.local/bin/micromamba" ]]; then
@@ -61,10 +61,10 @@ case "$(uname -s):$(uname -m)" in
       echo "Install Conda from https://conda-forge.org/download/, then repeat this command." >&2
       exit 1
     fi
-    if ! "$ATLAS_CONDA" list --name NeuroImage --json >/dev/null 2>&1; then
-      "$ATLAS_CONDA" create --name NeuroImage --override-channels --channel conda-forge python=3.12 pip --yes
+    if ! "$ATLAS_CONDA" list --name NeuroAnatX --json >/dev/null 2>&1; then
+      "$ATLAS_CONDA" create --name NeuroAnatX --override-channels --channel conda-forge python=3.12 pip --yes
     fi
-    exec "$ATLAS_CONDA" run --no-capture-output --name NeuroImage python -I "$ATLAS_PROJECT_DIR/scripts/install.py" "$@"
+    exec "$ATLAS_CONDA" run --no-capture-output --name NeuroAnatX python -I "$ATLAS_PROJECT_DIR/scripts/install.py" "$@"
     ;;
   *)
     echo "Use an arm64 shell on Apple silicon or Linux x86_64." >&2

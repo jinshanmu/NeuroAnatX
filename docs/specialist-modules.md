@@ -25,8 +25,8 @@ The original HCP abbreviation spreadsheet repeats left-side suffixes in the defi
 Start the installed workspace with separate data and state roots:
 
 ```bash
-conda activate NeuroImage
-neuroimage workspace --data-root /path/on/hdd/NeuroImage --state-root /path/on/ssd/neuroimage-state --workers 2
+conda activate NeuroAnatX
+neuroanatx workspace --data-root /path/on/hdd/NeuroAnatX --state-root /path/on/ssd/neuroanatx-state --workers 2
 ```
 
 Use **Learning module** to find the available sources. Open **Coverage** to read their evidence and limitations. **Acquire or verify** checks existing source files before downloading or extracting missing inputs. **Build or resume** uses a content-addressed construction checkpoint. The workspace displays the acquisition and construction budgets before starting work.
@@ -53,16 +53,16 @@ Use visibility controls and individual 3D opacity to inspect small structures. *
 
 In **Inspect → 3D surface cutaway**, select the currently visible or search-matched surfaces, choose an R/A/S plane and the side to remove, and adjust its native millimeter coordinate. **Move cut to cursor** uses the existing physical cursor. **Restore whole surfaces** removes the display cut. Only the selected 3D surfaces are clipped; complete 2D sections and all source vertices remain unchanged. The opening has no generated cap and does not identify an anatomical boundary. Zero in a source coordinate axis does not by itself establish an anatomical midline. Scene files, notebooks and credited exports record the exact cut plane and target structures.
 
-**Export notebook** preserves the ordered teaching views. **Export teaching image** includes the PNG, exact scene, original source manifest, renderer identity, notes and source licenses. A recipient needs their own exact matching local atlas to restore a scene. Use `neuroimage locate` or `neuroimage open` with the exported notebook and the data root to resolve that package.
+**Export notebook** preserves the ordered teaching views. **Export teaching image** includes the PNG, exact scene, original source manifest, renderer identity, notes and source licenses. A recipient needs their own exact matching local atlas to restore a scene. Use `neuroanatx locate` or `neuroanatx open` with the exported notebook and the data root to resolve that package.
 
 ## Paired review material
 
 For each prepared notebook view, export the recorded full-section view as `view-1.zip`, `view-2.zip`, and so on into a folder on the data drive. Optionally export **Magnify at cursor** at the same point as `view-1-magnified.zip`. Restore the recorded view before advancing. Assemble the packet with:
 
 ```bash
-neuroimage review notebook /path/on/hdd/prepared-notebook.json \
+neuroanatx review notebook /path/on/hdd/prepared-notebook.json \
   --captures /path/on/hdd/review-exports \
-  --data-root /path/on/hdd/NeuroImage
+  --data-root /path/on/hdd/NeuroAnatX
 ```
 
 The assembler requires the exact source package, recorded coordinates, annotations, visibility, camera, contrast and teaching notes. An enlarged image may change only the cursor-centered display magnification. It writes a local HTML review sheet with uniquely numbered notebook views, clickable full-resolution images, exact scenes, attribution and an empty assessment template. Source and image hashes are checked when the packet is reused.
@@ -70,7 +70,7 @@ The assembler requires the exact source package, recorded coordinates, annotatio
 Expert observations belong in the assessment or an explicitly scoped instructor-feedback record. Validate a saved assessment with:
 
 ```bash
-neuroimage review check assessment.json --packet /path/on/hdd/notebook-review-packet
+neuroanatx review check assessment.json --packet /path/on/hdd/notebook-review-packet
 ```
 
 This checks record identity and completeness. It does not certify anatomy or reviewer qualifications. Unassessed content remains unassessed, and expert review is excluded from the software-development progress denominator.
@@ -87,7 +87,7 @@ Original acquisitions and accepted older packages are preserved. Repeating acqui
 
 ## Primary references
 
-- HCP source definitions and citations are retained in `src/neuroimage/recipes/hcp1065_tracts.json` and each local package's source notices.
+- HCP source definitions and citations are retained in `src/neuroanatx/recipes/hcp1065_tracts.json` and each local package's source notices.
 - MIDA: [official model description](https://itis.swiss/virtual-population/regional-human-models/mida-model) and [Iacono et al., 2015](https://doi.org/10.1371/journal.pone.0124126).
 - Arterial atlas: [Mouches and Forkert, 2019](https://doi.org/10.1038/s41597-019-0034-5) and [official source collection](https://springernature.figshare.com/collections/A_statistical_atlas_of_cerebral_arteries_generated_using_multi-center_MRA_datasets_from_healthy_subjects/4215089).
 - SPL/NAC: [official normal-volunteer atlas description](https://www.openanatomy.org/atlas-pages/atlas-spl-nac-brain.html).

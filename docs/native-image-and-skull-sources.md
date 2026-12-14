@@ -23,12 +23,12 @@ The stored grid is 512 × 512 × 307 at 0.529296875 × 0.529296875 × 0.75 mm. [
 ## Construction and use
 
 ```sh
-conda activate NeuroImage
-neuroimage acquire mesoveins --data-root /path/to/data
-neuroimage build mesoveins --data-root /path/to/data --workers 2
-neuroimage acquire mug500_healthy --data-root /path/to/data
-neuroimage build mug500_healthy --data-root /path/to/data --workers 2
-neuroimage workspace --data-root /path/to/data
+conda activate NeuroAnatX
+neuroanatx acquire mesoveins --data-root /path/to/data
+neuroanatx build mesoveins --data-root /path/to/data --workers 2
+neuroanatx acquire mug500_healthy --data-root /path/to/data
+neuroanatx build mug500_healthy --data-root /path/to/data --workers 2
+neuroanatx workspace --data-root /path/to/data
 ```
 
 Acquisition estimates additional download and extraction space and enforces the configured HDD reserve. Reuse verified archives and selected members. Construction checkpoints each asset, checks native samples and physical coordinates, and repairs missing outputs on resume.

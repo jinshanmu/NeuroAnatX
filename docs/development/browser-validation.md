@@ -21,17 +21,17 @@ The 2026-10-12 run used Playwright CLI 0.1.22, Playwright 1.64.0-alpha-179063553
 Launch a CLI session with an ignored JSON configuration selecting the installed Chromium executable. A display session is needed for the measured NVIDIA path. The launch arguments were `--no-sandbox`, `--use-angle=gl`, `--enable-gpu`, and `--ignore-gpu-blocklist` in this controlled local test. These are test launch settings, not recommendations for general web browsing. The viewport was 1600 by 1050. Hardware rendering reported WebGL2 on ANGLE / NVIDIA GeForce RTX 4080 with a 32768-pixel maximum texture dimension.
 
 ```bash
-playwright-cli -s=neuroimage open http://127.0.0.1:8765 --config .internal/playwright-native-config.json --headed
-playwright-cli -s=neuroimage run-code --filename=scripts/browser_smoke.js
+playwright-cli -s=neuroanatx open http://127.0.0.1:8765 --config .internal/playwright-native-config.json --headed
+playwright-cli -s=neuroanatx run-code --filename=scripts/browser_smoke.js
 ```
 
 The script selects a source-labelled target; checks physical coordinates after display changes; switches T1/T2; saves/restores notes and a coordinate annotation; exports/imports a scene; exports a credited image ZIP; rejects a mismatched space; exercises a lesson and identification feedback; then opens the second independent native-space package and rapidly changes contrast. Its outputs are development evidence, excluded from software distributions. Derived export files are placed under the configured HDD data root.
 
 Fixed viewport emulation is for repeatable pointer fixtures. Use `viewport: null` in a headed demonstration context so both page edges follow the real browser window. `scripts/browser_window_layout.js` (testing branch) requires a native viewport context and resizes the actual Chromium window. It checks the header, both drawers, the ordinary and expanded canvas, retained source coordinates and document-owned page scrolling. It restores the original window bounds with native sizing retained. That historical fixture examined the canvas ancestor chain. The current page-flow check also examines structure lists and lesson panels.
 
-Run `playwright-cli -s=neuroimage run-code --filename=scripts/browser_geometry.js` for the inspected real-pointer fixture at 1600 by 1050. It double-clicks an isolated SPL/NAC putamen surface, follows the location into the MRI planes, clicks a source-labelled slice point and enters a coordinate outside the image. Independently map the reported slice RAS point through the inverse NIfTI affine and confirm its actual label value; the 2026-10-12 result was label 12 (Left putamen). Three-dimensional surface proximity and two-dimensional categorical sampling are reported separately.
+Run `playwright-cli -s=neuroanatx run-code --filename=scripts/browser_geometry.js` for the inspected real-pointer fixture at 1600 by 1050. It double-clicks an isolated SPL/NAC putamen surface, follows the location into the MRI planes, clicks a source-labelled slice point and enters a coordinate outside the image. Independently map the reported slice RAS point through the inverse NIfTI affine and confirm its actual label value; the 2026-10-12 result was label 12 (Left putamen). Three-dimensional surface proximity and two-dimensional categorical sampling are reported separately.
 
-The complete teaching workflow also passed from a wheel installed in a fresh target directory using the existing NeuroImage dependencies. Its server loaded the bundled viewer from that installed copy. All browser requests were restricted to the loopback service; no external requests or page exceptions occurred.
+The complete teaching workflow also passed from a wheel installed in a fresh target directory using the existing NeuroAnatX dependencies. Its server loaded the bundled viewer from that installed copy. All browser requests were restricted to the loopback service; no external requests or page exceptions occurred.
 
 Visual review confirmed real MRI, categorical overlays and source-derived surfaces in both packages. The exported PNG was opened separately and its ZIP inspected for scene, provenance and license contents. This is engineering review only.
 
@@ -41,7 +41,7 @@ The `scripts/browser_teaching_restore.js` (testing branch) check saves an unreve
 
 The `scripts/browser_model.js` (testing branch) check uses the MIDA package through the same viewer. It checks explicit categorical-model identity, absence of MRI controls, source-target coordinates on the oblique grid, scene recovery, credited export and six model-specific lessons. Source-array comparison independently confirmed every selected voxel and the native affine were retained exactly. The corrected renderer produced 4,209 yellow Pons pixels in the inspected axial fixture, zero after hiding labels or setting label opacity to zero, and no pixel change when only 3D surface opacity changed. The MRI counterpart likewise had zero 2D pixel changes from surface opacity and 1,240 changed pixels from label opacity. The actual-pointer source check still selected SPL/NAC value 12 after the correction.
 
-Run `python scripts/check_browser_pixels.py` in the NeuroImage environment after both browser fixtures to repeat those image comparisons. The screenshots stay in the ignored `output/playwright` directory; only numerical check results belong in the software repository. These tests use actual rendered pixels, not renderer option values alone.
+Run `python scripts/check_browser_pixels.py` in the NeuroAnatX environment after both browser fixtures to repeat those image comparisons. The screenshots stay in the ignored `output/playwright` directory; only numerical check results belong in the software repository. These tests use actual rendered pixels, not renderer option values alone.
 
 The `scripts/browser_probability.js` (testing branch) fixture loads every CIT168 channel, samples both sides and neighboring positions, checks outside-volume handling, contrast switching, evidence-mode recovery and teaching export. `scripts/check_probability_browser.py` independently reads the original NIfTI and compares every browser readout. Forty-four samples passed, including support below the categorical threshold. Probability opacity changed 712 slice pixels; surface opacity changed none. The detailed numerical record is `config/cit168-probability-verification.json`.
 
@@ -59,7 +59,7 @@ Run `scripts/browser_streamlines.js` (testing branch) against a service offering
 
 The fixture also checks a real coincident CC/CST_L source point, separate overlap candidates, candidate refresh when a bundle is hidden, all three display levels through unit/real-data checks, portable scenes and credited exports. Source-colored pixels are checked against actual source segments projected by the recorded GPU matrix. Sparse thin sections are not required to invent extra visible trajectories to meet an arbitrary density threshold. Scene restoration and file reimport require exact anatomy-canvas pixel equality.
 
-`scripts/browser_teaching_delivery.js` (testing branch) applies to the installed six-view streamline notebook through the same `neuroimage open` entry point. It preserves an existing browser notebook, checks each physical target, exports all views and reimports the portable notebook. Original source vertex membership and source notices are checked separately. Engineering acceptance never supplies an expert tractography or teaching judgment.
+`scripts/browser_teaching_delivery.js` (testing branch) applies to the installed six-view streamline notebook through the same `neuroanatx open` entry point. It preserves an existing browser notebook, checks each physical target, exports all views and reimports the portable notebook. Original source vertex membership and source notices are checked separately. Engineering acceptance never supplies an expert tractography or teaching judgment.
 
 ## Diagnosed failures retained
 

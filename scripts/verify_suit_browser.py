@@ -6,7 +6,7 @@ from pathlib import Path
 import nibabel as nib
 import numpy as np
 
-from neuroimage.build import atomic_json, sha256
+from neuroanatx.build import atomic_json, sha256
 from verify_fine_anatomy_browser import verify
 
 

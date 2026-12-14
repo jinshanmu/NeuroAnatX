@@ -4,7 +4,7 @@ import shutil
 
 import pytest
 
-from neuroimage.structure_search import search_structures
+from neuroanatx.structure_search import search_structures
 from test_pipeline import source, build
 
 

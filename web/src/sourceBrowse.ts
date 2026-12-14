@@ -1,4 +1,4 @@
-import policy from '../../src/neuroimage/catalogs/source-browse.json'
+import policy from '../../src/neuroanatx/catalogs/source-browse.json'
 
 const retired: Record<string, string> = policy.retired_parallel_recipes
 const menuAliases: Record<string, string> = policy.source_menu_aliases

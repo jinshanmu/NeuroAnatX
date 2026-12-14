@@ -33,7 +33,7 @@ export default defineConfig({
       if (id.endsWith('/@niivue/niivue/build/niivue/index.js')) return { code: patchGradientHook(source), map: null }
     },
   }],
-  define: { __NEUROIMAGE_VIEWER__: JSON.stringify(viewer) },
-  build: { outDir: '../src/neuroimage/web', emptyOutDir: true, sourcemap: false },
+  define: { __NEUROANATX_VIEWER__: JSON.stringify(viewer) },
+  build: { outDir: '../src/neuroanatx/web', emptyOutDir: true, sourcemap: false },
   server: { host: '127.0.0.1', proxy: { '/api': 'http://127.0.0.1:8765', '/atlas': 'http://127.0.0.1:8765' } },
 })

@@ -1,5 +1,5 @@
 """Portable views keep construction evidence without duplicating the recipe."""
-from neuroimage.provenance import processing_record
+from neuroanatx.provenance import processing_record
 
 
 def test_processing_summary_preserves_binding_inputs_and_original_manifest():
