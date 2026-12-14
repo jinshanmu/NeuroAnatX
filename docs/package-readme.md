@@ -10,7 +10,7 @@ NeuroImage Atlas 1.0.0 is a local browser application for normal intracranial an
 
 ## macOS installation
 
-Extract the Apple silicon release ZIP and run `bash install.sh --wheel neuroimage_atlas-1.1.0-py3-none-any.whl` with Micromamba or Conda available. The installer uses a project-local Python 3.12 environment and opens the viewer after preparing CerebrA. Use `NeuroImage.command` to reopen it. See `docs/macos-quickstart.md` for the default paths and how to add an atlas.
+Extract the Apple silicon release ZIP and run `bash install.sh --wheel neuroimage_atlas-1.1.1-py3-none-any.whl` with Micromamba or Conda available. The installer uses a project-local Python 3.12 environment and opens the viewer after preparing CerebrA. Use `NeuroImage.command` to reopen it. See `docs/macos-quickstart.md` for the default paths and how to add an atlas.
 
 ## Linux installation
 
@@ -24,7 +24,7 @@ bash install.sh --data-root /path/to/data/NeuroImage \
 The installer uses the dedicated `NeuroImage` Python 3.12 environment, installs pinned dependencies, builds the viewer, acquires and constructs the chosen atlas, validates it, and opens the workspace. A supplied wheel skips the frontend build:
 
 ```bash
-bash install.sh --wheel /path/to/neuroimage_atlas-1.1.0-py3-none-any.whl \
+bash install.sh --wheel /path/to/neuroimage_atlas-1.1.1-py3-none-any.whl \
   --data-root /path/to/data/NeuroImage \
   --state-root /path/to/ssd/NeuroImage-state --recipe cerebra
 ```

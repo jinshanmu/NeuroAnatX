@@ -22,7 +22,7 @@ Open `http://127.0.0.1:8765`. The workspace continues running until Ctrl+C. Rest
 The wheel includes the offline viewer. From the extracted source archive, which supplies the installer and dependency locks:
 
 ```bash
-bash install.sh --wheel /path/to/neuroimage_atlas-1.1.0-py3-none-any.whl \
+bash install.sh --wheel /path/to/neuroimage_atlas-1.1.1-py3-none-any.whl \
   --data-root /path/to/data/NeuroImage \
   --state-root /path/to/ssd/NeuroImage-state --recipe cerebra
 ```

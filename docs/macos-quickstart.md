@@ -4,10 +4,10 @@ Use an Apple silicon Mac and a browser with WebGL2. The installer uses an existi
 
 ## Install and open
 
-Extract `NeuroImage-1.1.0-macOS-arm64.zip`. Open Terminal in the extracted folder and run:
+Extract `NeuroImage-1.1.1-macOS-arm64.zip`. Open Terminal in the extracted folder and run:
 
 ```bash
-bash install.sh --wheel neuroimage_atlas-1.1.0-py3-none-any.whl
+bash install.sh --wheel neuroimage_atlas-1.1.1-py3-none-any.whl
 ```
 
 The wheel includes the browser application. From a source checkout, run `bash install.sh` to build the viewer with the pinned Node runtime. The installer places its environment in `.venv/NeuroImage`, tool downloads in `tools/`, and installation caches in `cache/`. The default `data/` contains originals and built atlases. `state/` holds the workspace's local records. The data and state roots can be set using `--data-root` and `--state-root`. Use separate, non-nested physical directories.

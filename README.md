@@ -2,7 +2,7 @@
 
 Explore normal intracranial neuroanatomy in a local web browser. NeuroImage brings independently acquired MRI, CT, source labels, surface models and tractography into a common workflow: obtain a source, build its local atlas, explore its native anatomy.
 
-**Version 1.1.0 adds support for macOS on Apple silicon.** The anatomy browser and data formats are shared with the Linux release. The software is licensed under Apache-2.0. Anatomical datasets are acquired separately under their own terms.
+**Version 1.1.1 removes the red ruler from image sections.** The anatomy browser and data formats are shared across Apple silicon Macs and Linux. The software is licensed under Apache-2.0. Anatomical datasets are acquired separately under their own terms.
 
 ## What you can do
 
@@ -18,7 +18,7 @@ The enabled anatomical collection contains 22 source configurations from 12 reso
 On an Apple silicon Mac, extract the macOS release ZIP and run the following in the extracted folder with Micromamba or Conda on `PATH`:
 
 ```bash
-bash install.sh --wheel neuroimage_atlas-1.1.0-py3-none-any.whl
+bash install.sh --wheel neuroimage_atlas-1.1.1-py3-none-any.whl
 ```
 
 The installer prepares CerebrA and opens the local browser workspace. Double-click `NeuroImage.command` to reopen it. The environment, tool cache, original data, built atlases and workspace state default to directories inside the extracted folder. Use `bash install.sh` from a source checkout to build the viewer locally. See the [macOS quickstart](docs/macos-quickstart.md) for paths, dependencies and adding datasets.
@@ -41,7 +41,7 @@ This command creates or uses the **NeuroImage** Conda environment, installs pinn
 A supplied wheel includes the viewer and needs no Node installation:
 
 ```bash
-bash install.sh --wheel /path/to/neuroimage_atlas-1.1.0-py3-none-any.whl \
+bash install.sh --wheel /path/to/neuroimage_atlas-1.1.1-py3-none-any.whl \
   --data-root /path/to/data/NeuroImage \
   --state-root /path/to/ssd/NeuroImage-state --recipe cerebra
 ```

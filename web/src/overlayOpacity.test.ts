@@ -80,6 +80,16 @@ function fixture(representation: Manifest['representation'] = 'mri-labels', over
 }
 
 describe('source slice opacity modulation', () => {
+  it('keeps the ruler off when switching slice layouts while preserving cursor and orientation markers', async () => {
+    const { viewer, state } = fixture('mri-streamlines', 'streamlines')
+    for (const layout of ['axial', 'coronal', 'sagittal', 'quad'] as const) {
+      await viewer.apply({ ...state, layout })
+      expect(viewer.nv.opts.isRuler).toBe(false)
+      expect(viewer.nv.opts.showAllOrientationMarkers).toBe(true)
+      expect(viewer.nv.opts.crosshairWidth).toBe(1)
+    }
+  })
+
   it.each([
     { settings: { showCursor: false }, shown: false },
     { settings: { showCursor: true, show3DCursor: false }, shown: true },

@@ -371,7 +371,7 @@ export class AtlasViewer {
     this.independent = manifest.representation === 'mri-regions'
     this.labelIndex = this.imageOnly || this.streamlines || this.independent ? -1 : this.model ? 0 : 1
     this.nv = new AtlasNiivue({ backColor: [.025, .045, .066, 1], fontColor: [.74, .8, .86, 1], crosshairColor: [.5, .9, .84, 1],
-      crosshairWidth: 1, show3Dcrosshair: true, isOrientCube: true, isRuler: true, isRadiologicalConvention: true,
+      crosshairWidth: 1, show3Dcrosshair: true, isOrientCube: true, isRuler: false, isRadiologicalConvention: true,
       isNearestInterpolation: true, isSliceMM: true, isDepthPickMesh: true, multiplanarForceRender: true, meshThicknessOn2D: 0,
       multiplanarEqualSize: true, multiplanarLayout: 2, tileMargin: 14, dragAndDropEnabled: false,
       showAllOrientationMarkers: true, isColorbar: false, textHeight: -1, fontMinPx: 16, fontSizeScaling: .2,

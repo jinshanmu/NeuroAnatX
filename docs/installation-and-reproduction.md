@@ -1,6 +1,6 @@
 # Installation and reproduction
 
-This guide applies to NeuroImage Atlas **1.1.0**. Use the [macOS quickstart](macos-quickstart.md) on Apple silicon and the [Linux quickstart](linux-quickstart.md) on Linux x86_64. The commands below explain the same components for development and reproduction.
+This guide applies to NeuroImage Atlas **1.1.1**. Use the [macOS quickstart](macos-quickstart.md) on Apple silicon and the [Linux quickstart](linux-quickstart.md) on Linux x86_64. The commands below explain the same components for development and reproduction.
 
 ## Runtime and dependencies
 
@@ -29,7 +29,7 @@ bash install.sh --data-root /path/to/data/NeuroImage \
   --state-root /path/to/ssd/NeuroImage-state --recipe cerebra
 ```
 
-Add `--wheel /path/to/neuroimage_atlas-1.1.0-py3-none-any.whl` to use the prebuilt viewer. Add `--install-only` to install software alone, or `--no-start` to finish acquisition and construction without starting the service. The installer creates the environment when needed and uses the portable storage reserves.
+Add `--wheel /path/to/neuroimage_atlas-1.1.1-py3-none-any.whl` to use the prebuilt viewer. Add `--install-only` to install software alone, or `--no-start` to finish acquisition and construction without starting the service. The installer creates the environment when needed and uses the portable storage reserves.
 
 For a manual developer installation into an existing `NeuroImage` environment:
 

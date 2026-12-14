@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 — Image display, 2026-12-14
+
+- Remove the red ruler from image sections throughout the atlas, including both panels in comparison mode. The cursor, orientation markers and image scale are unchanged.
+
 ## 1.1.0 — macOS on Apple silicon, 2026-12-02
 
 - Add installation and a Finder launcher for macOS arm64, with a dedicated Python 3.12 environment, tool cache, data library and workspace state in the project by default.
